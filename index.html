@@ -1559,28 +1559,26 @@
       function launchCelebrationVolley() {
         var word = MORPH_WORDS[morphIdx++ % MORPH_WORDS.length];
         var tCenter = skyTarget('center');
-        var tLeft = skyTarget('left');
-        var tRight = skyTarget('right');
-        explodeTextMorph(word, tCenter.x, Math.max(66, skyBottom * 0.52), PALETTES[morphIdx % 2 === 0 ? 0 : 1]);
-        setTimeout(function () { if (!document.hidden) explode(tLeft.x, skyBottom * 0.38, { style: 'saturn', scale: 0.95 }); }, 200);
-        setTimeout(function () { if (!document.hidden) explode(tRight.x, skyBottom * 0.36, { style: 'crossette', scale: 0.9 }); }, 360);
-        setTimeout(function () { if (!document.hidden) explode(skyTarget('left').x, skyBottom * 0.62, { style: 'heart', scale: 0.92 }); }, 650);
-        setTimeout(function () { if (!document.hidden) explode(skyTarget('right').x, skyBottom * 0.6, { style: 'willow', scale: 1.05 }); }, 860);
+        explodeTextMorph(word, tCenter.x, Math.max(108, skyBottom * 0.64), PALETTES[morphIdx % 2 === 0 ? 0 : 1]);
+        setTimeout(function () { if (!document.hidden) explode(width * 0.22, Math.max(58, skyBottom * 0.26), { style: 'heart', scale: 0.72 }); }, 220);
+        setTimeout(function () { if (!document.hidden) explode(width * 0.78, Math.max(56, skyBottom * 0.25), { style: 'saturn', scale: 0.72 }); }, 400);
+        setTimeout(function () { if (!document.hidden) explode(width * 0.16, Math.max(82, skyBottom * 0.86), { style: 'crossette', scale: 0.72 }); }, 980);
+        setTimeout(function () { if (!document.hidden) explode(width * 0.84, Math.max(80, skyBottom * 0.84), { style: 'willow', scale: 0.88 }); }, 1180);
         var rect = drawBtn.getBoundingClientRect();
         explode(rect.left + rect.width * 0.5, rect.top + 6, { style: 'confetti', scale: 0.94 });
       }
 
-      // Opening show: instant blazing "2027" dot-matrix morph + flanking hearts + 3D Saturn ring + meteors!
+      // Opening show: unobstructed blazing "2027" center stage, framed cleanly above-left & above-right!
       function playOpeningShow() {
         updateSkyBounds();
         spawnMeteor();
-        var cy = Math.max(70, skyBottom * 0.52);
+        var cy = Math.max(114, skyBottom * 0.64);
         explodeTextMorph('2027', width * 0.5, cy, PALETTES[0]);
-        setTimeout(function () { if (!document.hidden) explode(skyTarget('left').x, skyBottom * 0.40, { style: 'heart', scale: 0.92 }); }, 340);
-        setTimeout(function () { if (!document.hidden) explode(skyTarget('right').x, skyBottom * 0.38, { style: 'saturn', scale: 0.94 }); }, 620);
-        setTimeout(function () { if (!document.hidden) launchRocket(skyTarget('center').x, Math.max(60, skyBottom * 0.44), { style: 'crossette', scale: 1.08, flightTime: 0.58 }); }, 1050);
-        setTimeout(function () { if (!document.hidden) spawnMeteor(); }, 1250);
-        setTimeout(function () { if (!document.hidden) launchRocket(skyTarget('left').x, skyBottom * 0.52, { style: 'willow', scale: 1.08, flightTime: 0.62 }); }, 1550);
+        setTimeout(function () { if (!document.hidden) explode(width * 0.24, Math.max(58, skyBottom * 0.25), { style: 'heart', scale: 0.68 }); }, 380);
+        setTimeout(function () { if (!document.hidden) explode(width * 0.76, Math.max(56, skyBottom * 0.24), { style: 'saturn', scale: 0.7 }); }, 660);
+        setTimeout(function () { if (!document.hidden) launchRocket(skyTarget('center').x, Math.max(60, skyBottom * 0.42), { style: 'crossette', scale: 0.95, flightTime: 0.62 }); }, 1450);
+        setTimeout(function () { if (!document.hidden) spawnMeteor(); }, 1600);
+        setTimeout(function () { if (!document.hidden) launchRocket(skyTarget('left').x, skyBottom * 0.48, { style: 'willow', scale: 0.98, flightTime: 0.65 }); }, 1950);
       }
 
       // ---------- Frame Loop ----------
