@@ -7,7 +7,7 @@
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#4a0616" />
+  <meta name="theme-color" content="#3c0516" />
   <meta name="description" content="新年快乐，天天开心。愿漫天烟火为你而亮，新岁温柔且绵长，所念皆有回响。" />
   <meta property="og:title" content="新年快乐 · 天天开心" />
   <meta property="og:description" content="愿漫天烟火为你而亮，新岁温柔且绵长，所念皆有回响。" />
@@ -17,18 +17,10 @@
   <style>
     :root {
       --vh: 1vh;
-      --tilt-x: 0deg;
-      --tilt-y: 0deg;
-      --glow-x: 50%;
-      --glow-y: 25%;
       --gold-50: #fffaf0;
-      --gold-100: #fff2d6;
-      --gold-200: #ffe1a4;
-      --gold-300: #ffc972;
-      --gold-400: #e8a246;
-      --rose-100: #ffe0e4;
-      --rose-200: #ffb6bd;
-      --rose-300: #ff8c9b;
+      --gold-100: #fff1d2;
+      --gold-200: #ffe0a0;
+      --gold-300: #ffc86c;
       --font-serif: "STSong", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Georgia, serif;
       --font-sans: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -43,7 +35,6 @@
     html, body {
       width: 100%;
       height: 100%;
-      height: 100dvh;
       overflow: hidden;
       overscroll-behavior: none;
       -webkit-overflow-scrolling: auto;
@@ -51,12 +42,12 @@
       -webkit-user-select: none;
       user-select: none;
       -webkit-touch-callout: none;
-      background-color: #21030c;
+      background-color: #1f020b;
       color: var(--gold-50);
       font-family: var(--font-sans);
     }
 
-    /* Fixed fullscreen velvet-crimson & twilight rose-gold sky stage */
+    /* Fullscreen velvet-crimson & twilight rose-gold stage (zero CSS blur filters for 60fps in WeChat!) */
     .stage {
       position: fixed;
       inset: 0;
@@ -66,46 +57,53 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      /* Mobile-first: push card gently lower so the top 34-42% is wide-open unobstructed fireworks sky! */
+      justify-content: flex-end;
       padding:
-        max(20px, env(safe-area-inset-top))
-        max(18px, env(safe-area-inset-right))
-        max(22px, env(safe-area-inset-bottom))
-        max(18px, env(safe-area-inset-left));
+        max(12px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
       background:
-        radial-gradient(ellipse 95% 48% at 50% 106%, rgba(232, 138, 92, 0.34) 0%, rgba(178, 34, 62, 0.28) 34%, transparent 72%),
-        radial-gradient(ellipse 80% 52% at 18% 18%, rgba(188, 38, 72, 0.36) 0%, transparent 62%),
-        radial-gradient(ellipse 75% 48% at 84% 14%, rgba(214, 118, 92, 0.22) 0%, transparent 60%),
-        radial-gradient(ellipse 105% 65% at 50% -12%, rgba(132, 16, 48, 0.65) 0%, transparent 65%),
-        linear-gradient(176deg, #3e0517 0%, #58081e 28%, #3c0514 62%, #20030b 100%);
+        radial-gradient(ellipse 95% 42% at 50% 106%, rgba(235, 134, 78, 0.34) 0%, rgba(168, 28, 56, 0.28) 38%, transparent 74%),
+        radial-gradient(ellipse 80% 45% at 15% 18%, rgba(186, 36, 70, 0.34) 0%, transparent 62%),
+        radial-gradient(ellipse 75% 42% at 85% 12%, rgba(212, 108, 86, 0.22) 0%, transparent 58%),
+        linear-gradient(178deg, #2e0313 0%, #4d071c 30%, #3a0414 64%, #1e020a 100%);
     }
 
-    /* Whisper-soft silk brocade texture behind the night sky */
+    /* Pure radial gradient aura behind card (zero GPU filter:blur!) */
+    .ambient-glow {
+      position: absolute;
+      left: 50%;
+      bottom: 6%;
+      width: min(100vw, 480px);
+      height: 460px;
+      transform: translateX(-50%);
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(ellipse 52% 48% at 50% 52%, rgba(255, 188, 122, 0.18) 0%, rgba(220, 74, 96, 0.10) 42%, transparent 72%);
+      will-change: opacity, transform;
+      animation: breatheAura 6s ease-in-out infinite;
+    }
+
+    @keyframes breatheAura {
+      0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(0.96); }
+      50% { opacity: 1; transform: translateX(-50%) scale(1.04); }
+    }
+
+    /* Subtle silk lattice overlay */
     .pattern-layer {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.08;
+      opacity: 0.06;
       z-index: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffe1a8' stroke-width='0.6'%3E%3Cpath d='M60 12 C78 30 90 42 108 60 C90 78 78 90 60 108 C42 90 30 78 12 60 C30 42 42 30 60 12 Z' opacity='0.5'/%3E%3Ccircle cx='60' cy='60' r='10' opacity='0.35'/%3E%3Ccircle cx='60' cy='60' r='2' fill='%23ffe1a8' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 112px 112px;
-      mask-image: radial-gradient(ellipse 88% 78% at 50% 50%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 1) 100%);
-      -webkit-mask-image: radial-gradient(ellipse 88% 78% at 50% 50%, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 1) 100%);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffe1a8' stroke-width='0.6'%3E%3Cpath d='M60 12 C78 30 90 42 108 60 C90 78 78 90 60 108 C42 90 30 78 12 60 C30 42 42 30 60 12 Z' opacity='0.5'/%3E%3Ccircle cx='60' cy='60' r='10' opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 110px 110px;
     }
 
-    /* Layer 1: dreamy ambient sky (twinkling stars, bokeh, rising sky lanterns, drifting petals) */
-    #skyCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    /* Layer 2: silky additive fireworks & touch-drag meteor ribbon */
-    #fireworks {
+    /* Single unified high-performance Canvas for sky + lanterns + petals + fireworks + swipe ribbon */
+    #scene {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -115,51 +113,28 @@
       touch-action: none;
     }
 
-    /* Soft warm aura breathing gently behind the card */
-    .ambient-glow {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: min(94vw, 450px);
-      height: min(74vh, 560px);
-      transform: translate(-50%, -50%);
-      pointer-events: none;
-      z-index: 3;
-      background:
-        radial-gradient(circle at 50% 42%, rgba(255, 198, 132, 0.17) 0%, rgba(226, 92, 108, 0.12) 40%, transparent 72%);
-      filter: blur(34px);
-      will-change: transform, opacity;
-      animation: breatheAura 6.8s ease-in-out infinite;
-    }
-
-    @keyframes breatheAura {
-      0%, 100% { opacity: 0.68; transform: translate(-50%, -50%) scale(0.95); }
-      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.06); }
-    }
-
-    /* Graceful silk lanterns with warm translucent halo */
+    /* Crisp swaying lanterns framing the open panoramic sky (halo drawn inside SVG, zero CSS drop-shadow!) */
     .lantern-wrap {
       position: absolute;
-      top: -8px;
-      z-index: 4;
+      top: -6px;
+      z-index: 3;
       pointer-events: none;
       transform-origin: 50% 0%;
       will-change: transform;
-      filter: drop-shadow(0 10px 22px rgba(255, 146, 92, 0.32));
     }
 
     .lantern-left {
-      left: clamp(8px, 3.2vw, 38px);
-      animation: swayLeft 6.4s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      left: clamp(4px, 2.4vw, 36px);
+      animation: swayLeft 6.2s ease-in-out infinite;
     }
 
     .lantern-right {
-      right: clamp(8px, 3.2vw, 38px);
-      animation: swayRight 7.1s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      right: clamp(4px, 2.4vw, 36px);
+      animation: swayRight 6.8s ease-in-out infinite;
     }
 
     .lantern-svg {
-      width: clamp(44px, 11.8vw, 64px);
+      width: clamp(42px, 11.5vw, 62px);
       height: auto;
       display: block;
     }
@@ -174,7 +149,7 @@
       50% { transform: rotate(-2.4deg); }
     }
 
-    /* Subtle horizon light ribbon */
+    /* Subtle horizon golden hairline */
     .horizon-spark {
       position: absolute;
       left: 0;
@@ -183,189 +158,157 @@
       height: 1.5px;
       z-index: 4;
       pointer-events: none;
-      background: linear-gradient(
-        90deg,
-        transparent 0%,
-        rgba(255, 198, 138, 0.38) 24%,
-        rgba(255, 240, 210, 0.78) 50%,
-        rgba(255, 198, 138, 0.38) 76%,
-        transparent 100%
-      );
-      opacity: 0.72;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 198, 138, 0.35) 22%, rgba(255, 240, 208, 0.78) 50%, rgba(255, 198, 138, 0.35) 78%, transparent 100%);
     }
 
-    /* Centered frosted rose-gold crystal blessing card */
+    /* Floating compact crystal frosted-glass card (leaves panoramic upper sky completely clear!) */
     .card-shell {
       position: relative;
       z-index: 5;
       width: 100%;
-      max-width: 368px;
-      perspective: 900px;
+      max-width: 356px;
+      margin-bottom: clamp(4px, 1.8vh, 22px);
       display: flex;
       flex-direction: column;
       align-items: center;
       pointer-events: none;
-      animation: cardEnter 1.25s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: cardEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     @keyframes cardEnter {
-      0% { opacity: 0; transform: translateY(24px) scale(0.94); filter: blur(6px); }
-      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .blessing-card {
       position: relative;
       width: 100%;
-      padding: clamp(24px, 3.8vh, 34px) clamp(20px, 5.5vw, 28px) clamp(22px, 3.2vh, 28px);
-      border-radius: 26px;
+      padding: clamp(18px, 2.7vh, 28px) clamp(18px, 5vw, 26px) clamp(16px, 2.4vh, 24px);
+      border-radius: 22px;
       pointer-events: auto;
       overflow: hidden;
       text-align: center;
-      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
-      will-change: transform;
-      /* More luminous & translucent so fireworks and lanterns refract romantically behind glass */
-      background:
-        radial-gradient(circle at var(--glow-x) var(--glow-y), rgba(255, 216, 168, 0.14) 0%, transparent 56%),
-        linear-gradient(158deg, rgba(128, 18, 42, 0.32) 0%, rgba(72, 9, 24, 0.42) 54%, rgba(44, 5, 16, 0.50) 100%);
-      backdrop-filter: blur(18px) saturate(155%);
-      -webkit-backdrop-filter: blur(18px) saturate(155%);
-      border: 1px solid rgba(255, 216, 152, 0.44);
+      background: linear-gradient(158deg, rgba(114, 16, 38, 0.42) 0%, rgba(62, 7, 22, 0.56) 56%, rgba(36, 4, 14, 0.66) 100%);
+      backdrop-filter: blur(8px) saturate(125%);
+      -webkit-backdrop-filter: blur(8px) saturate(125%);
+      border: 1px solid rgba(255, 218, 152, 0.46);
       box-shadow:
-        0 26px 68px rgba(14, 0, 6, 0.55),
-        0 0 46px rgba(255, 168, 128, 0.14),
+        0 18px 46px rgba(10, 0, 4, 0.52),
+        0 0 32px rgba(255, 174, 122, 0.14),
         inset 0 1px 0 rgba(255, 244, 224, 0.42),
         inset 0 -1px 0 rgba(255, 198, 132, 0.24);
+      will-change: transform;
     }
 
     .blessing-card.pulse-glow {
-      animation: cardBurst 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: cardBurst 0.72s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes cardBurst {
       0% {
         box-shadow:
-          0 26px 68px rgba(14, 0, 6, 0.55),
-          0 0 46px rgba(255, 168, 128, 0.14),
+          0 18px 46px rgba(10, 0, 4, 0.52),
+          0 0 32px rgba(255, 174, 122, 0.14),
           inset 0 1px 0 rgba(255, 244, 224, 0.42),
           inset 0 -1px 0 rgba(255, 198, 132, 0.24);
       }
-      32% {
+      35% {
         box-shadow:
-          0 28px 72px rgba(14, 0, 6, 0.50),
-          0 0 76px rgba(255, 206, 148, 0.46),
+          0 20px 52px rgba(10, 0, 4, 0.48),
+          0 0 56px rgba(255, 206, 140, 0.48),
           inset 0 1px 0 rgba(255, 252, 238, 0.68),
           inset 0 -1px 0 rgba(255, 212, 148, 0.44);
       }
       100% {
         box-shadow:
-          0 26px 68px rgba(14, 0, 6, 0.55),
-          0 0 46px rgba(255, 168, 128, 0.14),
+          0 18px 46px rgba(10, 0, 4, 0.52),
+          0 0 32px rgba(255, 174, 122, 0.14),
           inset 0 1px 0 rgba(255, 244, 224, 0.42),
           inset 0 -1px 0 rgba(255, 198, 132, 0.24);
       }
     }
 
-    /* Ultra-fine inner crystal border */
+    /* Inner double-line filigree */
     .blessing-card::before {
       content: "";
       position: absolute;
-      inset: 8px;
-      border-radius: 19px;
-      border: 1px solid rgba(255, 226, 178, 0.18);
+      inset: 7px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 226, 176, 0.18);
       pointer-events: none;
     }
 
-    /* Soft museum-glass silk sheen sweep */
+    /* Silk diagonal sheen sweep */
     .blessing-card::after {
       content: "";
       position: absolute;
       top: -45%;
       left: -70%;
-      width: 58%;
+      width: 56%;
       height: 190%;
-      background: linear-gradient(
-        102deg,
-        transparent 0%,
-        rgba(255, 236, 208, 0.025) 28%,
-        rgba(255, 248, 232, 0.11) 50%,
-        rgba(255, 236, 208, 0.025) 72%,
-        transparent 100%
-      );
+      background: linear-gradient(102deg, transparent 0%, rgba(255, 236, 208, 0.03) 30%, rgba(255, 248, 232, 0.12) 50%, rgba(255, 236, 208, 0.03) 70%, transparent 100%);
       transform: rotate(19deg);
       pointer-events: none;
       will-change: transform, opacity;
-      animation: glassSheen 8.8s ease-in-out infinite;
+      animation: glassSheen 8s ease-in-out infinite;
     }
 
     @keyframes glassSheen {
-      0%, 54% { transform: translateX(-110%) rotate(19deg); opacity: 0; }
+      0%, 52% { transform: translateX(-110%) rotate(19deg); opacity: 0; }
       70% { opacity: 1; }
       100% { transform: translateX(460%) rotate(19deg); opacity: 0; }
     }
 
-    /* Delicate rose-champagne corner flourishes */
     .corner {
       position: absolute;
-      width: 24px;
-      height: 24px;
+      width: 20px;
+      height: 20px;
       pointer-events: none;
-      opacity: 0.78;
+      opacity: 0.8;
     }
-    .corner-tl { top: 12px; left: 12px; }
-    .corner-tr { top: 12px; right: 12px; transform: scaleX(-1); }
-    .corner-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
-    .corner-br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+    .corner-tl { top: 10px; left: 10px; }
+    .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
 
-    /* Top crest pill */
     .top-crest {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 4px 15px;
-      margin-bottom: clamp(10px, 1.8vh, 14px);
+      gap: 7px;
+      padding: 3px 13px;
+      margin-bottom: clamp(7px, 1.2vh, 11px);
       border-radius: 999px;
-      background: linear-gradient(90deg, rgba(255, 212, 160, 0.06), rgba(255, 204, 152, 0.16), rgba(255, 212, 160, 0.06));
+      background: linear-gradient(90deg, rgba(255, 212, 160, 0.06), rgba(255, 204, 152, 0.17), rgba(255, 212, 160, 0.06));
       border: 1px solid rgba(255, 218, 162, 0.30);
-      font-size: 11px;
-      letter-spacing: 0.24em;
+      font-size: 10.5px;
+      letter-spacing: 0.22em;
       color: var(--gold-100);
       font-weight: 500;
     }
 
     .crest-star {
-      width: 8px;
-      height: 8px;
+      width: 7px;
+      height: 7px;
       color: var(--gold-200);
-      filter: drop-shadow(0 0 6px rgba(255, 218, 142, 0.9));
       flex-shrink: 0;
     }
 
-    /* Silky flowing rose-gold & champagne title */
     .main-title {
       font-family: var(--font-serif);
-      font-size: clamp(38px, 11vw, 50px);
+      font-size: clamp(34px, 9.5vw, 46px);
       font-weight: 700;
-      line-height: 1.18;
+      line-height: 1.16;
       letter-spacing: 0.16em;
       padding-left: 0.16em;
-      background: linear-gradient(
-        112deg,
-        #ffe7b8 0%,
-        #fffaf0 22%,
-        #ffc68a 42%,
-        #ffe0dc 56%,
-        #fff7e6 70%,
-        #e9ac58 88%,
-        #ffebd0 100%
-      );
+      color: #ffe6b2;
+      background: linear-gradient(112deg, #ffe7b8 0%, #fffaf0 22%, #ffc68a 42%, #ffe0dc 56%, #fff7e6 72%, #eab05c 90%, #ffebd0 100%);
       background-size: 240% 100%;
       -webkit-background-clip: text;
       background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 4px 18px rgba(255, 186, 128, 0.36));
-      animation: goldFlow 6.2s ease-in-out infinite alternate;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 2px 18px rgba(255, 196, 128, 0.22);
+      animation: goldFlow 6s ease-in-out infinite alternate;
     }
 
     @keyframes goldFlow {
@@ -373,18 +316,17 @@
       100% { background-position: 100% 50%; }
     }
 
-    /* Subtitle flanked by delicate fading hairlines */
     .sub-title-row {
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 12px;
-      margin-top: clamp(6px, 1vh, 10px);
-      margin-bottom: clamp(14px, 2.2vh, 20px);
+      gap: 10px;
+      margin-top: 4px;
+      margin-bottom: clamp(10px, 1.5vh, 14px);
     }
 
     .gold-rule {
-      width: clamp(28px, 8vw, 46px);
+      width: clamp(24px, 7vw, 42px);
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(255, 214, 162, 0.8));
     }
@@ -395,38 +337,35 @@
 
     .sub-title {
       font-family: var(--font-serif);
-      font-size: clamp(19px, 5.2vw, 23px);
+      font-size: clamp(17px, 4.6vw, 21px);
       font-weight: 600;
       letter-spacing: 0.34em;
       padding-left: 0.34em;
       color: var(--gold-50);
-      text-shadow: 0 2px 14px rgba(255, 188, 138, 0.45);
+      text-shadow: 0 1px 12px rgba(255, 190, 138, 0.4);
     }
 
-    /* Romantic warm blessing copy */
     .blessing-copy {
-      font-size: clamp(13.5px, 3.6vw, 14.8px);
-      line-height: 1.9;
-      letter-spacing: 0.06em;
-      color: rgba(255, 244, 228, 0.92);
-      margin-bottom: clamp(14px, 2.4vh, 20px);
-      text-shadow: 0 1px 8px rgba(32, 0, 8, 0.45);
+      font-size: clamp(13px, 3.4vw, 14.2px);
+      line-height: 1.75;
+      letter-spacing: 0.05em;
+      color: rgba(255, 244, 228, 0.94);
+      margin-bottom: clamp(11px, 1.7vh, 16px);
     }
 
-    /* Reserved-height dreamy fortune slip container */
     .fortune-panel {
       position: relative;
-      min-height: clamp(120px, 17.6vh, 138px);
-      margin-bottom: clamp(16px, 2.6vh, 22px);
-      padding: 14px 16px;
-      border-radius: 18px;
+      min-height: clamp(98px, 14vh, 120px);
+      margin-bottom: clamp(12px, 1.8vh, 18px);
+      padding: 11px 14px;
+      border-radius: 15px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(180deg, rgba(64, 8, 22, 0.40) 0%, rgba(40, 4, 14, 0.54) 100%);
+      background: linear-gradient(180deg, rgba(64, 8, 22, 0.44) 0%, rgba(38, 4, 14, 0.56) 100%);
       border: 1px solid rgba(255, 216, 162, 0.28);
-      box-shadow: inset 0 2px 18px rgba(18, 0, 6, 0.34);
+      box-shadow: inset 0 2px 14px rgba(18, 0, 6, 0.32);
       overflow: hidden;
     }
 
@@ -434,27 +373,26 @@
       content: "";
       position: absolute;
       inset: 4px;
-      border-radius: 14px;
+      border-radius: 11px;
       border: 1px dashed rgba(255, 222, 172, 0.16);
       pointer-events: none;
     }
 
-    /* Shimmer wave that plays gently inside fortune panel on every draw */
     .fortune-flash {
       position: absolute;
       inset: 0;
       pointer-events: none;
       opacity: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(255, 228, 180, 0.38) 0%, rgba(255, 168, 152, 0.14) 45%, transparent 72%);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 228, 180, 0.40) 0%, rgba(255, 168, 152, 0.14) 45%, transparent 72%);
     }
 
     .fortune-flash.active {
-      animation: lotFlash 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: lotFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     @keyframes lotFlash {
-      0% { opacity: 0.9; transform: scale(0.55); }
-      100% { opacity: 0; transform: scale(1.65); }
+      0% { opacity: 0.92; transform: scale(0.55); }
+      100% { opacity: 0; transform: scale(1.6); }
     }
 
     .fortune-placeholder {
@@ -463,36 +401,29 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 9px;
-      transition: opacity 0.32s ease, transform 0.32s ease;
+      gap: 7px;
     }
 
     .seal-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: var(--font-serif);
-      font-size: 19px;
+      font-size: 17px;
       font-weight: 700;
       color: #62081b;
       background: linear-gradient(145deg, #fff6df, #ffc978 65%, #e8a454);
-      box-shadow: 0 6px 18px rgba(255, 192, 128, 0.36);
+      box-shadow: 0 5px 14px rgba(255, 192, 128, 0.34);
       transform: rotate(-3deg);
-      animation: badgeFloat 4.2s ease-in-out infinite;
-    }
-
-    @keyframes badgeFloat {
-      0%, 100% { transform: rotate(-3deg) translateY(0); }
-      50% { transform: rotate(-1.5deg) translateY(-3px); }
     }
 
     .placeholder-text {
-      font-size: 12.5px;
-      letter-spacing: 0.13em;
-      color: rgba(255, 234, 200, 0.84);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 234, 200, 0.86);
     }
 
     .fortune-content {
@@ -501,70 +432,66 @@
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       width: 100%;
     }
 
     .fortune-content.visible {
       display: flex;
-      animation: lotReveal 0.62s cubic-bezier(0.16, 1, 0.3, 1) both;
+      animation: lotReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     @keyframes lotReveal {
-      0% { opacity: 0; transform: translateY(12px) scale(0.95); filter: blur(4px); }
-      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      0% { opacity: 0; transform: translateY(10px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .fortune-meta {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 2px;
+      gap: 7px;
     }
 
     .lot-tag {
       display: inline-block;
-      padding: 2.5px 10px 2.5px calc(10px + 0.14em);
+      padding: 2px 9px 2px calc(9px + 0.12em);
       border-radius: 999px;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       color: #63081a;
       background: linear-gradient(120deg, #fff5dc 0%, #ffd088 55%, #f5b262 100%);
-      box-shadow: 0 2px 10px rgba(255, 188, 118, 0.32);
     }
 
     .lot-index {
       font-family: var(--font-serif);
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      color: rgba(255, 224, 178, 0.9);
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      color: rgba(255, 224, 178, 0.92);
     }
 
     .fortune-title {
       font-family: var(--font-serif);
-      font-size: clamp(19px, 5.1vw, 22px);
+      font-size: clamp(17.5px, 4.7vw, 20.5px);
       font-weight: 700;
-      letter-spacing: 0.12em;
-      padding-left: 0.12em;
+      letter-spacing: 0.1em;
+      padding-left: 0.1em;
       color: var(--gold-50);
-      text-shadow: 0 2px 14px rgba(255, 190, 128, 0.42);
-      line-height: 1.3;
+      line-height: 1.28;
     }
 
     .fortune-desc {
-      font-size: clamp(12.5px, 3.3vw, 13.5px);
-      line-height: 1.68;
+      font-size: clamp(12px, 3.2vw, 13px);
+      line-height: 1.6;
       letter-spacing: 0.04em;
-      color: rgba(255, 240, 220, 0.91);
-      max-width: 282px;
+      color: rgba(255, 240, 220, 0.92);
+      max-width: 274px;
     }
 
-    /* Interactive champagne-gold pill button with spring press & expanding ripple */
     .draw-btn {
       position: relative;
       width: 100%;
-      padding: 13.5px 20px;
+      padding: 12px 18px;
       border: none;
       border-radius: 999px;
       cursor: pointer;
@@ -572,19 +499,19 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 7px;
       font-family: var(--font-sans);
-      font-size: clamp(15px, 4vw, 16px);
+      font-size: clamp(14.5px, 3.8vw, 15.5px);
       font-weight: 700;
       letter-spacing: 0.12em;
       color: #62081b;
       background: linear-gradient(180deg, #fff5dc 0%, #ffd286 48%, #e9a34c 100%);
       box-shadow:
-        0 12px 28px rgba(16, 0, 6, 0.45),
-        0 0 26px rgba(255, 198, 128, 0.32),
+        0 10px 24px rgba(16, 0, 6, 0.44),
+        0 0 22px rgba(255, 198, 128, 0.30),
         inset 0 1px 0 rgba(255, 255, 255, 0.88),
-        inset 0 -2px 5px rgba(145, 78, 14, 0.3);
-      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.32s ease;
+        inset 0 -2px 4px rgba(145, 78, 14, 0.28);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       touch-action: manipulation;
       will-change: transform;
     }
@@ -598,7 +525,7 @@
       height: 100%;
       background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.56) 50%, transparent 100%);
       transform: skewX(-22deg);
-      animation: btnShimmer 4.2s ease-in-out infinite;
+      animation: btnShimmer 4s ease-in-out infinite;
       pointer-events: none;
     }
 
@@ -609,19 +536,15 @@
 
     .draw-btn:active {
       transform: scale(0.95);
-      box-shadow:
-        0 5px 14px rgba(16, 0, 6, 0.48),
-        0 0 22px rgba(255, 206, 138, 0.54),
-        inset 0 2px 5px rgba(145, 78, 14, 0.4);
     }
 
     .btn-ripple {
       position: absolute;
       border-radius: 50%;
       pointer-events: none;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.7) 0%, rgba(255, 218, 168, 0.15) 60%, transparent 75%);
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.72) 0%, rgba(255, 218, 168, 0.16) 60%, transparent 76%);
       transform: translate(-50%, -50%) scale(0);
-      animation: rippleOut 0.68s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: rippleOut 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     @keyframes rippleOut {
@@ -629,8 +552,8 @@
     }
 
     .draw-btn .btn-icon {
-      width: 15px;
-      height: 15px;
+      width: 14px;
+      height: 14px;
       flex-shrink: 0;
       position: relative;
       z-index: 1;
@@ -641,57 +564,74 @@
       z-index: 1;
     }
 
-    /* Gentle bottom hint */
     .tap-hint {
-      margin-top: clamp(14px, 2.2vh, 20px);
-      font-size: 11.5px;
-      letter-spacing: 0.17em;
-      padding-left: 0.17em;
-      color: rgba(255, 232, 200, 0.64);
-      text-shadow: 0 1px 8px rgba(18, 0, 6, 0.65);
+      margin-top: clamp(10px, 1.5vh, 14px);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      color: rgba(255, 232, 200, 0.68);
       pointer-events: none;
-      animation: hintPulse 4.2s ease-in-out infinite;
+      animation: hintPulse 4s ease-in-out infinite;
     }
 
     @keyframes hintPulse {
-      0%, 100% { opacity: 0.46; }
-      50% { opacity: 0.88; }
+      0%, 100% { opacity: 0.52; }
+      50% { opacity: 0.9; }
     }
 
-    @media (max-height: 620px) {
-      .blessing-card { padding: 18px 18px 18px; }
-      .top-crest { margin-bottom: 8px; }
-      .sub-title-row { margin-bottom: 10px; }
-      .blessing-copy { line-height: 1.66; margin-bottom: 12px; }
-      .fortune-panel { min-height: 104px; margin-bottom: 14px; padding: 10px 14px; }
-      .tap-hint { margin-top: 10px; }
+    /* Desktop / wide screens: gracefully center with generous flanking skies */
+    @media (min-width: 720px) {
+      .stage {
+        justify-content: center;
+        padding: 32px;
+      }
+      .card-shell {
+        max-width: 392px;
+        margin-bottom: 0;
+      }
+      .blessing-card {
+        padding: 34px 30px 28px;
+      }
+      .ambient-glow {
+        bottom: 50%;
+        transform: translate(-50%, 50%);
+      }
+      @keyframes breatheAura {
+        0%, 100% { opacity: 0.7; transform: translate(-50%, 50%) scale(0.96); }
+        50% { opacity: 1; transform: translate(-50%, 50%) scale(1.04); }
+      }
     }
 
-    @media (min-width: 600px) {
-      .blessing-card { max-width: 394px; padding: 36px 32px 30px; }
-      .card-shell { max-width: 394px; }
+    @media (max-height: 580px) {
+      .blessing-card { padding: 14px 16px 14px; }
+      .top-crest { margin-bottom: 5px; }
+      .sub-title-row { margin-bottom: 7px; }
+      .blessing-copy { font-size: 12.5px; line-height: 1.58; margin-bottom: 8px; }
+      .fortune-panel { min-height: 86px; margin-bottom: 10px; padding: 8px 12px; }
+      .tap-hint { margin-top: 7px; }
     }
   </style>
 </head>
 <body>
   <div class="stage" id="stage">
     <div class="pattern-layer" aria-hidden="true"></div>
-
-    <!-- Ambient sky layer: stars, bokeh, rising sky lanterns, drifting rose-gold petals -->
-    <canvas id="skyCanvas" aria-hidden="true"></canvas>
-
-    <!-- Silky additive fireworks & touch-drag meteor ribbon layer -->
-    <canvas id="fireworks" aria-hidden="true"></canvas>
-
     <div class="ambient-glow" aria-hidden="true"></div>
 
-    <!-- Delicate swaying silk lanterns -->
+    <!-- Single unified high-FPS canvas (sky, stars, bokeh, sky lanterns, petals, fireworks, swipe ribbon) -->
+    <canvas id="scene" aria-hidden="true"></canvas>
+
+    <!-- Delicate swaying silk lanterns with built-in SVG soft halo (zero CSS drop-shadow!) -->
     <div class="lantern-wrap lantern-left" aria-hidden="true">
-      <svg class="lantern-svg" viewBox="0 0 64 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="lantern-svg" viewBox="0 0 80 128" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="lg1" cx="50%" cy="44%" r="58%">
-            <stop offset="0%" stop-color="#ff9978"/>
-            <stop offset="44%" stop-color="#c91f38"/>
+          <radialGradient id="halo1" cx="50%" cy="46%" r="48%">
+            <stop offset="0%" stop-color="rgba(255,172,96,0.42)"/>
+            <stop offset="55%" stop-color="rgba(255,112,68,0.14)"/>
+            <stop offset="100%" stop-color="rgba(255,100,60,0)"/>
+          </radialGradient>
+          <radialGradient id="lg1" cx="50%" cy="42%" r="58%">
+            <stop offset="0%" stop-color="#ffaa7a"/>
+            <stop offset="46%" stop-color="#cc1e36"/>
             <stop offset="100%" stop-color="#5d0718"/>
           </radialGradient>
           <linearGradient id="goldCap1" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -700,24 +640,30 @@
             <stop offset="100%" stop-color="#a86a24"/>
           </linearGradient>
         </defs>
-        <line x1="32" y1="0" x2="32" y2="20" stroke="#f5cb88" stroke-width="1.5"/>
-        <rect x="21" y="19" width="22" height="5" rx="2.2" fill="url(#goldCap1)"/>
-        <ellipse cx="32" cy="48" rx="22" ry="24.5" fill="url(#lg1)" stroke="rgba(255,222,162,0.82)" stroke-width="0.9"/>
-        <ellipse cx="32" cy="48" rx="13.5" ry="24" stroke="rgba(255,226,178,0.4)" stroke-width="0.8"/>
-        <ellipse cx="32" cy="48" rx="5.5" ry="24" stroke="rgba(255,226,178,0.28)" stroke-width="0.7"/>
-        <text x="32" y="54.5" text-anchor="middle" font-family="STSong, Songti SC, serif" font-size="18" font-weight="700" fill="#ffefd0">福</text>
-        <rect x="21" y="72" width="22" height="5" rx="2.2" fill="url(#goldCap1)"/>
-        <circle cx="32" cy="81" r="2.4" fill="#ffe1a4"/>
-        <path d="M32 84 L32 108 M28.5 85 L26.2 105 M35.5 85 L37.8 105" stroke="#f2c482" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="40" cy="56" r="38" fill="url(#halo1)"/>
+        <line x1="40" y1="0" x2="40" y2="26" stroke="#f5cb88" stroke-width="1.5"/>
+        <rect x="29" y="25" width="22" height="5" rx="2.2" fill="url(#goldCap1)"/>
+        <ellipse cx="40" cy="54" rx="21.5" ry="24" fill="url(#lg1)" stroke="rgba(255,226,168,0.88)" stroke-width="0.9"/>
+        <ellipse cx="40" cy="54" rx="13" ry="23.5" stroke="rgba(255,226,178,0.42)" stroke-width="0.8"/>
+        <ellipse cx="40" cy="54" rx="5.2" ry="23.5" stroke="rgba(255,226,178,0.28)" stroke-width="0.7"/>
+        <text x="40" y="60.5" text-anchor="middle" font-family="STSong, Songti SC, serif" font-size="18" font-weight="700" fill="#ffefd0">福</text>
+        <rect x="29" y="77" width="22" height="5" rx="2.2" fill="url(#goldCap1)"/>
+        <circle cx="40" cy="86" r="2.4" fill="#ffe1a4"/>
+        <path d="M40 89 L40 114 M36.5 90 L34.2 110 M43.5 90 L45.8 110" stroke="#f2c482" stroke-width="1.3" stroke-linecap="round"/>
       </svg>
     </div>
 
     <div class="lantern-wrap lantern-right" aria-hidden="true">
-      <svg class="lantern-svg" viewBox="0 0 64 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg class="lantern-svg" viewBox="0 0 80 128" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="lg2" cx="50%" cy="44%" r="58%">
-            <stop offset="0%" stop-color="#ff9978"/>
-            <stop offset="44%" stop-color="#c91f38"/>
+          <radialGradient id="halo2" cx="50%" cy="46%" r="48%">
+            <stop offset="0%" stop-color="rgba(255,172,96,0.42)"/>
+            <stop offset="55%" stop-color="rgba(255,112,68,0.14)"/>
+            <stop offset="100%" stop-color="rgba(255,100,60,0)"/>
+          </radialGradient>
+          <radialGradient id="lg2" cx="50%" cy="42%" r="58%">
+            <stop offset="0%" stop-color="#ffaa7a"/>
+            <stop offset="46%" stop-color="#cc1e36"/>
             <stop offset="100%" stop-color="#5d0718"/>
           </radialGradient>
           <linearGradient id="goldCap2" x1="0%" y1="0%" x2="100%" y2="0%">
@@ -726,40 +672,41 @@
             <stop offset="100%" stop-color="#a86a24"/>
           </linearGradient>
         </defs>
-        <line x1="32" y1="0" x2="32" y2="24" stroke="#f5cb88" stroke-width="1.5"/>
-        <rect x="21" y="23" width="22" height="5" rx="2.2" fill="url(#goldCap2)"/>
-        <ellipse cx="32" cy="52" rx="22" ry="24.5" fill="url(#lg2)" stroke="rgba(255,222,162,0.82)" stroke-width="0.9"/>
-        <ellipse cx="32" cy="52" rx="13.5" ry="24" stroke="rgba(255,226,178,0.4)" stroke-width="0.8"/>
-        <ellipse cx="32" cy="52" rx="5.5" ry="24" stroke="rgba(255,226,178,0.28)" stroke-width="0.7"/>
-        <text x="32" y="58.5" text-anchor="middle" font-family="STSong, Songti SC, serif" font-size="18" font-weight="700" fill="#ffefd0">吉</text>
-        <rect x="21" y="76" width="22" height="5" rx="2.2" fill="url(#goldCap2)"/>
-        <circle cx="32" cy="85" r="2.4" fill="#ffe1a4"/>
-        <path d="M32 88 L32 112 M28.5 89 L26.2 109 M35.5 89 L37.8 109" stroke="#f2c482" stroke-width="1.3" stroke-linecap="round"/>
+        <circle cx="40" cy="60" r="38" fill="url(#halo2)"/>
+        <line x1="40" y1="0" x2="40" y2="30" stroke="#f5cb88" stroke-width="1.5"/>
+        <rect x="29" y="29" width="22" height="5" rx="2.2" fill="url(#goldCap2)"/>
+        <ellipse cx="40" cy="58" rx="21.5" ry="24" fill="url(#lg2)" stroke="rgba(255,226,168,0.88)" stroke-width="0.9"/>
+        <ellipse cx="40" cy="58" rx="13" ry="23.5" stroke="rgba(255,226,178,0.42)" stroke-width="0.8"/>
+        <ellipse cx="40" cy="58" rx="5.2" ry="23.5" stroke="rgba(255,226,178,0.28)" stroke-width="0.7"/>
+        <text x="40" y="64.5" text-anchor="middle" font-family="STSong, Songti SC, serif" font-size="18" font-weight="700" fill="#ffefd0">吉</text>
+        <rect x="29" y="81" width="22" height="5" rx="2.2" fill="url(#goldCap2)"/>
+        <circle cx="40" cy="90" r="2.4" fill="#ffe1a4"/>
+        <path d="M40 93 L40 118 M36.5 94 L34.2 114 M43.5 94 L45.8 114" stroke="#f2c482" stroke-width="1.3" stroke-linecap="round"/>
       </svg>
     </div>
 
-    <!-- Centered crystal frosted-glass blessing card -->
-    <main class="card-shell">
+    <!-- Compact floating frosted-glass card -->
+    <main class="card-shell" id="cardShell">
       <section class="blessing-card" id="blessingCard" aria-label="新年祝福卡片">
         <svg class="corner corner-tl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffdea6" stroke-width="1.35" stroke-linecap="round"/>
-          <path d="M7 16V7H16" stroke="rgba(255,232,196,0.68)" stroke-width="0.95"/>
-          <circle cx="7" cy="7" r="1.4" fill="#ffefd0"/>
+          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffdea6" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M7 16V7H16" stroke="rgba(255,232,196,0.7)" stroke-width="1"/>
+          <circle cx="7" cy="7" r="1.5" fill="#ffefd0"/>
         </svg>
         <svg class="corner corner-tr" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffdea6" stroke-width="1.35" stroke-linecap="round"/>
-          <path d="M7 16V7H16" stroke="rgba(255,232,196,0.68)" stroke-width="0.95"/>
-          <circle cx="7" cy="7" r="1.4" fill="#ffefd0"/>
+          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffdea6" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M7 16V7H16" stroke="rgba(255,232,196,0.7)" stroke-width="1"/>
+          <circle cx="7" cy="7" r="1.5" fill="#ffefd0"/>
         </svg>
         <svg class="corner corner-bl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffdea6" stroke-width="1.35" stroke-linecap="round"/>
-          <path d="M7 16V7H16" stroke="rgba(255,232,196,0.68)" stroke-width="0.95"/>
-          <circle cx="7" cy="7" r="1.4" fill="#ffefd0"/>
+          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffdea6" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M7 16V7H16" stroke="rgba(255,232,196,0.7)" stroke-width="1"/>
+          <circle cx="7" cy="7" r="1.5" fill="#ffefd0"/>
         </svg>
         <svg class="corner corner-br" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffdea6" stroke-width="1.35" stroke-linecap="round"/>
-          <path d="M7 16V7H16" stroke="rgba(255,232,196,0.68)" stroke-width="0.95"/>
-          <circle cx="7" cy="7" r="1.4" fill="#ffefd0"/>
+          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffdea6" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M7 16V7H16" stroke="rgba(255,232,196,0.7)" stroke-width="1"/>
+          <circle cx="7" cy="7" r="1.5" fill="#ffefd0"/>
         </svg>
 
         <div class="top-crest">
@@ -782,8 +729,7 @@
 
         <p class="blessing-copy">
           愿漫天烟火为你而亮，新岁温柔且绵长<br />
-          所有美好如约而至，所念皆有回响<br />
-          愿你眼里有星光，心里常欢喜，天天开心
+          所有美好如约而至，眼里有星光，天天开心
         </p>
 
         <div class="fortune-panel" id="fortunePanel" aria-live="polite">
@@ -813,7 +759,7 @@
         </button>
       </section>
 
-      <div class="tap-hint">轻触绽放专属烟花 · 滑动指尖绘出流星</div>
+      <div class="tap-hint">轻触夜空绽放专属烟花 · 滑动绘出流星</div>
     </main>
 
     <div class="horizon-spark" aria-hidden="true"></div>
@@ -823,15 +769,19 @@
     (function () {
       'use strict';
 
-      // ---------- Viewport sync & anti-scroll/anti-zoom for WeChat ----------
+      // ---------- Viewport sync & strict anti-scroll/anti-zoom for WeChat ----------
+      function getViewportSize() {
+        return {
+          w: window.innerWidth || document.documentElement.clientWidth || 375,
+          h: window.innerHeight || document.documentElement.clientHeight || 667
+        };
+      }
+
       function syncViewportHeight() {
-        document.documentElement.style.setProperty('--vh', (window.innerHeight * 0.01) + 'px');
+        var sz = getViewportSize();
+        document.documentElement.style.setProperty('--vh', (sz.h * 0.01) + 'px');
       }
       syncViewportHeight();
-      window.addEventListener('resize', syncViewportHeight);
-      window.addEventListener('orientationchange', function () {
-        setTimeout(syncViewportHeight, 120);
-      });
 
       document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
       document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
@@ -865,58 +815,68 @@
           for (var i = 0; i < FORTUNES.length; i++) fortuneBag.push(i);
           for (var j = fortuneBag.length - 1; j > 0; j--) {
             var k = Math.floor(Math.random() * (j + 1));
-            var t = fortuneBag[j];
+            var tmp = fortuneBag[j];
             fortuneBag[j] = fortuneBag[k];
-            fortuneBag[k] = t;
+            fortuneBag[k] = tmp;
           }
           if (fortuneBag[0] === lastFortuneIdx && fortuneBag.length > 1) {
-            var s = fortuneBag[0];
+            var sw = fortuneBag[0];
             fortuneBag[0] = fortuneBag[fortuneBag.length - 1];
-            fortuneBag[fortuneBag.length - 1] = s;
+            fortuneBag[fortuneBag.length - 1] = sw;
           }
         }
         lastFortuneIdx = fortuneBag.shift();
         return FORTUNES[lastFortuneIdx];
       }
 
-      // ---------- Pre-rendered Sprite Atlas (zero per-frame gradient/shadow overhead!) ----------
-      function makeGlowSprite(size, inner, mid, outer) {
+      // ---------- Pre-rendered Crisp Sprite Atlas (identical optical bloom on iOS & Android X5!) ----------
+      function makeSparkSprite(size, core, mid, outerRgb) {
         var c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
+        c.width = size; c.height = size;
         var g = c.getContext('2d');
-        var half = size * 0.5;
-        var grad = g.createRadialGradient(half, half, 0, half, half, half);
-        grad.addColorStop(0, inner);
-        grad.addColorStop(0.14, mid);
-        grad.addColorStop(0.42, outer.replace(',0)', ',0.14)'));
-        grad.addColorStop(1, outer);
-        g.fillStyle = grad;
+        var h = size * 0.5;
+        var gr = g.createRadialGradient(h, h, 0, h, h, h);
+        gr.addColorStop(0, core);
+        gr.addColorStop(0.22, mid);
+        gr.addColorStop(0.55, 'rgba(' + outerRgb + ',0.22)');
+        gr.addColorStop(1, 'rgba(' + outerRgb + ',0)');
+        g.fillStyle = gr;
         g.fillRect(0, 0, size, size);
         return c;
       }
 
-      function makeStarSprite(size, color) {
+      function makeSoftSprite(size, c0, c1, c2) {
         var c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
+        c.width = size; c.height = size;
         var g = c.getContext('2d');
         var h = size * 0.5;
-        // Soft halo
-        var halo = g.createRadialGradient(h, h, 0, h, h, h);
-        halo.addColorStop(0, color);
-        halo.addColorStop(0.22, 'rgba(255, 240, 210, 0.55)');
-        halo.addColorStop(1, 'rgba(255, 210, 150, 0)');
-        g.fillStyle = halo;
+        var gr = g.createRadialGradient(h, h, 0, h, h, h);
+        gr.addColorStop(0, c0);
+        gr.addColorStop(0.42, c1);
+        gr.addColorStop(1, c2);
+        g.fillStyle = gr;
         g.fillRect(0, 0, size, size);
-        // Delicate 4-point cross ray
+        return c;
+      }
+
+      function makeStarSprite(size) {
+        var c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        var g = c.getContext('2d');
+        var h = size * 0.5;
+        var gr = g.createRadialGradient(h, h, 0, h, h, h);
+        gr.addColorStop(0, 'rgba(255,254,244,1)');
+        gr.addColorStop(0.25, 'rgba(255,236,192,0.58)');
+        gr.addColorStop(1, 'rgba(255,204,132,0)');
+        g.fillStyle = gr;
+        g.fillRect(0, 0, size, size);
         g.fillStyle = '#fffdf8';
         g.beginPath();
-        g.moveTo(h, h * 0.14);
-        g.quadraticCurveTo(h * 1.07, h * 0.93, h * 1.86, h);
-        g.quadraticCurveTo(h * 1.07, h * 1.07, h, h * 1.86);
-        g.quadraticCurveTo(h * 0.93, h * 1.07, h * 0.14, h);
-        g.quadraticCurveTo(h * 0.93, h * 0.93, h, h * 0.14);
+        g.moveTo(h, h * 0.12);
+        g.quadraticCurveTo(h * 1.07, h * 0.93, h * 1.88, h);
+        g.quadraticCurveTo(h * 1.07, h * 1.07, h, h * 1.88);
+        g.quadraticCurveTo(h * 0.93, h * 1.07, h * 0.12, h);
+        g.quadraticCurveTo(h * 0.93, h * 0.93, h, h * 0.12);
         g.closePath();
         g.fill();
         return c;
@@ -924,15 +884,14 @@
 
       function makePetalSprite(size) {
         var c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
+        c.width = size; c.height = size;
         var g = c.getContext('2d');
         g.translate(size * 0.5, size * 0.5);
-        var grad = g.createLinearGradient(-size * 0.3, -size * 0.35, size * 0.3, size * 0.35);
-        grad.addColorStop(0, 'rgba(255, 238, 224, 0.92)');
-        grad.addColorStop(0.45, 'rgba(255, 178, 176, 0.85)');
-        grad.addColorStop(1, 'rgba(224, 102, 118, 0.38)');
-        g.fillStyle = grad;
+        var gr = g.createLinearGradient(-size * 0.28, -size * 0.36, size * 0.28, size * 0.36);
+        gr.addColorStop(0, 'rgba(255,242,232,0.94)');
+        gr.addColorStop(0.5, 'rgba(255,176,176,0.86)');
+        gr.addColorStop(1, 'rgba(224,96,118,0.42)');
+        g.fillStyle = gr;
         g.beginPath();
         g.moveTo(0, -size * 0.38);
         g.bezierCurveTo(size * 0.34, -size * 0.24, size * 0.34, size * 0.22, 0, size * 0.38);
@@ -943,27 +902,22 @@
 
       function makeLanternSprite(size) {
         var c = document.createElement('canvas');
-        c.width = size;
-        c.height = size;
+        c.width = size; c.height = size;
         var g = c.getContext('2d');
         var h = size * 0.5;
-        // Soft atmospheric warm glow halo
         var halo = g.createRadialGradient(h, h, 0, h, h, h);
-        halo.addColorStop(0, 'rgba(255, 212, 138, 0.55)');
-        halo.addColorStop(0.35, 'rgba(255, 148, 86, 0.2)');
-        halo.addColorStop(1, 'rgba(255, 120, 60, 0)');
+        halo.addColorStop(0, 'rgba(255,212,132,0.62)');
+        halo.addColorStop(0.38, 'rgba(255,148,84,0.22)');
+        halo.addColorStop(1, 'rgba(255,120,60,0)');
         g.fillStyle = halo;
         g.fillRect(0, 0, size, size);
-        // Tiny glowing Kongming lantern body
-        var lw = size * 0.26;
-        var lh = size * 0.34;
-        var bx = h - lw * 0.5;
-        var by = h - lh * 0.55;
-        var bodyGrad = g.createLinearGradient(0, by, 0, by + lh);
-        bodyGrad.addColorStop(0, 'rgba(255, 206, 132, 0.85)');
-        bodyGrad.addColorStop(0.6, 'rgba(255, 238, 194, 0.96)');
-        bodyGrad.addColorStop(1, '#fffaf0');
-        g.fillStyle = bodyGrad;
+        var lw = size * 0.27, lh = size * 0.35;
+        var bx = h - lw * 0.5, by = h - lh * 0.56;
+        var bg = g.createLinearGradient(0, by, 0, by + lh);
+        bg.addColorStop(0, 'rgba(255,198,118,0.92)');
+        bg.addColorStop(0.6, 'rgba(255,238,192,0.98)');
+        bg.addColorStop(1, '#fffdf4');
+        g.fillStyle = bg;
         g.beginPath();
         g.moveTo(bx + lw * 0.18, by);
         g.lineTo(bx + lw * 0.82, by);
@@ -976,57 +930,46 @@
       }
 
       var SPRITES = {
-        white: makeGlowSprite(64, 'rgba(255,254,248,1)', 'rgba(255,232,188,0.48)', 'rgba(255,190,120,0)'),
-        gold: makeGlowSprite(64, 'rgba(255,250,224,1)', 'rgba(255,204,98,0.52)', 'rgba(255,160,40,0)'),
-        champagne: makeGlowSprite(64, 'rgba(255,252,240,1)', 'rgba(255,222,162,0.50)', 'rgba(244,176,96,0)'),
-        rose: makeGlowSprite(64, 'rgba(255,240,238,1)', 'rgba(255,152,158,0.52)', 'rgba(232,84,112,0)'),
-        blush: makeGlowSprite(64, 'rgba(255,248,244,1)', 'rgba(255,192,174,0.50)', 'rgba(240,128,128,0)'),
-        crimson: makeGlowSprite(64, 'rgba(255,236,228,1)', 'rgba(255,102,110,0.52)', 'rgba(200,32,64,0)'),
-        // Subtle bokeh halo uses separate soft gradient stops (no sharp inner pin!)
-        bokehGold: (function () {
-          var c = document.createElement('canvas'); c.width = 96; c.height = 96;
-          var g = c.getContext('2d'); var gr = g.createRadialGradient(48, 48, 0, 48, 48, 48);
-          gr.addColorStop(0, 'rgba(255,226,162,0.34)'); gr.addColorStop(0.45, 'rgba(255,192,118,0.14)'); gr.addColorStop(1, 'rgba(255,180,100,0)');
-          g.fillStyle = gr; g.fillRect(0, 0, 96, 96); return c;
-        })(),
-        bokehRose: (function () {
-          var c = document.createElement('canvas'); c.width = 96; c.height = 96;
-          var g = c.getContext('2d'); var gr = g.createRadialGradient(48, 48, 0, 48, 48, 48);
-          gr.addColorStop(0, 'rgba(255,182,190,0.30)'); gr.addColorStop(0.45, 'rgba(255,132,148,0.12)'); gr.addColorStop(1, 'rgba(240,110,132,0)');
-          g.fillStyle = gr; g.fillRect(0, 0, 96, 96); return c;
-        })(),
-        star: makeStarSprite(48, 'rgba(255,248,224,0.92)'),
-        petal: makePetalSprite(40),
-        lantern: makeLanternSprite(64)
+        white:     makeSparkSprite(48, '#fffef8', 'rgba(255,238,194,0.82)', '255,204,132'),
+        gold:      makeSparkSprite(48, '#fff9de', 'rgba(255,210,104,0.85)', '255,168,42'),
+        champagne: makeSparkSprite(48, '#fffdf2', 'rgba(255,224,158,0.82)', '248,184,96'),
+        rose:      makeSparkSprite(48, '#fff2f2', 'rgba(255,148,162,0.86)', '242,84,118'),
+        blush:     makeSparkSprite(48, '#fff7f2', 'rgba(255,192,172,0.82)', '244,126,128'),
+        crimson:   makeSparkSprite(48, '#fff0ec', 'rgba(255,104,116,0.86)', '218,38,72'),
+        bokehGold: makeSoftSprite(72, 'rgba(255,226,162,0.28)', 'rgba(255,190,116,0.11)', 'rgba(255,180,100,0)'),
+        bokehRose: makeSoftSprite(72, 'rgba(255,182,192,0.26)', 'rgba(255,132,148,0.10)', 'rgba(240,110,132,0)'),
+        star:      makeStarSprite(44),
+        petal:     makePetalSprite(36),
+        lantern:   makeLanternSprite(64)
       };
 
-      var PALETTE_DEFS = [
-        { colors: ['#fff7dc', '#ffd172', '#f2aa36'], sprites: [SPRITES.white, SPRITES.gold, SPRITES.champagne] },          // Molten Champagne Gold
-        { colors: ['#fff0ef', '#ffa4ae', '#ff647d'], sprites: [SPRITES.white, SPRITES.rose, SPRITES.crimson] },            // Velvet Rose Gold
-        { colors: ['#fff4e4', '#ffca98', '#ff8e84'], sprites: [SPRITES.champagne, SPRITES.blush, SPRITES.rose] },          // Sunset Peach Silk
-        { colors: ['#fff8e8', '#ffd888', '#ff7078'], sprites: [SPRITES.white, SPRITES.gold, SPRITES.rose] },               // Festive Ruby & Gold
-        { colors: ['#ffffff', '#ffe5a8', '#f5b85c'], sprites: [SPRITES.white, SPRITES.champagne, SPRITES.gold] },          // Luminous Pearl Brocade
-        { colors: ['#fff2ee', '#ffc4c0', '#ff8da1'], sprites: [SPRITES.white, SPRITES.blush, SPRITES.rose] }               // Blossom Blush
+      var PALETTES = [
+        { colors: ['#fff4d0', '#ffca64', '#f5a630'], sprites: [SPRITES.white, SPRITES.gold, SPRITES.champagne] },
+        { colors: ['#ffecee', '#ff92a4', '#ff5476'], sprites: [SPRITES.white, SPRITES.rose, SPRITES.crimson] },
+        { colors: ['#fff2e0', '#ffc48c', '#ff8078'], sprites: [SPRITES.champagne, SPRITES.blush, SPRITES.rose] },
+        { colors: ['#fff7e2', '#ffd67a', '#ff6472'], sprites: [SPRITES.white, SPRITES.gold, SPRITES.rose] },
+        { colors: ['#ffffff', '#ffe29c', '#f5b44c'], sprites: [SPRITES.white, SPRITES.champagne, SPRITES.gold] },
+        { colors: ['#fff0ec', '#ffbab8', '#ff7e96'], sprites: [SPRITES.white, SPRITES.blush, SPRITES.rose] }
       ];
 
-      // ---------- Dual-Canvas Setup ----------
-      var skyCanvas = document.getElementById('skyCanvas');
-      var skyCtx = skyCanvas.getContext('2d');
-      var fwCanvas = document.getElementById('fireworks');
-      var fwCtx = fwCanvas.getContext('2d');
+      // ---------- Single Unified Canvas & Dynamic Open-Sky Measurement ----------
+      var canvas = document.getElementById('scene');
+      var ctx = canvas.getContext('2d');
+      var cardShell = document.getElementById('cardShell');
+      var blessingCard = document.getElementById('blessingCard');
+      var drawBtn = document.getElementById('drawBtn');
 
-      var width = window.innerWidth;
-      var height = window.innerHeight;
-      var isMobile = width < 640;
-      var MAX_PARTICLES = isMobile ? 820 : 1280;
+      var width = 375;
+      var height = 667;
+      var isPortrait = true;
+      var skyBottom = 260;
+      var MAX_PARTICLES = 680;
+      var TRAIL_LEN = 8; // Time-sampled curved history (identical ribbon length at 30/60/90/120/144Hz!)
 
-      // Ambient sky arrays
       var stars = [];
       var bokehs = [];
       var skyLanterns = [];
       var petals = [];
-
-      // Fireworks arrays (use O(1) swap-and-pop for zero GC stutter!)
       var rockets = [];
       var particles = [];
       var shockwaves = [];
@@ -1037,288 +980,260 @@
       }
 
       function pickPalette() {
-        return PALETTE_DEFS[Math.floor(Math.random() * PALETTE_DEFS.length)];
+        return PALETTES[Math.floor(Math.random() * PALETTES.length)];
       }
 
-      function initSkyScene() {
+      function updateSkyBounds() {
+        var rect = blessingCard.getBoundingClientRect();
+        if (isPortrait) {
+          // On phones, fireworks theater is the wide-open panoramic sky right ABOVE the card!
+          skyBottom = Math.max(height * 0.22, Math.min(height * 0.48, rect.top - 10));
+        } else {
+          // On desktop/landscape, use the full upper sky + flanking wings
+          skyBottom = height * 0.44;
+        }
+      }
+
+      function initAmbient() {
         var i;
         stars.length = 0;
-        var starN = isMobile ? 42 : 72;
+        var starN = isPortrait ? 38 : 64;
         for (i = 0; i < starN; i++) {
           stars.push({
             x: Math.random() * width,
-            y: Math.random() * height * 0.78,
-            size: rand(7, 16),
+            y: Math.random() * (isPortrait ? skyBottom * 1.45 : height * 0.72),
+            size: rand(isPortrait ? 8 : 9, isPortrait ? 18 : 20),
             phase: Math.random() * Math.PI * 2,
-            speed: rand(0.9, 2.4),
-            base: rand(0.28, 0.72),
-            cross: Math.random() < 0.28
+            speed: rand(1.1, 2.5),
+            base: rand(0.32, 0.85),
+            cross: Math.random() < 0.36
           });
         }
 
         bokehs.length = 0;
-        var bokehN = isMobile ? 12 : 18;
+        var bokehN = isPortrait ? 9 : 14;
         for (i = 0; i < bokehN; i++) {
           bokehs.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            size: rand(isMobile ? 54 : 72, isMobile ? 128 : 178),
-            vy: rand(4, 11),
-            drift: rand(4, 12),
+            size: rand(64, isPortrait ? 132 : 176),
+            vy: rand(5, 11),
+            drift: rand(5, 12),
             phase: Math.random() * Math.PI * 2,
-            alpha: rand(0.22, 0.48),
-            rose: Math.random() < 0.45
+            alpha: rand(0.28, 0.56),
+            rose: Math.random() < 0.46
           });
         }
 
         skyLanterns.length = 0;
-        var lanN = isMobile ? 7 : 12;
+        var lanN = isPortrait ? 7 : 12;
         for (i = 0; i < lanN; i++) {
           skyLanterns.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            size: rand(isMobile ? 22 : 26, isMobile ? 42 : 52),
-            vy: rand(9, 19),
-            swayAmp: rand(8, 22),
+            size: rand(isPortrait ? 24 : 28, isPortrait ? 44 : 54),
+            vy: rand(9, 18),
+            swayAmp: rand(8, 20),
             swayFreq: rand(0.45, 0.9),
             phase: Math.random() * Math.PI * 2,
-            alpha: rand(0.32, 0.72)
+            alpha: rand(0.42, 0.86)
           });
         }
 
         petals.length = 0;
-        var petN = isMobile ? 14 : 24;
+        var petN = isPortrait ? 12 : 20;
         for (i = 0; i < petN; i++) {
           petals.push({
             x: Math.random() * width,
             y: Math.random() * height,
-            size: rand(8, 15),
+            size: rand(9, 15),
             vy: rand(14, 28),
-            vx: rand(6, 18),
+            vx: rand(6, 16),
             rot: Math.random() * Math.PI * 2,
-            vrot: rand(-1.4, 1.4),
+            vrot: rand(-1.3, 1.3),
             phase: Math.random() * Math.PI * 2,
-            alpha: rand(0.26, 0.58)
+            alpha: rand(0.32, 0.65)
           });
         }
       }
 
-      function resizeCanvases() {
-        width = window.innerWidth;
-        height = window.innerHeight;
-        isMobile = width < 640;
-        MAX_PARTICLES = isMobile ? 820 : 1280;
+      function resize() {
+        syncViewportHeight();
+        var sz = getViewportSize();
+        width = sz.w;
+        height = sz.h;
+        isPortrait = width < 720;
+        MAX_PARTICLES = isPortrait ? 680 : 1120;
 
-        // Ambient soft layer uses capped 1.5x DPR for ultra-silky fill rate
-        var skyDpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        skyCanvas.width = Math.round(width * skyDpr);
-        skyCanvas.height = Math.round(height * skyDpr);
-        skyCanvas.style.width = width + 'px';
-        skyCanvas.style.height = height + 'px';
-        skyCtx.setTransform(skyDpr, 0, 0, skyDpr, 0, 0);
+        // Capped at 1.75 on huge-DPR phones for razor sharpness + sustained silky 60fps in WeChat
+        var dpr = Math.min(window.devicePixelRatio || 1, isPortrait ? 1.75 : 2);
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-        // Crisp fireworks layer uses up to 2x DPR
-        var fwDpr = Math.min(window.devicePixelRatio || 1, 2);
-        fwCanvas.width = Math.round(width * fwDpr);
-        fwCanvas.height = Math.round(height * fwDpr);
-        fwCanvas.style.width = width + 'px';
-        fwCanvas.style.height = height + 'px';
-        fwCtx.setTransform(fwDpr, 0, 0, fwDpr, 0, 0);
-
-        initSkyScene();
+        updateSkyBounds();
+        initAmbient();
       }
 
-      // ---------- O(1) Swap-Remove Helpers ----------
       function swapRemove(arr, i) {
         var last = arr.length - 1;
         if (i !== last) arr[i] = arr[last];
         arr.pop();
       }
 
-      function spawnParticle(p) {
+      // Pre-allocated flat history arrays per particle slot -> ZERO GC churn during bursts!
+      function pushParticle(x, y, vx, vy, maxLife, size, color, sprite, gravity, drag, flicker, starTip, isFlash) {
         if (particles.length >= MAX_PARTICLES) return;
+        var p = {
+          x: x, y: y, vx: vx, vy: vy,
+          life: 0, maxLife: maxLife,
+          size: size, color: color, sprite: sprite,
+          gravity: gravity, drag: drag,
+          flicker: flicker, starTip: starTip, isFlash: isFlash,
+          tx: isFlash ? null : new Float32Array(TRAIL_LEN),
+          ty: isFlash ? null : new Float32Array(TRAIL_LEN),
+          head: 0,
+          count: 0,
+          sampleAcc: 0
+        };
+        if (!isFlash) {
+          p.tx[0] = x;
+          p.ty[0] = y;
+          p.count = 1;
+        }
         particles.push(p);
       }
 
       function spawnShockwave(x, y, maxR, color) {
-        shockwaves.push({
-          x: x,
-          y: y,
-          r: 6,
-          maxR: maxR,
-          alpha: 0.65,
-          color: color
-        });
+        shockwaves.push({ x: x, y: y, r: 6, maxR: maxR, alpha: 0.72, color: color });
       }
 
-      // ---------- Romantic Choreographed Firework Shells ----------
+      // ---------- High-Impact Panoramic Romantic Firework Shells ----------
       function explode(x, y, options) {
         options = options || {};
         var pal = options.palette || pickPalette();
         var scale = options.scale || 1;
         var style = options.style;
         if (!style) {
-          var roll = Math.random();
-          if (roll < 0.22) style = 'willow';
-          else if (roll < 0.42) style = 'heart';
-          else if (roll < 0.58) style = 'blossom';
-          else if (roll < 0.74) style = 'peony';
-          else if (roll < 0.88) style = 'ring';
+          var r = Math.random();
+          if (r < 0.25) style = 'willow';
+          else if (r < 0.46) style = 'heart';
+          else if (r < 0.64) style = 'blossom';
+          else if (r < 0.80) style = 'peony';
+          else if (r < 0.90) style = 'ring';
           else style = 'brocade';
         }
 
-        // Optical flash bloom (pre-rendered sprite)
-        var flashSprite = style === 'heart' ? SPRITES.rose : pal.sprites[1];
-        spawnShockwave(x, y, (isMobile ? 58 : 84) * scale, style === 'heart' ? '#ffb8c2' : pal.colors[1]);
-        spawnParticle({
-          x: x, y: y, vx: 0, vy: 0,
-          life: 0, maxLife: 0.34,
-          size: (isMobile ? 96 : 138) * scale,
-          color: pal.colors[0], sprite: flashSprite,
-          gravity: 0, drag: 1, streak: 0,
-          flicker: false, isFlash: true, starTip: false
-        });
+        // Luminous warm flash bloom
+        var flashSp = style === 'heart' ? SPRITES.rose : pal.sprites[1];
+        spawnShockwave(x, y, (isPortrait ? 64 : 92) * scale, style === 'heart' ? '#ffb4c2' : pal.colors[1]);
+        pushParticle(x, y, 0, 0, 0.36, (isPortrait ? 120 : 165) * scale, pal.colors[0], flashSp, 0, 1, false, false, true);
 
-        var baseN = isMobile ? 58 : 88;
+        // Generous vivid burst radius scaled cleanly to the panoramic mobile sky
+        var baseN = isPortrait ? 52 : 76;
         var count = Math.round(baseN * scale);
         var i, a, sp, k;
 
         if (style === 'heart') {
-          var heartPal = PALETTE_DEFS[1]; // Rose-gold & champagne
-          var outerH = Math.round(count * 0.72);
-          var innerH = Math.round(count * 0.30);
-          var hScale = (isMobile ? 13.5 : 17.5) * scale;
+          var outerH = Math.round(count * 0.74);
+          var innerH = Math.round(count * 0.26);
+          var targetHalf = isPortrait ? Math.min(width * 0.25, skyBottom * 0.38) : 132;
+          var hScale = (targetHalf / (16 * 0.463)) * scale;
           for (i = 0; i < outerH; i++) {
             a = (Math.PI * 2 * i) / outerH;
             var sinA = Math.sin(a);
             var hx = 16 * sinA * sinA * sinA;
             var hy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a));
-            spawnParticle({
-              x: x, y: y,
-              vx: hx * hScale * rand(0.96, 1.04),
-              vy: hy * hScale * rand(0.96, 1.04),
-              life: 0, maxLife: rand(1.65, 2.3),
-              size: rand(8.5, 13),
-              color: i % 3 === 0 ? '#fff2e8' : heartPal.colors[1],
-              sprite: i % 3 === 0 ? SPRITES.champagne : SPRITES.rose,
-              gravity: 26, drag: 0.968, streak: 0.036,
-              flicker: true, isFlash: false, starTip: i % 5 === 0
-            });
+            k = i % 3;
+            pushParticle(
+              x, y,
+              hx * hScale * rand(0.96, 1.04),
+              hy * hScale * rand(0.96, 1.04),
+              rand(1.55, 2.15),
+              rand(10.5, 15.5),
+              k === 0 ? '#fff0ee' : (k === 1 ? '#ff92a6' : '#ffd288'),
+              k === 0 ? SPRITES.white : (k === 1 ? SPRITES.rose : SPRITES.champagne),
+              22, 0.964, true, i % 5 === 0, false
+            );
           }
           for (i = 0; i < innerH; i++) {
-            a = (Math.PI * 2 * i) / innerH + rand(-0.08, 0.08);
-            sp = rand(38, 108) * scale;
-            spawnParticle({
-              x: x, y: y,
-              vx: Math.cos(a) * sp,
-              vy: Math.sin(a) * sp,
-              life: 0, maxLife: rand(1.1, 1.6),
-              size: rand(6.5, 10),
-              color: '#ffe6d2',
-              sprite: SPRITES.champagne,
-              gravity: 28, drag: 0.955, streak: 0.024,
-              flicker: true, isFlash: false, starTip: false
-            });
-          }
-          return;
-        }
-
-        if (style === 'blossom') {
-          // 5-petal dreamy flower burst
-          var bN = Math.round(count * 0.9);
-          for (i = 0; i < bN; i++) {
-            a = (Math.PI * 2 * i) / bN;
-            var rMod = 0.62 + 0.42 * Math.abs(Math.cos(2.5 * a));
-            sp = (isMobile ? 168 : 215) * scale * rMod * rand(0.93, 1.06);
-            spawnParticle({
-              x: x, y: y,
-              vx: Math.cos(a) * sp,
-              vy: Math.sin(a) * sp,
-              life: 0, maxLife: rand(1.3, 1.9),
-              size: rand(7.5, 12),
-              color: i % 2 === 0 ? pal.colors[0] : pal.colors[1],
-              sprite: i % 2 === 0 ? pal.sprites[0] : pal.sprites[1],
-              gravity: 56, drag: 0.968, streak: 0.044,
-              flicker: true, isFlash: false, starTip: i % 7 === 0
-            });
+            a = (Math.PI * 2 * i) / innerH;
+            sp = rand(36, 95) * scale;
+            pushParticle(x, y, Math.cos(a) * sp, Math.sin(a) * sp, rand(1.0, 1.45), rand(8, 12), '#ffe6cc', SPRITES.champagne, 24, 0.95, true, false, false);
           }
           return;
         }
 
         if (style === 'willow') {
-          // Silky long-cascading golden willow rain
           var wN = Math.round(count * 0.88);
           for (i = 0; i < wN; i++) {
-            a = (Math.PI * 2 * i) / wN + rand(-0.08, 0.08);
-            sp = rand(88, 224) * scale * (isMobile ? 0.78 : 0.98);
-            spawnParticle({
-              x: x, y: y,
-              vx: Math.cos(a) * sp,
-              vy: Math.sin(a) * sp - 28,
-              life: 0, maxLife: rand(1.9, 2.75),
-              size: rand(6.5, 10.5),
-              color: i % 3 === 0 ? '#fff5dc' : '#ffc96c',
-              sprite: i % 3 === 0 ? SPRITES.white : SPRITES.gold,
-              gravity: 94, drag: 0.965, streak: 0.088,
-              flicker: true, isFlash: false, starTip: i % 8 === 0
-            });
+            a = (Math.PI * 2 * i) / wN + rand(-0.07, 0.07);
+            sp = rand(88, isPortrait ? 210 : 250) * scale;
+            pushParticle(
+              x, y,
+              Math.cos(a) * sp,
+              Math.sin(a) * sp - 24,
+              rand(1.65, 2.35),
+              rand(8.5, 13),
+              i % 3 === 0 ? '#fff6dc' : '#ffc860',
+              i % 3 === 0 ? SPRITES.white : SPRITES.gold,
+              96, 0.956, true, i % 7 === 0, false
+            );
+          }
+          return;
+        }
+
+        if (style === 'blossom') {
+          var bN = Math.round(count * 0.92);
+          for (i = 0; i < bN; i++) {
+            a = (Math.PI * 2 * i) / bN;
+            var rMod = 0.60 + 0.44 * Math.abs(Math.cos(2.5 * a));
+            sp = (isPortrait ? 185 : 230) * scale * rMod * rand(0.93, 1.06);
+            k = i % 2;
+            pushParticle(
+              x, y,
+              Math.cos(a) * sp, Math.sin(a) * sp,
+              rand(1.25, 1.78),
+              rand(9.5, 14.5),
+              pal.colors[k], pal.sprites[k],
+              52, 0.956, true, i % 6 === 0, false
+            );
           }
           return;
         }
 
         if (style === 'ring') {
-          var outerN = Math.round(count * 0.65);
-          var innerN = Math.round(count * 0.35);
-          var oSp = rand(180, 232) * scale * (isMobile ? 0.82 : 1);
-          for (i = 0; i < outerN; i++) {
-            a = (Math.PI * 2 * i) / outerN + rand(-0.03, 0.03);
+          var oN = Math.round(count * 0.66);
+          var iN = Math.round(count * 0.34);
+          var oSp = (isPortrait ? 188 : 235) * scale;
+          for (i = 0; i < oN; i++) {
+            a = (Math.PI * 2 * i) / oN + rand(-0.03, 0.03);
             sp = oSp * rand(0.95, 1.05);
-            spawnParticle({
-              x: x, y: y,
-              vx: Math.cos(a) * sp,
-              vy: Math.sin(a) * sp,
-              life: 0, maxLife: rand(1.25, 1.8),
-              size: rand(7.5, 12),
-              color: pal.colors[1], sprite: pal.sprites[1],
-              gravity: 78, drag: 0.962, streak: 0.046,
-              flicker: true, isFlash: false, starTip: i % 6 === 0
-            });
+            pushParticle(x, y, Math.cos(a) * sp, Math.sin(a) * sp, rand(1.15, 1.65), rand(9.5, 14), pal.colors[1], pal.sprites[1], 68, 0.955, true, i % 6 === 0, false);
           }
-          for (i = 0; i < innerN; i++) {
-            a = (Math.PI * 2 * i) / innerN;
-            sp = oSp * 0.48;
-            spawnParticle({
-              x: x, y: y,
-              vx: Math.cos(a) * sp,
-              vy: Math.sin(a) * sp,
-              life: 0, maxLife: rand(1.05, 1.45),
-              size: rand(6.5, 10),
-              color: pal.colors[2], sprite: pal.sprites[2],
-              gravity: 56, drag: 0.956, streak: 0.032,
-              flicker: false, isFlash: false, starTip: false
-            });
+          for (i = 0; i < iN; i++) {
+            a = (Math.PI * 2 * i) / iN;
+            sp = oSp * 0.50;
+            pushParticle(x, y, Math.cos(a) * sp, Math.sin(a) * sp, rand(1.0, 1.38), rand(8, 12), pal.colors[0], pal.sprites[0], 48, 0.95, false, false, false);
           }
           return;
         }
 
         if (style === 'confetti') {
-          // Graceful romantic champagne & rose petal-spark fountain from the button
-          var cn = Math.round(count * 0.95);
+          var cn = Math.round(count * 0.85);
           for (i = 0; i < cn; i++) {
             a = rand(-Math.PI * 0.94, -Math.PI * 0.06);
-            sp = rand(120, 325) * scale * (isMobile ? 0.84 : 1);
+            sp = rand(140, 340) * scale * (isPortrait ? 0.88 : 1);
             k = i % 3;
-            spawnParticle({
-              x: x, y: y,
-              vx: Math.cos(a) * sp,
-              vy: Math.sin(a) * sp,
-              life: 0, maxLife: rand(1.25, 2.15),
-              size: rand(8, 13.5),
-              color: k === 0 ? '#fff6de' : (k === 1 ? '#ffc972' : '#ff9aa8'),
-              sprite: k === 0 ? SPRITES.champagne : (k === 1 ? SPRITES.gold : SPRITES.rose),
-              gravity: 195, drag: 0.956, streak: 0.042,
-              flicker: true, isFlash: false, starTip: i % 5 === 0
-            });
+            pushParticle(
+              x, y, Math.cos(a) * sp, Math.sin(a) * sp,
+              rand(1.15, 1.85), rand(9.5, 15),
+              k === 0 ? '#fff6de' : (k === 1 ? '#ffc968' : '#ff94a8'),
+              k === 0 ? SPRITES.champagne : (k === 1 ? SPRITES.gold : SPRITES.rose),
+              185, 0.956, true, i % 5 === 0, false
+            );
           }
           return;
         }
@@ -1327,106 +1242,101 @@
         var isBrocade = style === 'brocade';
         for (i = 0; i < count; i++) {
           a = Math.random() * Math.PI * 2;
-          sp = rand(72, isBrocade ? 245 : 225) * scale * (isMobile ? 0.78 : 0.98);
+          sp = rand(75, isBrocade ? 240 : 215) * scale * (isPortrait ? 0.88 : 1);
           k = i % 3;
-          spawnParticle({
-            x: x, y: y,
-            vx: Math.cos(a) * sp,
-            vy: Math.sin(a) * sp,
-            life: 0, maxLife: isBrocade ? rand(1.55, 2.25) : rand(1.18, 1.78),
-            size: rand(7, isBrocade ? 12.5 : 11),
-            color: isBrocade ? (k === 0 ? '#fff7e0' : '#ffd078') : pal.colors[k],
-            sprite: isBrocade ? (k === 0 ? SPRITES.white : SPRITES.gold) : pal.sprites[k],
-            gravity: isBrocade ? 82 : 74,
-            drag: isBrocade ? 0.966 : 0.964,
-            streak: isBrocade ? 0.072 : 0.052,
-            flicker: isBrocade || i % 2 === 0,
-            isFlash: false,
-            starTip: i % 9 === 0
-          });
+          pushParticle(
+            x, y, Math.cos(a) * sp, Math.sin(a) * sp,
+            isBrocade ? rand(1.45, 2.05) : rand(1.15, 1.68),
+            rand(9, isBrocade ? 14 : 13),
+            isBrocade ? (k === 0 ? '#fff8e2' : '#ffcf6e') : pal.colors[k],
+            isBrocade ? (k === 0 ? SPRITES.white : SPRITES.gold) : pal.sprites[k],
+            isBrocade ? 82 : 70, 0.956, isBrocade || i % 2 === 0, i % 8 === 0, false
+          );
         }
       }
 
       function launchRocket(tx, ty, options) {
         options = options || {};
-        var startX = options.startX != null ? options.startX : tx + rand(-width * 0.14, width * 0.14);
-        var startY = height + 10;
-        var ft = options.flightTime || rand(0.56, 0.84);
+        var startX = options.startX != null ? options.startX : tx + rand(-width * 0.12, width * 0.12);
+        var startY = height + 8;
+        var ft = options.flightTime || rand(0.55, 0.78);
         var gravity = 280;
         rockets.push({
-          x: startX,
-          y: startY,
+          x: startX, y: startY,
           vx: (tx - startX) / ft,
           vy: (ty - startY - 0.5 * gravity * ft * ft) / ft,
           gravity: gravity,
           elapsed: 0,
           flightTime: ft,
           palette: options.palette || pickPalette(),
-          scale: options.scale || rand(0.92, 1.22),
-          style: options.style
+          scale: options.scale || rand(0.95, 1.22),
+          style: options.style,
+          tx: new Float32Array(8),
+          ty: new Float32Array(8),
+          head: 0,
+          count: 1,
+          sampleAcc: 0
         });
+        rockets[rockets.length - 1].tx[0] = startX;
+        rockets[rockets.length - 1].ty[0] = startY;
       }
 
-      function randomTarget(preferSides) {
-        var x = preferSides
-          ? (Math.random() < 0.5 ? rand(width * 0.08, width * 0.34) : rand(width * 0.66, width * 0.92))
-          : rand(width * 0.1, width * 0.9);
-        return { x: x, y: rand(height * 0.08, height * 0.40) };
+      // Always pick unobstructed sky targets!
+      function skyTarget(slot) {
+        if (isPortrait) {
+          var minY = Math.max(46, skyBottom * 0.24);
+          var maxY = Math.max(minY + 30, skyBottom * 0.88);
+          var x;
+          if (slot === 'left') x = rand(width * 0.16, width * 0.36);
+          else if (slot === 'right') x = rand(width * 0.64, width * 0.84);
+          else if (slot === 'center') x = width * 0.5 + rand(-width * 0.08, width * 0.08);
+          else x = rand(width * 0.16, width * 0.84);
+          return { x: x, y: rand(minY, maxY) };
+        }
+        // Desktop wide view: upper sky + flanking wings
+        var dx = slot === 'left' ? rand(width * 0.12, width * 0.28)
+          : (slot === 'right' ? rand(width * 0.72, width * 0.88)
+          : (slot === 'center' ? width * 0.5 + rand(-width * 0.1, width * 0.1) : rand(width * 0.1, width * 0.9)));
+        return { x: dx, y: rand(height * 0.1, height * 0.42) };
       }
 
       function launchCelebrationVolley() {
-        var layout = [
-          { delay: 0,   tx: 0.20, ty: 0.22, style: 'heart',   scale: 1.02 },
-          { delay: 140, tx: 0.80, ty: 0.20, style: 'heart',   scale: 1.02 },
-          { delay: 290, tx: 0.50, ty: 0.14, style: 'willow',  scale: 1.24 },
-          { delay: 460, tx: 0.14, ty: 0.36, style: 'blossom', scale: 0.94 },
-          { delay: 610, tx: 0.86, ty: 0.35, style: 'blossom', scale: 0.94 },
-          { delay: 780, tx: 0.48, ty: 0.18, style: 'brocade', scale: 1.18 }
+        var seq = [
+          { delay: 0,   slot: 'center', style: 'heart',   scale: 1.15 },
+          { delay: 160, slot: 'left',   style: 'blossom', scale: 0.98 },
+          { delay: 290, slot: 'right',  style: 'blossom', scale: 0.98 },
+          { delay: 470, slot: 'center', style: 'willow',  scale: 1.22 },
+          { delay: 690, slot: 'left',   style: 'brocade', scale: 1.02 },
+          { delay: 840, slot: 'right',  style: 'heart',   scale: 0.98 }
         ];
-        layout.forEach(function (item) {
+        seq.forEach(function (it) {
           setTimeout(function () {
             if (document.hidden) return;
-            explode(width * item.tx, height * item.ty, {
-              style: item.style,
-              scale: item.scale
-            });
-          }, item.delay);
+            var t = skyTarget(it.slot);
+            explode(t.x, t.y, { style: it.style, scale: it.scale });
+          }, it.delay);
         });
 
-        // Graceful upward fountain from button top
+        // Sparkling champagne fountain right off the button
         var rect = drawBtn.getBoundingClientRect();
-        explode(rect.left + rect.width * 0.5, rect.top + rect.height * 0.25, {
-          style: 'confetti',
-          scale: 0.96
-        });
+        explode(rect.left + rect.width * 0.5, rect.top + 6, { style: 'confetti', scale: 0.94 });
       }
 
+      // Immediate jaw-dropping opening show right in the open sky above the card!
       function playOpeningShow() {
-        var script = [
-          { delay: 60,   tx: 0.22, ty: 0.23, scale: 1.05, style: 'blossom', instant: true },
-          { delay: 260,  tx: 0.78, ty: 0.21, scale: 1.08, style: 'peony',   instant: true },
-          { delay: 540,  tx: 0.50, ty: 0.15, scale: 1.22, style: 'willow',  instant: true },
-          { delay: 940,  tx: 0.18, ty: 0.33, scale: 0.98, style: 'heart',   instant: false },
-          { delay: 1180, tx: 0.82, ty: 0.32, scale: 0.98, style: 'heart',   instant: false },
-          { delay: 1620, tx: 0.36, ty: 0.18, scale: 1.10, style: 'brocade', instant: false },
-          { delay: 1860, tx: 0.65, ty: 0.16, scale: 1.14, style: 'ring',    instant: false },
-          { delay: 2380, tx: 0.50, ty: 0.16, scale: 1.26, style: 'willow',  instant: true }
-        ];
-        script.forEach(function (item) {
-          setTimeout(function () {
-            if (document.hidden) return;
-            var x = width * item.tx;
-            var y = height * item.ty;
-            if (item.instant) {
-              explode(x, y, { scale: item.scale, style: item.style });
-            } else {
-              launchRocket(x, y, { scale: item.scale, style: item.style, flightTime: 0.62 });
-            }
-          }, item.delay);
-        });
+        updateSkyBounds();
+        var tCenter = skyTarget('center');
+        var tLeft = skyTarget('left');
+        var tRight = skyTarget('right');
+        explode(tCenter.x, Math.max(58, skyBottom * 0.54), { style: 'heart', scale: 1.18 });
+        setTimeout(function () { if (!document.hidden) explode(tLeft.x, skyBottom * 0.44, { style: 'willow', scale: 1.06 }); }, 220);
+        setTimeout(function () { if (!document.hidden) explode(tRight.x, skyBottom * 0.42, { style: 'blossom', scale: 1.08 }); }, 460);
+        setTimeout(function () { if (!document.hidden) launchRocket(skyTarget('center').x, Math.max(54, skyBottom * 0.42), { style: 'willow', scale: 1.24, flightTime: 0.58 }); }, 760);
+        setTimeout(function () { if (!document.hidden) launchRocket(skyTarget('left').x, skyBottom * 0.56, { style: 'brocade', scale: 1.02, flightTime: 0.62 }); }, 1100);
+        setTimeout(function () { if (!document.hidden) launchRocket(skyTarget('right').x, skyBottom * 0.54, { style: 'heart', scale: 1.02, flightTime: 0.62 }); }, 1420);
       }
 
-      // ---------- Unified Silky Frame-Rate-Independent Animation Loop ----------
+      // ---------- Frame Loop (zero destination-out, identical vivid trails at 30/60/90/120fps!) ----------
       var lastTime = performance.now();
       var elapsedSec = 0;
       var autoTimer = null;
@@ -1435,14 +1345,14 @@
         stopAutoFireworks();
         autoTimer = setInterval(function () {
           if (document.hidden) return;
-          var t = randomTarget(false);
-          launchRocket(t.x, t.y, { scale: rand(0.92, 1.2) });
-          if (Math.random() < 0.38) {
+          var t = skyTarget('any');
+          launchRocket(t.x, t.y, { scale: rand(0.96, 1.2) });
+          if (Math.random() < 0.42) {
             setTimeout(function () {
               if (document.hidden) return;
-              var t2 = randomTarget(true);
-              launchRocket(t2.x, t2.y, { scale: rand(0.78, 1.0) });
-            }, 240);
+              var t2 = skyTarget(t.x < width * 0.5 ? 'right' : 'left');
+              launchRocket(t2.x, t2.y, { scale: rand(0.84, 1.04) });
+            }, 220);
           }
         }, 1500);
       }
@@ -1454,224 +1364,223 @@
         }
       }
 
-      function renderSky(dt, nowSec) {
-        skyCtx.clearRect(0, 0, width, height);
-        var i, item, x, y, a;
-
-        // 1. Out-of-focus warm golden & rose bokeh drifting lazily upward
-        skyCtx.globalCompositeOperation = 'lighter';
-        for (i = 0; i < bokehs.length; i++) {
-          item = bokehs[i];
-          item.y -= item.vy * dt;
-          if (item.y < -item.size) {
-            item.y = height + item.size * 0.5;
-            item.x = Math.random() * width;
-          }
-          x = item.x + Math.sin(nowSec * 0.35 + item.phase) * item.drift;
-          a = item.alpha * (0.72 + 0.28 * Math.sin(nowSec * 0.8 + item.phase));
-          skyCtx.globalAlpha = a;
-          skyCtx.drawImage(
-            item.rose ? SPRITES.bokehRose : SPRITES.bokehGold,
-            x - item.size * 0.5, item.y - item.size * 0.5, item.size, item.size
-          );
+      function drawCurvedTrail(p, color, baseWidth, baseAlpha) {
+        if (p.count < 1) return;
+        ctx.strokeStyle = color;
+        // Live segment from latest sampled point to current particle position
+        ctx.globalAlpha = baseAlpha;
+        ctx.lineWidth = Math.max(0.85, baseWidth);
+        ctx.beginPath();
+        ctx.moveTo(p.tx[p.head], p.ty[p.head]);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+        for (var s = 1; s < p.count; s++) {
+          var i0 = (p.head - s + TRAIL_LEN * 4) % TRAIL_LEN;
+          var i1 = (p.head - s + 1 + TRAIL_LEN * 4) % TRAIL_LEN;
+          var f = 1 - s / p.count;
+          ctx.globalAlpha = baseAlpha * f * f;
+          ctx.lineWidth = Math.max(0.75, baseWidth * f);
+          ctx.beginPath();
+          ctx.moveTo(p.tx[i0], p.ty[i0]);
+          ctx.lineTo(p.tx[i1], p.ty[i1]);
+          ctx.stroke();
         }
-
-        // 2. Twinkling champagne starlight
-        for (i = 0; i < stars.length; i++) {
-          item = stars[i];
-          a = item.base * (0.45 + 0.55 * Math.sin(nowSec * item.speed + item.phase));
-          skyCtx.globalAlpha = a;
-          var sz = item.cross ? item.size : item.size * 0.55;
-          skyCtx.drawImage(
-            item.cross ? SPRITES.star : SPRITES.champagne,
-            item.x - sz * 0.5, item.y - sz * 0.5, sz, sz
-          );
-        }
-
-        // 3. Soft distant Kongming sky lanterns rising serenely
-        skyCtx.globalCompositeOperation = 'source-over';
-        for (i = 0; i < skyLanterns.length; i++) {
-          item = skyLanterns[i];
-          item.y -= item.vy * dt;
-          if (item.y < -item.size) {
-            item.y = height + item.size;
-            item.x = Math.random() * width;
-          }
-          x = item.x + Math.sin(nowSec * item.swayFreq + item.phase) * item.swayAmp;
-          skyCtx.globalAlpha = item.alpha * (0.85 + 0.15 * Math.sin(nowSec * 2.6 + item.phase));
-          skyCtx.drawImage(SPRITES.lantern, x - item.size * 0.5, item.y - item.size * 0.5, item.size, item.size);
-        }
-
-        // 4. Gently tumbling rose-gold translucent petals
-        for (i = 0; i < petals.length; i++) {
-          item = petals[i];
-          item.y += item.vy * dt;
-          item.x += (item.vx + Math.sin(nowSec * 1.1 + item.phase) * 14) * dt;
-          item.rot += item.vrot * dt;
-          if (item.y > height + 20 || item.x > width + 24) {
-            item.y = -18;
-            item.x = rand(-20, width * 0.92);
-          }
-          skyCtx.save();
-          skyCtx.globalAlpha = item.alpha;
-          skyCtx.translate(item.x, item.y);
-          skyCtx.rotate(item.rot);
-          skyCtx.scale(0.8 + 0.25 * Math.sin(nowSec * 2.0 + item.phase), 1);
-          skyCtx.drawImage(SPRITES.petal, -item.size * 0.5, -item.size * 0.5, item.size, item.size);
-          skyCtx.restore();
-        }
-        skyCtx.globalAlpha = 1;
       }
 
-      function renderFireworks(dt) {
-        // Frame-rate-independent silk trail fade (clean zero-ghost decay at 60/90/120Hz)
-        var fadeAlpha = 1 - Math.pow(0.81, dt * 60);
-        fwCtx.globalCompositeOperation = 'destination-out';
-        fwCtx.fillStyle = 'rgba(0, 0, 0, ' + fadeAlpha.toFixed(4) + ')';
-        fwCtx.fillRect(0, 0, width, height);
+      function render(now) {
+        var dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.045);
+        lastTime = now;
+        elapsedSec += dt;
 
-        fwCtx.globalCompositeOperation = 'lighter';
-        var i, s, rk, p, dragPow;
+        // Clean full-frame clear -> ZERO ghost bands & identical brightness on every mobile GPU!
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
+        ctx.clearRect(0, 0, width, height);
 
-        // 1. Expanding golden-rose shockwaves
+        var i, it, x, y, a, sz;
+
+        // 1. Soft atmospheric bokeh & twinkling stars
+        ctx.globalCompositeOperation = 'lighter';
+        for (i = 0; i < bokehs.length; i++) {
+          it = bokehs[i];
+          it.y -= it.vy * dt;
+          if (it.y < -it.size) { it.y = height + it.size * 0.5; it.x = Math.random() * width; }
+          x = it.x + Math.sin(elapsedSec * 0.35 + it.phase) * it.drift;
+          ctx.globalAlpha = it.alpha * (0.7 + 0.3 * Math.sin(elapsedSec * 0.8 + it.phase));
+          ctx.drawImage(it.rose ? SPRITES.bokehRose : SPRITES.bokehGold, x - it.size * 0.5, it.y - it.size * 0.5, it.size, it.size);
+        }
+
+        for (i = 0; i < stars.length; i++) {
+          it = stars[i];
+          ctx.globalAlpha = it.base * (0.45 + 0.55 * Math.sin(elapsedSec * it.speed + it.phase));
+          sz = it.cross ? it.size : it.size * 0.55;
+          ctx.drawImage(it.cross ? SPRITES.star : SPRITES.champagne, it.x - sz * 0.5, it.y - sz * 0.5, sz, sz);
+        }
+
+        // 2. Distant glowing Kongming sky lanterns
+        ctx.globalCompositeOperation = 'source-over';
+        for (i = 0; i < skyLanterns.length; i++) {
+          it = skyLanterns[i];
+          it.y -= it.vy * dt;
+          if (it.y < -it.size) { it.y = height + it.size; it.x = Math.random() * width; }
+          x = it.x + Math.sin(elapsedSec * it.swayFreq + it.phase) * it.swayAmp;
+          ctx.globalAlpha = it.alpha * (0.85 + 0.15 * Math.sin(elapsedSec * 2.5 + it.phase));
+          ctx.drawImage(SPRITES.lantern, x - it.size * 0.5, it.y - it.size * 0.5, it.size, it.size);
+        }
+
+        // 3. Drifting rose-gold petals
+        for (i = 0; i < petals.length; i++) {
+          it = petals[i];
+          it.y += it.vy * dt;
+          it.x += (it.vx + Math.sin(elapsedSec * 1.1 + it.phase) * 14) * dt;
+          it.rot += it.vrot * dt;
+          if (it.y > height + 20 || it.x > width + 24) { it.y = -18; it.x = rand(-16, width * 0.9); }
+          ctx.save();
+          ctx.globalAlpha = it.alpha;
+          ctx.translate(it.x, it.y);
+          ctx.rotate(it.rot);
+          ctx.scale(0.8 + 0.25 * Math.sin(elapsedSec * 2.1 + it.phase), 1);
+          ctx.drawImage(SPRITES.petal, -it.size * 0.5, -it.size * 0.5, it.size, it.size);
+          ctx.restore();
+        }
+
+        // 4. Additive fireworks & glowing swipe ribbon
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        // Shockwaves
         for (i = shockwaves.length - 1; i >= 0; i--) {
-          s = shockwaves[i];
-          s.r += (s.maxR - s.r) * (1 - Math.exp(-7.2 * dt));
-          s.alpha -= dt * 1.45;
-          if (s.alpha <= 0.02) {
-            swapRemove(shockwaves, i);
-            continue;
-          }
-          fwCtx.strokeStyle = s.color;
-          fwCtx.globalAlpha = s.alpha * 0.48;
-          fwCtx.lineWidth = 1.4;
-          fwCtx.beginPath();
-          fwCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-          fwCtx.stroke();
+          var sw = shockwaves[i];
+          sw.r += (sw.maxR - sw.r) * (1 - Math.exp(-7.2 * dt));
+          sw.alpha -= dt * 1.5;
+          if (sw.alpha <= 0.02) { swapRemove(shockwaves, i); continue; }
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = sw.alpha * 0.52;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
         }
 
-        // 2. Touch-drag silky meteor stardust ribbon
+        // Continuous silky swipe meteor ribbon
         if (ribbonPts.length > 0) {
-          fwCtx.lineCap = 'round';
           for (i = ribbonPts.length - 1; i >= 0; i--) {
+            ribbonPts[i].life += dt;
+            if (ribbonPts[i].life >= ribbonPts[i].maxLife) { swapRemove(ribbonPts, i); }
+          }
+          for (i = 0; i < ribbonPts.length; i++) {
             var rp = ribbonPts[i];
-            rp.life += dt;
-            if (rp.life >= rp.maxLife) {
-              swapRemove(ribbonPts, i);
-              continue;
-            }
             var rf = 1 - rp.life / rp.maxLife;
-            fwCtx.globalAlpha = rf * 0.78;
-            var rsz = (12 + rf * 14);
-            fwCtx.drawImage(rp.rose ? SPRITES.rose : SPRITES.champagne, rp.x - rsz * 0.5, rp.y - rsz * 0.5, rsz, rsz);
-            if (rf > 0.65 && rp.star) {
-              fwCtx.drawImage(SPRITES.star, rp.x - rsz * 0.42, rp.y - rsz * 0.42, rsz * 0.84, rsz * 0.84);
+            var rs = 14 + rf * 16;
+            ctx.globalAlpha = rf * 0.85;
+            ctx.drawImage(rp.rose ? SPRITES.rose : SPRITES.champagne, rp.x - rs * 0.5, rp.y - rs * 0.5, rs, rs);
+            if (rp.star && rf > 0.5) {
+              ctx.drawImage(SPRITES.star, rp.x - rs * 0.45, rp.y - rs * 0.45, rs * 0.9, rs * 0.9);
             }
           }
         }
 
-        // 3. Rising firework rockets with smooth comet glow
-        fwCtx.lineCap = 'round';
+        // Rising rockets with curved golden comet tail
         for (i = rockets.length - 1; i >= 0; i--) {
-          rk = rockets[i];
-          var prevX = rk.x;
-          var prevY = rk.y;
+          var rk = rockets[i];
           rk.elapsed += dt;
           rk.vy += rk.gravity * dt;
           rk.x += rk.vx * dt;
           rk.y += rk.vy * dt;
 
-          // Delicate comet tail
-          fwCtx.strokeStyle = rk.palette.colors[1];
-          fwCtx.globalAlpha = 0.56;
-          fwCtx.lineWidth = 1.45;
-          fwCtx.beginPath();
-          fwCtx.moveTo(prevX - rk.vx * 0.026, prevY - rk.vy * 0.026);
-          fwCtx.lineTo(rk.x, rk.y);
-          fwCtx.stroke();
+          rk.sampleAcc += dt;
+          if (rk.sampleAcc >= 0.022) {
+            rk.sampleAcc = 0;
+            rk.head = (rk.head + 1) % 8;
+            rk.tx[rk.head] = rk.x;
+            rk.ty[rk.head] = rk.y;
+            if (rk.count < 8) rk.count++;
+          }
 
-          fwCtx.globalAlpha = 0.92;
-          fwCtx.drawImage(SPRITES.champagne, rk.x - 7, rk.y - 7, 14, 14);
+          ctx.strokeStyle = rk.palette.colors[1];
+          ctx.globalAlpha = 0.9;
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(rk.tx[rk.head], rk.ty[rk.head]);
+          ctx.lineTo(rk.x, rk.y);
+          ctx.stroke();
+          if (rk.count > 1) {
+            for (var rsIdx = 1; rsIdx < rk.count; rsIdx++) {
+              var ri0 = (rk.head - rsIdx + 16) % 8;
+              var ri1 = (rk.head - rsIdx + 1 + 16) % 8;
+              var rf2 = 1 - rsIdx / rk.count;
+              ctx.globalAlpha = rf2 * 0.85;
+              ctx.lineWidth = Math.max(0.9, 2.5 * rf2);
+              ctx.beginPath();
+              ctx.moveTo(rk.tx[ri0], rk.ty[ri0]);
+              ctx.lineTo(rk.tx[ri1], rk.ty[ri1]);
+              ctx.stroke();
+            }
+          }
+          ctx.globalAlpha = 1;
+          ctx.drawImage(SPRITES.white, rk.x - 9, rk.y - 9, 18, 18);
 
           if (rk.elapsed >= rk.flightTime) {
-            explode(rk.x, rk.y, {
-              palette: rk.palette,
-              scale: rk.scale,
-              style: rk.style
-            });
+            explode(rk.x, rk.y, { palette: rk.palette, scale: rk.scale, style: rk.style });
             swapRemove(rockets, i);
           }
         }
 
-        // 4. Firework burst particles (zero-allocation velocity streak + sprite bloom)
+        // Firework particles with real curved multi-segment tails
         for (i = particles.length - 1; i >= 0; i--) {
-          p = particles[i];
+          var p = particles[i];
           p.life += dt;
-          if (p.life >= p.maxLife) {
-            swapRemove(particles, i);
-            continue;
-          }
+          if (p.life >= p.maxLife) { swapRemove(particles, i); continue; }
 
-          var progress = p.life / p.maxLife;
-          var alpha = 1 - progress * progress;
+          var prog = p.life / p.maxLife;
+          a = 1 - prog * prog;
 
           if (p.isFlash) {
-            var fs = p.size * (0.55 + progress * 1.15);
-            fwCtx.globalAlpha = (1 - progress) * 0.85;
-            fwCtx.drawImage(p.sprite, p.x - fs * 0.5, p.y - fs * 0.5, fs, fs);
+            var fs = p.size * (0.55 + prog * 1.15);
+            ctx.globalAlpha = (1 - prog) * 0.92;
+            ctx.drawImage(p.sprite, p.x - fs * 0.5, p.y - fs * 0.5, fs, fs);
             continue;
           }
 
-          dragPow = Math.pow(p.drag, dt * 60);
+          var dragPow = Math.pow(p.drag, dt * 60);
           p.vx *= dragPow;
           p.vy = p.vy * dragPow + p.gravity * dt;
           p.x += p.vx * dt;
           p.y += p.vy * dt;
 
-          if (p.flicker && progress > 0.42) {
-            alpha *= 0.62 + 0.38 * Math.sin(p.life * 34 + i);
+          p.sampleAcc += dt;
+          if (p.sampleAcc >= 0.024) {
+            p.sampleAcc = 0;
+            p.head = (p.head + 1) % TRAIL_LEN;
+            p.tx[p.head] = p.x;
+            p.ty[p.head] = p.y;
+            if (p.count < TRAIL_LEN) p.count++;
           }
 
-          // Crisp photographic hair-thin spark streak
-          if (p.streak > 0) {
-            fwCtx.strokeStyle = p.color;
-            fwCtx.globalAlpha = alpha * 0.48;
-            fwCtx.lineWidth = Math.max(0.75, p.size * 0.12 * (1 - progress * 0.45));
-            fwCtx.beginPath();
-            fwCtx.moveTo(p.x - p.vx * p.streak, p.y - p.vy * p.streak);
-            fwCtx.lineTo(p.x, p.y);
-            fwCtx.stroke();
+          if (p.flicker && prog > 0.4) {
+            a *= 0.60 + 0.40 * Math.sin(p.life * 32 + i);
           }
 
-          var drawSize = p.size * (1 - progress * 0.38);
-          fwCtx.globalAlpha = alpha;
-          fwCtx.drawImage(p.sprite, p.x - drawSize * 0.5, p.y - drawSize * 0.5, drawSize, drawSize);
+          drawCurvedTrail(p, p.color, p.size * 0.22, a * 0.78);
 
-          if (p.starTip && progress < 0.72) {
-            var stSize = drawSize * 0.92;
-            fwCtx.globalAlpha = alpha * 0.72;
-            fwCtx.drawImage(SPRITES.star, p.x - stSize * 0.5, p.y - stSize * 0.5, stSize, stSize);
+          var ds = p.size * (1 - prog * 0.35);
+          ctx.globalAlpha = a;
+          ctx.drawImage(p.sprite, p.x - ds * 0.5, p.y - ds * 0.5, ds, ds);
+
+          if (p.starTip && prog < 0.74) {
+            var ss = ds * 1.08;
+            ctx.globalAlpha = a * 0.78;
+            ctx.drawImage(SPRITES.star, p.x - ss * 0.5, p.y - ss * 0.5, ss, ss);
           }
         }
 
-        fwCtx.globalAlpha = 1;
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(render);
       }
 
-      function tick(now) {
-        var dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.033);
-        lastTime = now;
-        elapsedSec += dt;
-
-        renderSky(dt, elapsedSec);
-        renderFireworks(dt);
-
-        requestAnimationFrame(tick);
-      }
-
-      // ---------- Interactions: Tap firework, Swipe meteor ribbon, Card tilt, Draw fortune ----------
+      // ---------- Interactions ----------
       var stage = document.getElementById('stage');
-      var card = document.getElementById('blessingCard');
-      var drawBtn = document.getElementById('drawBtn');
       var placeholder = document.getElementById('fortunePlaceholder');
       var content = document.getElementById('fortuneContent');
       var fortuneFlash = document.getElementById('fortuneFlash');
@@ -1681,103 +1590,65 @@
       var lotDesc = document.getElementById('lotDesc');
 
       var lastTapTime = 0;
-      var isPointerDown = false;
-      var lastRibbonTime = 0;
+      var isDown = false;
+      var lastRibbon = 0;
 
-      function spawnRibbonPoint(x, y) {
-        var now = performance.now();
-        if (now - lastRibbonTime < 16 || ribbonPts.length > 90) return;
-        lastRibbonTime = now;
-        ribbonPts.push({
-          x: x + rand(-2, 2),
-          y: y + rand(-2, 2),
-          life: 0,
-          maxLife: rand(0.45, 0.78),
-          rose: Math.random() < 0.45,
-          star: Math.random() < 0.35
-        });
+      function spawnRibbon(x, y) {
+        var t = performance.now();
+        if (t - lastRibbon < 18 || ribbonPts.length > 72) return;
+        lastRibbon = t;
+        ribbonPts.push({ x: x, y: y, life: 0, maxLife: rand(0.45, 0.72), rose: Math.random() < 0.45, star: Math.random() < 0.4 });
       }
 
-      function handleStageTap(clientX, clientY, target) {
+      function tapFirework(x, y, target) {
         if (drawBtn.contains(target)) return;
         var now = Date.now();
         if (now - lastTapTime < 85) return;
         lastTapTime = now;
-
         var styles = ['heart', 'blossom', 'willow', 'peony', 'ring', 'brocade'];
-        var style = styles[Math.floor(Math.random() * styles.length)];
-        explode(clientX, clientY, {
-          scale: rand(0.96, 1.24),
-          style: style
-        });
+        explode(x, y, { scale: rand(0.96, 1.22), style: styles[Math.floor(Math.random() * styles.length)] });
       }
 
-      stage.addEventListener('pointerdown', function (e) {
-        isPointerDown = true;
-        handleStageTap(e.clientX, e.clientY, e.target);
-        spawnRibbonPoint(e.clientX, e.clientY);
-      });
-
-      stage.addEventListener('pointermove', function (e) {
-        // Gentle specular & parallax tilt on desktop mouse move
-        if (e.pointerType === 'mouse') {
-          var rect = card.getBoundingClientRect();
-          var cx = rect.left + rect.width * 0.5;
-          var cy = rect.top + rect.height * 0.5;
-          var rx = Math.max(-1, Math.min(1, (e.clientY - cy) / (height * 0.5)));
-          var ry = Math.max(-1, Math.min(1, (e.clientX - cx) / (width * 0.5)));
-          card.style.setProperty('--tilt-x', (-rx * 4).toFixed(2) + 'deg');
-          card.style.setProperty('--tilt-y', (ry * 4.5).toFixed(2) + 'deg');
-          var gx = ((e.clientX - rect.left) / rect.width) * 100;
-          var gy = ((e.clientY - rect.top) / rect.height) * 100;
-          card.style.setProperty('--glow-x', Math.max(0, Math.min(100, gx)).toFixed(1) + '%');
-          card.style.setProperty('--glow-y', Math.max(0, Math.min(100, gy)).toFixed(1) + '%');
-        }
-        if (isPointerDown) {
-          spawnRibbonPoint(e.clientX, e.clientY);
-        }
-      });
-
-      window.addEventListener('pointerup', function () { isPointerDown = false; });
-      window.addEventListener('pointercancel', function () { isPointerDown = false; });
-      stage.addEventListener('pointerleave', function () {
-        card.style.setProperty('--tilt-x', '0deg');
-        card.style.setProperty('--tilt-y', '0deg');
-      });
-
-      // Fallback for older WeChat WebViews without PointerEvent
-      if (!window.PointerEvent) {
+      if (window.PointerEvent) {
+        stage.addEventListener('pointerdown', function (e) {
+          isDown = true;
+          tapFirework(e.clientX, e.clientY, e.target);
+          spawnRibbon(e.clientX, e.clientY);
+        });
+        stage.addEventListener('pointermove', function (e) {
+          if (isDown) spawnRibbon(e.clientX, e.clientY);
+        });
+        window.addEventListener('pointerup', function () { isDown = false; });
+        window.addEventListener('pointercancel', function () { isDown = false; });
+      } else {
         stage.addEventListener('touchstart', function (e) {
           if (e.touches && e.touches[0]) {
-            handleStageTap(e.touches[0].clientX, e.touches[0].clientY, e.target);
+            tapFirework(e.touches[0].clientX, e.touches[0].clientY, e.target);
+            spawnRibbon(e.touches[0].clientX, e.touches[0].clientY);
           }
         }, { passive: true });
         stage.addEventListener('touchmove', function (e) {
-          if (e.touches && e.touches[0]) {
-            spawnRibbonPoint(e.touches[0].clientX, e.touches[0].clientY);
-          }
+          if (e.touches && e.touches[0]) spawnRibbon(e.touches[0].clientX, e.touches[0].clientY);
         }, { passive: true });
       }
 
-      // Draw button ripple + smooth fortune reveal + romantic firework volley
-      var lastDrawAt = 0;
+      var lastDraw = 0;
       function onDrawFortune(e) {
         if (e) e.stopPropagation();
         var now = Date.now();
-        if (now - lastDrawAt < 260) return;
-        lastDrawAt = now;
+        if (now - lastDraw < 260) return;
+        lastDraw = now;
 
-        // Expanding golden ripple inside button
         var rect = drawBtn.getBoundingClientRect();
-        var ripple = document.createElement('span');
-        ripple.className = 'btn-ripple';
-        var rSize = Math.max(rect.width, rect.height) * 0.42;
-        ripple.style.width = rSize + 'px';
-        ripple.style.height = rSize + 'px';
-        ripple.style.left = (e && e.clientX ? e.clientX - rect.left : rect.width * 0.5) + 'px';
-        ripple.style.top = (e && e.clientY ? e.clientY - rect.top : rect.height * 0.5) + 'px';
-        drawBtn.appendChild(ripple);
-        setTimeout(function () { if (ripple.parentNode) ripple.parentNode.removeChild(ripple); }, 720);
+        var rip = document.createElement('span');
+        rip.className = 'btn-ripple';
+        var rs = Math.max(rect.width, rect.height) * 0.42;
+        rip.style.width = rs + 'px';
+        rip.style.height = rs + 'px';
+        rip.style.left = (e && e.clientX ? e.clientX - rect.left : rect.width * 0.5) + 'px';
+        rip.style.top = (e && e.clientY ? e.clientY - rect.top : rect.height * 0.5) + 'px';
+        drawBtn.appendChild(rip);
+        setTimeout(function () { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 650);
 
         var lot = nextFortune();
         placeholder.style.display = 'none';
@@ -1786,34 +1657,36 @@
         lotTitle.textContent = lot.title;
         lotDesc.textContent = lot.desc;
 
-        // Retrigger smooth reveal, soft golden shimmer flash, and card halo pulse
         content.classList.remove('visible');
         fortuneFlash.classList.remove('active');
-        card.classList.remove('pulse-glow');
+        blessingCard.classList.remove('pulse-glow');
         void content.offsetWidth;
         content.classList.add('visible');
         fortuneFlash.classList.add('active');
-        card.classList.add('pulse-glow');
+        blessingCard.classList.add('pulse-glow');
 
+        updateSkyBounds();
         launchCelebrationVolley();
       }
 
       drawBtn.addEventListener('click', onDrawFortune);
 
       document.addEventListener('visibilitychange', function () {
-        if (document.hidden) {
-          stopAutoFireworks();
-        } else {
-          lastTime = performance.now();
-          startAutoFireworks();
-        }
+        if (document.hidden) stopAutoFireworks();
+        else { lastTime = performance.now(); startAutoFireworks(); }
       });
 
+      window.addEventListener('resize', resize);
+      window.addEventListener('orientationchange', function () { setTimeout(resize, 150); });
+
       // Boot
-      resizeCanvases();
-      window.addEventListener('resize', resizeCanvases);
-      requestAnimationFrame(tick);
-      playOpeningShow();
+      resize();
+      // Re-measure card position right after first paint so open sky bounds are pixel-accurate
+      setTimeout(function () {
+        updateSkyBounds();
+        playOpeningShow();
+      }, 40);
+      requestAnimationFrame(render);
       startAutoFireworks();
     })();
   </script>
