@@ -1,0 +1,1391 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no, email=no, address=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#6c0814" />
+  <meta name="description" content="新年快乐，天天开心。愿新岁灯火长明，喜乐常伴身旁，所愿皆成，万事顺遂。" />
+  <meta property="og:title" content="新年快乐 · 天天开心" />
+  <meta property="og:description" content="愿新岁灯火长明，喜乐常伴身旁，所愿皆成，万事顺遂。" />
+  <meta property="og:type" content="website" />
+  <title>新年快乐 · 天天开心</title>
+  <style>
+    :root {
+      --vh: 1vh;
+      --gold-100: #fff8df;
+      --gold-200: #ffe9a8;
+      --gold-300: #ffd466;
+      --gold-400: #efb533;
+      --gold-500: #c88618;
+      --red-deep: #240207;
+      --red-dark: #4c050e;
+      --red-mid: #7d0a18;
+      --red-bright: #a81424;
+      --font-serif: "STSong", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Georgia, serif;
+      --font-sans: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-overflow-scrolling: auto;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      background-color: var(--red-deep);
+      color: var(--gold-100);
+      font-family: var(--font-sans);
+    }
+
+    /* Fixed fullscreen stage avoids WeChat address bar bounce */
+    .stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: calc(var(--vh, 1vh) * 100);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(18px, env(safe-area-inset-right))
+        max(22px, env(safe-area-inset-bottom))
+        max(18px, env(safe-area-inset-left));
+      background:
+        radial-gradient(ellipse 85% 55% at 50% 108%, rgba(212, 138, 28, 0.34) 0%, rgba(168, 20, 36, 0.22) 38%, transparent 72%),
+        radial-gradient(ellipse 95% 60% at 50% -10%, rgba(165, 22, 36, 0.72) 0%, transparent 66%),
+        radial-gradient(circle at 18% 28%, rgba(204, 42, 42, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 82% 24%, rgba(224, 156, 36, 0.2) 0%, transparent 42%),
+        linear-gradient(175deg, #6e0814 0%, #52050f 34%, #35030a 70%, #210206 100%);
+    }
+
+    /* Subtle festive brocade pattern using pure inline SVG data URI */
+    .pattern-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23ffd466' stroke-width='0.75'%3E%3Cpath d='M48 6 L90 48 L48 90 L6 48 Z' opacity='0.55'/%3E%3Cpath d='M48 20 L76 48 L48 76 L20 48 Z' opacity='0.35'/%3E%3Ccircle cx='48' cy='48' r='8' opacity='0.45'/%3E%3Cpath d='M0 0 L14 14 M96 0 L82 14 M0 96 L14 82 M96 96 L82 82' opacity='0.4'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 92px 92px;
+      mask-image: radial-gradient(ellipse 80% 75% at 50% 48%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 1) 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 48%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 1) 100%);
+    }
+
+    /* Soft ambient golden aura behind card */
+    .ambient-glow {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(92vw, 440px);
+      height: min(76vh, 560px);
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, rgba(255, 198, 76, 0.2) 0%, rgba(196, 36, 48, 0.14) 42%, transparent 72%);
+      filter: blur(28px);
+      animation: breatheGlow 5.5s ease-in-out infinite;
+    }
+
+    @keyframes breatheGlow {
+      0%, 100% { opacity: 0.72; transform: translate(-50%, -50%) scale(0.96); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+    }
+
+    /* Fullscreen fireworks canvas */
+    #fireworks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 2;
+      touch-action: none;
+    }
+
+    /* Hanging festive lanterns */
+    .lantern-wrap {
+      position: absolute;
+      top: -6px;
+      z-index: 3;
+      pointer-events: none;
+      transform-origin: 50% 0%;
+      filter: drop-shadow(0 8px 18px rgba(255, 118, 48, 0.35));
+    }
+
+    .lantern-left {
+      left: clamp(6px, 3vw, 36px);
+      animation: swayLeft 5.2s ease-in-out infinite;
+    }
+
+    .lantern-right {
+      right: clamp(6px, 3vw, 36px);
+      animation: swayRight 5.8s ease-in-out infinite;
+    }
+
+    .lantern-svg {
+      width: clamp(46px, 12.5vw, 68px);
+      height: auto;
+      display: block;
+    }
+
+    @keyframes swayLeft {
+      0%, 100% { transform: rotate(-3.2deg); }
+      50% { transform: rotate(2.8deg); }
+    }
+
+    @keyframes swayRight {
+      0%, 100% { transform: rotate(3.4deg); }
+      50% { transform: rotate(-2.6deg); }
+    }
+
+    /* Subtle top golden ribbon glow line */
+    .horizon-spark {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      z-index: 3;
+      pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 212, 102, 0.55) 28%, rgba(255, 246, 204, 0.9) 50%, rgba(255, 212, 102, 0.55) 72%, transparent 100%);
+      opacity: 0.7;
+    }
+
+    /* Main centered frosted-glass blessing card */
+    .card-shell {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 368px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      pointer-events: none;
+      animation: cardEnter 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes cardEnter {
+      0% { opacity: 0; transform: translateY(22px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .blessing-card {
+      position: relative;
+      width: 100%;
+      padding: clamp(22px, 3.6vh, 34px) clamp(20px, 5.5vw, 28px) clamp(20px, 3.2vh, 28px);
+      border-radius: 24px;
+      pointer-events: auto;
+      overflow: hidden;
+      text-align: center;
+      background:
+        linear-gradient(160deg, rgba(138, 16, 28, 0.44) 0%, rgba(74, 6, 15, 0.54) 55%, rgba(48, 4, 10, 0.62) 100%);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      border: 1px solid rgba(255, 216, 115, 0.48);
+      box-shadow:
+        0 24px 60px rgba(15, 0, 4, 0.62),
+        0 0 42px rgba(255, 190, 72, 0.14),
+        inset 0 1px 0 rgba(255, 244, 200, 0.36),
+        inset 0 -1px 0 rgba(255, 200, 92, 0.22);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .blessing-card.pulse-glow {
+      animation: cardBurst 0.65s ease-out;
+    }
+
+    @keyframes cardBurst {
+      0% {
+        box-shadow:
+          0 24px 60px rgba(15, 0, 4, 0.62),
+          0 0 42px rgba(255, 190, 72, 0.14),
+          inset 0 1px 0 rgba(255, 244, 200, 0.36),
+          inset 0 -1px 0 rgba(255, 200, 92, 0.22);
+      }
+      35% {
+        box-shadow:
+          0 24px 64px rgba(15, 0, 4, 0.58),
+          0 0 68px rgba(255, 215, 102, 0.46),
+          inset 0 1px 0 rgba(255, 250, 224, 0.62),
+          inset 0 -1px 0 rgba(255, 214, 108, 0.42);
+      }
+      100% {
+        box-shadow:
+          0 24px 60px rgba(15, 0, 4, 0.62),
+          0 0 42px rgba(255, 190, 72, 0.14),
+          inset 0 1px 0 rgba(255, 244, 200, 0.36),
+          inset 0 -1px 0 rgba(255, 200, 92, 0.22);
+      }
+    }
+
+    /* Inner double-line filigree border */
+    .blessing-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 17px;
+      border: 1px solid rgba(255, 224, 140, 0.2);
+      pointer-events: none;
+    }
+
+    /* Occasional flowing silk sheen across the glass */
+    .blessing-card::after {
+      content: "";
+      position: absolute;
+      top: -40%;
+      left: -60%;
+      width: 48%;
+      height: 180%;
+      background: linear-gradient(100deg, transparent 0%, rgba(255, 236, 174, 0.09) 48%, rgba(255, 250, 220, 0.18) 52%, transparent 100%);
+      transform: rotate(18deg);
+      pointer-events: none;
+      animation: glassSheen 7.5s ease-in-out infinite;
+    }
+
+    @keyframes glassSheen {
+      0%, 58% { transform: translateX(-100%) rotate(18deg); opacity: 0; }
+      72% { opacity: 1; }
+      100% { transform: translateX(460%) rotate(18deg); opacity: 0; }
+    }
+
+    /* Ornamental SVG corner flourishes */
+    .corner {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      pointer-events: none;
+      opacity: 0.82;
+    }
+    .corner-tl { top: 12px; left: 12px; }
+    .corner-tr { top: 12px; right: 12px; transform: scaleX(-1); }
+    .corner-bl { bottom: 12px; left: 12px; transform: scaleY(-1); }
+    .corner-br { bottom: 12px; right: 12px; transform: scale(-1, -1); }
+
+    /* Top emblem */
+    .top-crest {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 14px;
+      margin-bottom: clamp(10px, 1.8vh, 14px);
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255, 212, 102, 0.08), rgba(255, 212, 102, 0.18), rgba(255, 212, 102, 0.08));
+      border: 1px solid rgba(255, 218, 122, 0.34);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--gold-200);
+      font-weight: 500;
+    }
+
+    .crest-diamond {
+      width: 5px;
+      height: 5px;
+      background: var(--gold-300);
+      transform: rotate(45deg);
+      box-shadow: 0 0 8px rgba(255, 212, 102, 0.85);
+      flex-shrink: 0;
+    }
+
+    /* Main flowing-gold title */
+    .main-title {
+      font-family: var(--font-serif);
+      font-size: clamp(38px, 11vw, 50px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: 0.16em;
+      padding-left: 0.16em;
+      background: linear-gradient(
+        115deg,
+        #ffe496 0%,
+        #fff8df 22%,
+        #f7c143 44%,
+        #fff2c2 58%,
+        #e5a122 80%,
+        #ffea9e 100%
+      );
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 4px 16px rgba(255, 194, 72, 0.34));
+      animation: goldFlow 4.8s linear infinite;
+    }
+
+    @keyframes goldFlow {
+      0% { background-position: 100% 50%; }
+      100% { background-position: -120% 50%; }
+    }
+
+    /* Subtitle with tapering gold rules */
+    .sub-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: clamp(6px, 1vh, 10px);
+      margin-bottom: clamp(14px, 2.2vh, 20px);
+    }
+
+    .gold-rule {
+      width: clamp(28px, 8vw, 44px);
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 216, 115, 0.85));
+    }
+
+    .gold-rule.right {
+      background: linear-gradient(270deg, transparent, rgba(255, 216, 115, 0.85));
+    }
+
+    .sub-title {
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 5.2vw, 23px);
+      font-weight: 600;
+      letter-spacing: 0.34em;
+      padding-left: 0.34em;
+      color: var(--gold-100);
+      text-shadow: 0 2px 12px rgba(255, 198, 86, 0.45);
+    }
+
+    /* Warm blessing copy */
+    .blessing-copy {
+      font-size: clamp(13.5px, 3.6vw, 15px);
+      line-height: 1.85;
+      letter-spacing: 0.06em;
+      color: rgba(255, 244, 218, 0.92);
+      margin-bottom: clamp(14px, 2.4vh, 20px);
+      text-shadow: 0 1px 6px rgba(32, 0, 4, 0.45);
+    }
+
+    /* Reserved fortune lot panel so layout never jumps */
+    .fortune-panel {
+      position: relative;
+      min-height: clamp(118px, 17.5vh, 138px);
+      margin-bottom: clamp(16px, 2.6vh, 22px);
+      padding: 14px 16px;
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(64, 6, 13, 0.56) 0%, rgba(44, 4, 10, 0.68) 100%);
+      border: 1px solid rgba(255, 214, 110, 0.32);
+      box-shadow: inset 0 2px 16px rgba(15, 0, 3, 0.4);
+      overflow: hidden;
+    }
+
+    .fortune-panel::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 12px;
+      border: 1px dashed rgba(255, 216, 120, 0.18);
+      pointer-events: none;
+    }
+
+    .fortune-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255, 232, 172, 0.8);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+    }
+
+    .seal-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      color: #6b0812;
+      background: linear-gradient(145deg, #fff3c7, #f2b93c);
+      box-shadow: 0 4px 14px rgba(255, 198, 72, 0.38);
+      transform: rotate(-3deg);
+    }
+
+    .placeholder-text {
+      font-size: 12.5px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 236, 184, 0.82);
+    }
+
+    .fortune-content {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+    }
+
+    .fortune-content.visible {
+      display: flex;
+      animation: lotReveal 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes lotReveal {
+      0% { opacity: 0; transform: translateY(10px) scale(0.96); filter: blur(2px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    .fortune-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 1px;
+    }
+
+    .lot-tag {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding-right: calc(9px - 0.14em);
+      color: #6d0713;
+      background: linear-gradient(120deg, #fff2be 0%, #f5bd3f 100%);
+      box-shadow: 0 2px 8px rgba(255, 194, 72, 0.32);
+    }
+
+    .lot-index {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: rgba(255, 224, 146, 0.88);
+    }
+
+    .fortune-title {
+      font-family: var(--font-serif);
+      font-size: clamp(19px, 5.1vw, 22px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding-left: 0.12em;
+      color: var(--gold-100);
+      text-shadow: 0 2px 12px rgba(255, 200, 78, 0.42);
+      line-height: 1.3;
+    }
+
+    .fortune-desc {
+      font-size: clamp(12.5px, 3.3vw, 13.5px);
+      line-height: 1.65;
+      letter-spacing: 0.04em;
+      color: rgba(255, 242, 210, 0.9);
+      max-width: 280px;
+    }
+
+    /* Interactive gold CTA button */
+    .draw-btn {
+      position: relative;
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: clamp(15px, 4vw, 16px);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #6a0712;
+      background: linear-gradient(180deg, #fff1b8 0%, #ffd059 48%, #e4a122 100%);
+      box-shadow:
+        0 10px 26px rgba(18, 0, 4, 0.45),
+        0 0 22px rgba(255, 206, 86, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -2px 4px rgba(145, 82, 0, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+      touch-action: manipulation;
+    }
+
+    .draw-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, 0.58) 50%, transparent 100%);
+      transform: skewX(-22deg);
+      animation: btnShimmer 3.6s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes btnShimmer {
+      0%, 42% { left: -80%; }
+      80%, 100% { left: 150%; }
+    }
+
+    .draw-btn:active {
+      transform: scale(0.955);
+      box-shadow:
+        0 5px 14px rgba(18, 0, 4, 0.48),
+        0 0 18px rgba(255, 210, 96, 0.52),
+        inset 0 2px 5px rgba(145, 82, 0, 0.42);
+    }
+
+    .draw-btn .btn-icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .draw-btn .btn-text {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Quiet hint below card */
+    .tap-hint {
+      margin-top: clamp(14px, 2.2vh, 20px);
+      font-size: 11.5px;
+      letter-spacing: 0.18em;
+      padding-left: 0.18em;
+      color: rgba(255, 232, 176, 0.62);
+      text-shadow: 0 1px 6px rgba(18, 0, 3, 0.6);
+      pointer-events: none;
+      animation: hintPulse 3.6s ease-in-out infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 0.88; }
+    }
+
+    /* Floating subtle blessing chips near short/tall viewports */
+    @media (max-height: 620px) {
+      .blessing-card {
+        padding: 18px 18px 18px;
+      }
+      .top-crest {
+        margin-bottom: 8px;
+      }
+      .sub-title-row {
+        margin-bottom: 10px;
+      }
+      .blessing-copy {
+        line-height: 1.65;
+        margin-bottom: 12px;
+      }
+      .fortune-panel {
+        min-height: 104px;
+        margin-bottom: 14px;
+        padding: 10px 14px;
+      }
+      .tap-hint {
+        margin-top: 10px;
+      }
+    }
+
+    @media (min-width: 600px) {
+      .blessing-card {
+        max-width: 392px;
+        padding: 36px 32px 30px;
+      }
+      .card-shell {
+        max-width: 392px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage" id="stage">
+    <div class="pattern-layer" aria-hidden="true"></div>
+    <div class="ambient-glow" aria-hidden="true"></div>
+
+    <!-- Festive swaying lanterns (pure inline SVG, zero external assets) -->
+    <div class="lantern-wrap lantern-left" aria-hidden="true">
+      <svg class="lantern-svg" viewBox="0 0 64 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lg1" cx="50%" cy="42%" r="58%">
+            <stop offset="0%" stop-color="#ff6b4a"/>
+            <stop offset="48%" stop-color="#c91828"/>
+            <stop offset="100%" stop-color="#6b0612"/>
+          </radialGradient>
+          <linearGradient id="goldCap1" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#c98617"/>
+            <stop offset="50%" stop-color="#fff0b0"/>
+            <stop offset="100%" stop-color="#b97510"/>
+          </linearGradient>
+        </defs>
+        <line x1="32" y1="0" x2="32" y2="20" stroke="#f2be4a" stroke-width="1.8"/>
+        <rect x="21" y="19" width="22" height="5" rx="2" fill="url(#goldCap1)"/>
+        <ellipse cx="32" cy="48" rx="23" ry="25" fill="url(#lg1)" stroke="#f6c75e" stroke-width="1"/>
+        <ellipse cx="32" cy="48" rx="14" ry="24.5" stroke="rgba(255,216,120,0.45)" stroke-width="0.9"/>
+        <ellipse cx="32" cy="48" rx="6" ry="24.5" stroke="rgba(255,216,120,0.32)" stroke-width="0.8"/>
+        <text x="32" y="54.5" text-anchor="middle" font-family="STSong, Songti SC, serif" font-size="18" font-weight="700" fill="#ffe9a6">福</text>
+        <rect x="21" y="72" width="22" height="5" rx="2" fill="url(#goldCap1)"/>
+        <circle cx="32" cy="81" r="2.6" fill="#ffd86e"/>
+        <path d="M32 84 L32 108 M28.5 85 L26 105 M35.5 85 L38 105" stroke="#f2be4a" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <div class="lantern-wrap lantern-right" aria-hidden="true">
+      <svg class="lantern-svg" viewBox="0 0 64 116" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="lg2" cx="50%" cy="42%" r="58%">
+            <stop offset="0%" stop-color="#ff6b4a"/>
+            <stop offset="48%" stop-color="#c91828"/>
+            <stop offset="100%" stop-color="#6b0612"/>
+          </radialGradient>
+          <linearGradient id="goldCap2" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#c98617"/>
+            <stop offset="50%" stop-color="#fff0b0"/>
+            <stop offset="100%" stop-color="#b97510"/>
+          </linearGradient>
+        </defs>
+        <line x1="32" y1="0" x2="32" y2="24" stroke="#f2be4a" stroke-width="1.8"/>
+        <rect x="21" y="23" width="22" height="5" rx="2" fill="url(#goldCap2)"/>
+        <ellipse cx="32" cy="52" rx="23" ry="25" fill="url(#lg2)" stroke="#f6c75e" stroke-width="1"/>
+        <ellipse cx="32" cy="52" rx="14" ry="24.5" stroke="rgba(255,216,120,0.45)" stroke-width="0.9"/>
+        <ellipse cx="32" cy="52" rx="6" ry="24.5" stroke="rgba(255,216,120,0.32)" stroke-width="0.8"/>
+        <text x="32" y="58.5" text-anchor="middle" font-family="STSong, Songti SC, serif" font-size="18" font-weight="700" fill="#ffe9a6">吉</text>
+        <rect x="21" y="76" width="22" height="5" rx="2" fill="url(#goldCap2)"/>
+        <circle cx="32" cy="85" r="2.6" fill="#ffd86e"/>
+        <path d="M32 88 L32 112 M28.5 89 L26 109 M35.5 89 L38 109" stroke="#f2be4a" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Dynamic fireworks canvas -->
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+
+    <!-- Centered frosted glass card -->
+    <main class="card-shell">
+      <section class="blessing-card" id="blessingCard" aria-label="新年祝福卡片">
+        <svg class="corner corner-tl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffd873" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M7 16V7H16" stroke="rgba(255,232,165,0.75)" stroke-width="1.1"/>
+          <circle cx="7" cy="7" r="1.6" fill="#ffe9a8"/>
+        </svg>
+        <svg class="corner corner-tr" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffd873" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M7 16V7H16" stroke="rgba(255,232,165,0.75)" stroke-width="1.1"/>
+          <circle cx="7" cy="7" r="1.6" fill="#ffe9a8"/>
+        </svg>
+        <svg class="corner corner-bl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffd873" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M7 16V7H16" stroke="rgba(255,232,165,0.75)" stroke-width="1.1"/>
+          <circle cx="7" cy="7" r="1.6" fill="#ffe9a8"/>
+        </svg>
+        <svg class="corner corner-br" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M2 24V4C2 2.895 2.895 2 4 2H24" stroke="#ffd873" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M7 16V7H16" stroke="rgba(255,232,165,0.75)" stroke-width="1.1"/>
+          <circle cx="7" cy="7" r="1.6" fill="#ffe9a8"/>
+        </svg>
+
+        <div class="top-crest">
+          <span class="crest-diamond"></span>
+          <span>恭贺新禧 · 迎祥纳福</span>
+          <span class="crest-diamond"></span>
+        </div>
+
+        <h1 class="main-title">新年快乐</h1>
+
+        <div class="sub-title-row">
+          <span class="gold-rule"></span>
+          <h2 class="sub-title">天天开心</h2>
+          <span class="gold-rule right"></span>
+        </div>
+
+        <p class="blessing-copy">
+          愿新岁灯火长明，喜乐常伴身旁<br />
+          所念皆如愿，所行皆坦途<br />
+          每一天都温暖闪亮，万事顺遂安康
+        </p>
+
+        <div class="fortune-panel" id="fortunePanel" aria-live="polite">
+          <div class="fortune-placeholder" id="fortunePlaceholder">
+            <div class="seal-badge">签</div>
+            <span class="placeholder-text">诚心一念 · 开启今日好运</span>
+          </div>
+          <div class="fortune-content" id="fortuneContent">
+            <div class="fortune-meta">
+              <span class="lot-tag" id="lotTag">上上签 · 大吉</span>
+              <span class="lot-index" id="lotIndex">第一签</span>
+            </div>
+            <div class="fortune-title" id="lotTitle"></div>
+            <p class="fortune-desc" id="lotDesc"></p>
+          </div>
+        </div>
+
+        <button type="button" class="draw-btn" id="drawBtn">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.3 9.2L21.5 11.5L14.3 13.8L12 21L9.7 13.8L2.5 11.5L9.7 9.2L12 2Z"/>
+          </svg>
+          <span class="btn-text">点击抽取新年上上签</span>
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2L14.3 9.2L21.5 11.5L14.3 13.8L12 21L9.7 13.8L2.5 11.5L9.7 9.2L12 2Z"/>
+          </svg>
+        </button>
+      </section>
+
+      <div class="tap-hint">轻触屏幕任意位置 · 绽放专属烟花</div>
+    </main>
+
+    <div class="horizon-spark" aria-hidden="true"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // ---------- Viewport fix for WeChat / iOS / Android ----------
+      function syncViewportHeight() {
+        var vh = window.innerHeight * 0.01;
+        document.documentElement.style.setProperty('--vh', vh + 'px');
+      }
+      syncViewportHeight();
+      window.addEventListener('resize', syncViewportHeight);
+      window.addEventListener('orientationchange', function () {
+        setTimeout(syncViewportHeight, 120);
+      });
+
+      // Prevent accidental double-tap zoom / pinch zoom / pull-to-refresh
+      document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
+      document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+      // ---------- Auspicious New Year Fortune Lots (16 distinct pure blessings) ----------
+      var FORTUNES = [
+        { tag: '上上签 · 大吉', index: '第一签', title: '喜乐盈门 · 万事胜意', desc: '新岁春风拂面，所盼皆有回响，笑颜常在，福气满堂。' },
+        { tag: '上上签 · 顺遂', index: '第二签', title: '前程似锦 · 步步生花', desc: '眼下每一步都算数，未来的路上风景正好，从容笃定。' },
+        { tag: '上上签 · 平安', index: '第三签', title: '岁岁安澜 · 福暖四季', desc: '三餐四季皆温柔，家人常安康，心中无忧，日常皆欢喜。' },
+        { tag: '上上签 · 鸿运', index: '第四签', title: '紫气东来 · 好运常伴', desc: '恰逢好时节，灵感与机遇悄然相遇，好事正一件件奔你而来。' },
+        { tag: '上上签 · 如愿', index: '第五签', title: '心想事成 · 锦上添花', desc: '念念不忘的愿望终会开花结果，收获比想象中更加丰盈。' },
+        { tag: '上上签 · 丰盈', index: '第六签', title: '金玉满堂 · 富贵长春', desc: '努力自有厚报，日子越过越红火，丰衣足食，余裕从容。' },
+        { tag: '上上签 · 欢愉', index: '第七签', title: '天天开心 · 无忧无虑', desc: '烦恼烟消云散，小确幸接连不断，愿你每天都能开怀大笑。' },
+        { tag: '上上签 · 祥瑞', index: '第八签', title: '祥云瑞气 · 遇吉呈祥', desc: '善意终有回音，贵人就在身旁，行事多得相助，顺风顺水。' },
+        { tag: '上上签 · 光芒', index: '第九签', title: '星河长明 · 自带光芒', desc: '不必追赶任何人，你的节奏就刚刚好，自信闪耀每一天。' },
+        { tag: '上上签 · 和美', index: '第十签', title: '阖家安康 · 团圆美满', desc: '灯火可亲，温情长伴，所爱之人常在左右，岁岁共良宵。' },
+        { tag: '上上签 · 兴旺', index: '第十一签', title: '蒸蒸日上 · 再攀高峰', desc: '厚积薄发正当时，耕耘必有佳音，心之所向终将抵达。' },
+        { tag: '上上签 · 恬静', index: '第十二签', title: '清欢自适 · 舒心自在', desc: '忙时有收获，闲时有清欢，不被琐事打扰，内心丰盈安宁。' },
+        { tag: '上上签 · 吉庆', index: '第十三签', title: '喜气连连 · 彩头不断', desc: '小惊喜如期而至，好消息接踵而来，整年都浸润在欢喜之中。' },
+        { tag: '上上签 · 康健', index: '第十四签', title: '身健心安 · 活力满满', desc: '睡得香甜，吃得舒心，精气神十足，迎接每一个明媚清晨。' },
+        { tag: '上上签 · 通达', index: '第十五签', title: '山高水长 · 一路坦途', desc: '过往皆为序章，前路宽广明亮，迈出的每一步都轻松踏实。' },
+        { tag: '上上签 · 圆满', index: '第十六签', title: '吉星高照 · 事事圆满', desc: '天时地利人和兼备，诚心向往之境，都将化作眼前的真实欢喜。' }
+      ];
+
+      // Shuffled bag so every click yields a fresh fortune without repeating immediately
+      var fortuneBag = [];
+      var lastFortuneIdx = -1;
+
+      function nextFortune() {
+        if (fortuneBag.length === 0) {
+          for (var i = 0; i < FORTUNES.length; i++) fortuneBag.push(i);
+          for (var j = fortuneBag.length - 1; j > 0; j--) {
+            var k = Math.floor(Math.random() * (j + 1));
+            var tmp = fortuneBag[j];
+            fortuneBag[j] = fortuneBag[k];
+            fortuneBag[k] = tmp;
+          }
+          if (fortuneBag[0] === lastFortuneIdx && fortuneBag.length > 1) {
+            var swap = fortuneBag[0];
+            fortuneBag[0] = fortuneBag[fortuneBag.length - 1];
+            fortuneBag[fortuneBag.length - 1] = swap;
+          }
+        }
+        lastFortuneIdx = fortuneBag.shift();
+        return FORTUNES[lastFortuneIdx];
+      }
+
+      // ---------- High-craft Canvas Particle Fireworks Engine ----------
+      var canvas = document.getElementById('fireworks');
+      var ctx = canvas.getContext('2d');
+      var width = window.innerWidth;
+      var height = window.innerHeight;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var isMobile = width < 640;
+      var MAX_PARTICLES = isMobile ? 760 : 1200;
+
+      var PALETTES = [
+        ['#fff6d1', '#ffd766', '#f2aa24'],           // Imperial gold
+        ['#fff1c2', '#ffcf5c', '#ff6454'],           // Gold & crimson
+        ['#fff5db', '#ffdb8a', '#ff9878'],           // Champagne & rose gold
+        ['#ffe9a8', '#ff525e', '#ff8c66'],           // Chinese red & gold
+        ['#ffffff', '#ffe596', '#f7b733'],           // Luminous brocade
+        ['#fff0cc', '#ffc7a6', '#ff6b7a']            // Blossom coral gold
+      ];
+
+      var rockets = [];
+      var particles = [];
+      var shockwaves = [];
+      var embers = [];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        isMobile = width < 640;
+        MAX_PARTICLES = isMobile ? 760 : 1200;
+        canvas.width = Math.round(width * dpr);
+        canvas.height = Math.round(height * dpr);
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        initEmbers();
+      }
+
+      function initEmbers() {
+        var count = isMobile ? 26 : 42;
+        embers.length = 0;
+        for (var i = 0; i < count; i++) {
+          embers.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.8 + Math.random() * 1.9,
+            vy: 10 + Math.random() * 20,
+            vx: (Math.random() - 0.5) * 10,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.25 + Math.random() * 0.45
+          });
+        }
+      }
+
+      function rand(min, max) {
+        return min + Math.random() * (max - min);
+      }
+
+      function pickPalette() {
+        return PALETTES[Math.floor(Math.random() * PALETTES.length)];
+      }
+
+      function addParticle(p) {
+        if (particles.length >= MAX_PARTICLES) return;
+        particles.push(p);
+      }
+
+      function spawnShockwave(x, y, maxR, color) {
+        shockwaves.push({
+          x: x,
+          y: y,
+          r: 4,
+          maxR: maxR,
+          alpha: 0.72,
+          color: color || '#ffe399'
+        });
+      }
+
+      function explode(x, y, options) {
+        options = options || {};
+        var palette = options.palette || pickPalette();
+        var scale = options.scale || 1;
+        var style = options.style;
+        if (!style) {
+          var roll = Math.random();
+          if (roll < 0.26) style = 'peony';
+          else if (roll < 0.5) style = 'chrysanthemum';
+          else if (roll < 0.72) style = 'willow';
+          else if (roll < 0.88) style = 'ring';
+          else style = 'brocade';
+        }
+
+        // Core flash glow
+        spawnShockwave(x, y, (isMobile ? 52 : 76) * scale, palette[1]);
+        addParticle({
+          x: x, y: y, vx: 0, vy: 0,
+          life: 0, maxLife: 0.24,
+          size: (isMobile ? 16 : 22) * scale,
+          color: '#fff8de',
+          gravity: 0, drag: 1,
+          flicker: false, isFlash: true, trail: []
+        });
+
+        var baseCount = isMobile ? 54 : 84;
+        var count = Math.round(baseCount * scale);
+
+        if (style === 'ring') {
+          var outerN = Math.round(count * 0.65);
+          var innerN = Math.round(count * 0.35);
+          var outerSpeed = rand(180, 235) * scale * (isMobile ? 0.82 : 1);
+          var innerSpeed = outerSpeed * 0.52;
+          for (var i = 0; i < outerN; i++) {
+            var a = (Math.PI * 2 * i) / outerN + rand(-0.04, 0.04);
+            var sp = outerSpeed * rand(0.94, 1.06);
+            addParticle({
+              x: x, y: y,
+              vx: Math.cos(a) * sp,
+              vy: Math.sin(a) * sp,
+              life: 0, maxLife: rand(1.15, 1.65),
+              size: rand(1.8, 2.8),
+              color: palette[1],
+              gravity: 88, drag: 0.962,
+              flicker: true, trail: []
+            });
+          }
+          for (var j = 0; j < innerN; j++) {
+            var a2 = (Math.PI * 2 * j) / innerN;
+            addParticle({
+              x: x, y: y,
+              vx: Math.cos(a2) * innerSpeed,
+              vy: Math.sin(a2) * innerSpeed,
+              life: 0, maxLife: rand(0.95, 1.3),
+              size: rand(1.6, 2.4),
+              color: palette[2],
+              gravity: 65, drag: 0.958,
+              flicker: false, trail: []
+            });
+          }
+          return;
+        }
+
+        if (style === 'willow') {
+          var willowN = Math.round(count * 0.85);
+          for (var w = 0; w < willowN; w++) {
+            var aw = (Math.PI * 2 * w) / willowN + rand(-0.1, 0.1);
+            var sw = rand(95, 225) * scale * (isMobile ? 0.78 : 0.96);
+            addParticle({
+              x: x, y: y,
+              vx: Math.cos(aw) * sw,
+              vy: Math.sin(aw) * sw - 24,
+              life: 0, maxLife: rand(1.7, 2.5),
+              size: rand(1.5, 2.4),
+              color: w % 3 === 0 ? '#fff2bd' : '#ffd25a',
+              gravity: 122, drag: 0.946,
+              flicker: true, trailLen: 6, trail: []
+            });
+          }
+          return;
+        }
+
+        if (style === 'confetti') {
+          var cn = Math.round(count * 0.9);
+          for (var c = 0; c < cn; c++) {
+            var ac = rand(-Math.PI * 0.92, -Math.PI * 0.08);
+            var sc = rand(120, 320) * scale * (isMobile ? 0.82 : 1);
+            addParticle({
+              x: x, y: y,
+              vx: Math.cos(ac) * sc,
+              vy: Math.sin(ac) * sc,
+              life: 0, maxLife: rand(1.2, 2.0),
+              size: rand(2.2, 3.6),
+              color: palette[c % palette.length],
+              gravity: 220, drag: 0.955,
+              flicker: true, trailLen: 3, trail: []
+            });
+          }
+          return;
+        }
+
+        // Peony / Chrysanthemum / Brocade
+        var isChrys = style === 'chrysanthemum';
+        var isBrocade = style === 'brocade';
+        for (var p = 0; p < count; p++) {
+          var ang = Math.random() * Math.PI * 2;
+          var speedBase = isChrys ? rand(130, 270) : rand(80, 235);
+          var speed = speedBase * scale * (isMobile ? 0.78 : 0.96);
+          addParticle({
+            x: x, y: y,
+            vx: Math.cos(ang) * speed,
+            vy: Math.sin(ang) * speed,
+            life: 0,
+            maxLife: isBrocade ? rand(1.4, 2.1) : rand(1.05, 1.65),
+            size: rand(1.5, isBrocade ? 2.7 : 2.5),
+            color: isBrocade
+              ? (p % 2 === 0 ? '#fff6cf' : '#ffc94d')
+              : palette[p % palette.length],
+            gravity: isChrys ? 96 : 108,
+            drag: isChrys ? 0.958 : 0.952,
+            flicker: isBrocade || Math.random() < 0.45,
+            trailLen: isChrys ? 6 : 4,
+            trail: []
+          });
+        }
+      }
+
+      function launchRocket(targetX, targetY, options) {
+        options = options || {};
+        var startX = options.startX != null ? options.startX : targetX + rand(-width * 0.12, width * 0.12);
+        var startY = height + 12;
+        var flightTime = options.flightTime || rand(0.52, 0.78);
+        var gravity = 320;
+        var vx = (targetX - startX) / flightTime;
+        var vy = (targetY - startY - 0.5 * gravity * flightTime * flightTime) / flightTime;
+        var palette = options.palette || pickPalette();
+        rockets.push({
+          x: startX,
+          y: startY,
+          vx: vx,
+          vy: vy,
+          gravity: gravity,
+          elapsed: 0,
+          flightTime: flightTime,
+          targetX: targetX,
+          targetY: targetY,
+          palette: palette,
+          scale: options.scale || rand(0.88, 1.18),
+          style: options.style,
+          trail: []
+        });
+      }
+
+      function randomSkyTarget(preferSides) {
+        var x;
+        if (preferSides) {
+          x = Math.random() < 0.5
+            ? rand(width * 0.08, width * 0.34)
+            : rand(width * 0.66, width * 0.92);
+        } else {
+          x = rand(width * 0.1, width * 0.9);
+        }
+        var y = rand(height * 0.1, height * 0.46);
+        return { x: x, y: y };
+      }
+
+      function launchCelebrationVolley(burstCount, includeButtonBurst) {
+        for (var i = 0; i < burstCount; i++) {
+          (function (idx) {
+            setTimeout(function () {
+              if (document.hidden) return;
+              var t = randomSkyTarget(idx % 3 !== 2);
+              if (idx === 0) {
+                t.x = rand(width * 0.14, width * 0.3);
+                t.y = rand(height * 0.14, height * 0.28);
+              } else if (idx === 1) {
+                t.x = rand(width * 0.7, width * 0.86);
+                t.y = rand(height * 0.13, height * 0.27);
+              } else if (idx === 2) {
+                t.x = width * 0.5 + rand(-width * 0.12, width * 0.12);
+                t.y = rand(height * 0.09, height * 0.2);
+              }
+              explode(t.x, t.y, {
+                scale: rand(0.95, 1.24),
+                style: idx === 2 ? 'willow' : (idx === 0 || idx === 1 ? 'brocade' : undefined)
+              });
+            }, idx * 145);
+          })(i);
+        }
+        if (includeButtonBurst) {
+          var rect = drawBtn.getBoundingClientRect();
+          explode(rect.left + rect.width * 0.5, rect.top + rect.height * 0.3, {
+            scale: 0.95,
+            style: 'confetti',
+            palette: ['#fff7d4', '#ffd35c', '#ff9966', '#ff5460']
+          });
+        }
+      }
+
+      // Grand automatic opening salvo
+      function playOpeningShow() {
+        var script = [
+          { delay: 80,  tx: 0.22, ty: 0.24, scale: 1.05, style: 'peony', instant: true },
+          { delay: 280, tx: 0.78, ty: 0.22, scale: 1.08, style: 'brocade', instant: true },
+          { delay: 560, tx: 0.50, ty: 0.16, scale: 1.22, style: 'willow', instant: true },
+          { delay: 900, tx: 0.16, ty: 0.36, scale: 0.92, style: 'ring', instant: false },
+          { delay: 1120, tx: 0.84, ty: 0.34, scale: 0.94, style: 'chrysanthemum', instant: false },
+          { delay: 1500, tx: 0.36, ty: 0.18, scale: 1.10, style: 'brocade', instant: false },
+          { delay: 1750, tx: 0.66, ty: 0.17, scale: 1.12, style: 'peony', instant: false },
+          { delay: 2250, tx: 0.50, ty: 0.15, scale: 1.26, style: 'willow', instant: true }
+        ];
+        script.forEach(function (item) {
+          setTimeout(function () {
+            if (document.hidden) return;
+            var x = width * item.tx;
+            var y = height * item.ty;
+            if (item.instant) {
+              explode(x, y, { scale: item.scale, style: item.style });
+            } else {
+              launchRocket(x, y, { scale: item.scale, style: item.style, flightTime: 0.56 });
+            }
+          }, item.delay);
+        });
+      }
+
+      // Main animation loop
+      var lastTime = performance.now();
+      var autoTimer = null;
+
+      function startAutoFireworks() {
+        stopAutoFireworks();
+        autoTimer = setInterval(function () {
+          if (document.hidden) return;
+          var t = randomSkyTarget(false);
+          launchRocket(t.x, t.y, { scale: rand(0.92, 1.18) });
+          if (Math.random() < 0.34) {
+            setTimeout(function () {
+              if (document.hidden) return;
+              var t2 = randomSkyTarget(true);
+              launchRocket(t2.x, t2.y, { scale: rand(0.76, 0.98) });
+            }, 220);
+          }
+        }, 1500);
+      }
+
+      function stopAutoFireworks() {
+        if (autoTimer) {
+          clearInterval(autoTimer);
+          autoTimer = null;
+        }
+      }
+
+      function render(now) {
+        var dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+
+        // Fade trails smoothly to transparent so the deep red-gold gradient shines through
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+        ctx.fillRect(0, 0, width, height);
+
+        ctx.globalCompositeOperation = 'lighter';
+
+        // 1. Ambient drifting gold embers
+        for (var e = 0; e < embers.length; e++) {
+          var em = embers[e];
+          em.y -= em.vy * dt;
+          em.x += Math.sin(now * 0.001 + em.phase) * 9 * dt;
+          if (em.y < -12) {
+            em.y = height + 12;
+            em.x = Math.random() * width;
+          }
+          var ea = em.alpha * (0.65 + 0.35 * Math.sin(now * 0.0022 + em.phase));
+          ctx.fillStyle = 'rgba(255, 214, 112, ' + ea.toFixed(3) + ')';
+          ctx.beginPath();
+          ctx.arc(em.x, em.y, em.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Expanding shockwaves
+        for (var s = shockwaves.length - 1; s >= 0; s--) {
+          var sw = shockwaves[s];
+          sw.r += (sw.maxR - sw.r) * Math.min(1, dt * 7.5);
+          sw.alpha -= dt * 1.65;
+          if (sw.alpha <= 0.02) {
+            shockwaves.splice(s, 1);
+            continue;
+          }
+          ctx.strokeStyle = sw.color;
+          ctx.globalAlpha = sw.alpha * 0.55;
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(sw.x, sw.y, sw.r, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.globalAlpha = 1;
+
+        // 3. Rising firework rockets
+        for (var r = rockets.length - 1; r >= 0; r--) {
+          var rk = rockets[r];
+          rk.trail.push({ x: rk.x, y: rk.y });
+          if (rk.trail.length > 7) rk.trail.shift();
+
+          rk.elapsed += dt;
+          rk.vy += rk.gravity * dt;
+          rk.x += rk.vx * dt;
+          rk.y += rk.vy * dt;
+
+          // Draw tapered gold tail
+          for (var t = 0; t < rk.trail.length; t++) {
+            var frac = (t + 1) / rk.trail.length;
+            ctx.fillStyle = 'rgba(255, 218, 128, ' + (frac * 0.65).toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.arc(rk.trail[t].x, rk.trail[t].y, frac * 2.4, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // Bright rocket head
+          ctx.fillStyle = '#fff8dc';
+          ctx.beginPath();
+          ctx.arc(rk.x, rk.y, 2.8, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (rk.elapsed >= rk.flightTime) {
+            explode(rk.x, rk.y, {
+              palette: rk.palette,
+              scale: rk.scale,
+              style: rk.style
+            });
+            rockets.splice(r, 1);
+          }
+        }
+
+        // 4. Firework burst particles
+        for (var i = particles.length - 1; i >= 0; i--) {
+          var p = particles[i];
+          p.life += dt;
+          if (p.life >= p.maxLife) {
+            particles.splice(i, 1);
+            continue;
+          }
+
+          var progress = p.life / p.maxLife;
+          var alpha = 1 - Math.pow(progress, 1.55);
+
+          if (p.isFlash) {
+            var flashR = p.size * (0.65 + progress * 1.1);
+            var grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, flashR);
+            grad.addColorStop(0, 'rgba(255, 250, 224, ' + (alpha * 0.92).toFixed(3) + ')');
+            grad.addColorStop(0.4, 'rgba(255, 206, 86, ' + (alpha * 0.46).toFixed(3) + ')');
+            grad.addColorStop(1, 'rgba(255, 160, 40, 0)');
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, flashR, 0, Math.PI * 2);
+            ctx.fill();
+            continue;
+          }
+
+          if (p.trailLen) {
+            p.trail.push({ x: p.x, y: p.y });
+            if (p.trail.length > p.trailLen) p.trail.shift();
+          }
+
+          var dragFactor = Math.pow(p.drag, dt * 60);
+          p.vx *= dragFactor;
+          p.vy = p.vy * dragFactor + p.gravity * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+
+          if (p.flicker && progress > 0.45 && Math.random() < 0.28) {
+            alpha *= 0.35;
+          }
+
+          // Tapered glowing streak trail
+          if (p.trail.length > 1) {
+            ctx.strokeStyle = p.color;
+            ctx.lineCap = 'round';
+            for (var k = 1; k < p.trail.length; k++) {
+              var tf = k / p.trail.length;
+              ctx.globalAlpha = alpha * tf * 0.52;
+              ctx.lineWidth = p.size * tf * 0.95;
+              ctx.beginPath();
+              ctx.moveTo(p.trail[k - 1].x, p.trail[k - 1].y);
+              ctx.lineTo(p.trail[k].x, p.trail[k].y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.globalAlpha = alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.size * (1 - progress * 0.35), 0, Math.PI * 2);
+          ctx.fill();
+
+          // Tiny bright white core for high-craft sparkle
+          if (progress < 0.55) {
+            ctx.globalAlpha = alpha * 0.72;
+            ctx.fillStyle = '#fffdf4';
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size * 0.44, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(render);
+      }
+
+      // ---------- Interactions ----------
+      var stage = document.getElementById('stage');
+      var card = document.getElementById('blessingCard');
+      var drawBtn = document.getElementById('drawBtn');
+      var placeholder = document.getElementById('fortunePlaceholder');
+      var content = document.getElementById('fortuneContent');
+      var lotTag = document.getElementById('lotTag');
+      var lotIndex = document.getElementById('lotIndex');
+      var lotTitle = document.getElementById('lotTitle');
+      var lotDesc = document.getElementById('lotDesc');
+
+      // Tap anywhere on screen to bloom a custom firework right at that spot
+      var lastTapTime = 0;
+      function handleStageTap(clientX, clientY, target) {
+        if (drawBtn.contains(target)) return;
+        var now = Date.now();
+        if (now - lastTapTime < 85) return;
+        lastTapTime = now;
+
+        var styles = ['peony', 'chrysanthemum', 'brocade', 'ring', 'willow'];
+        var style = styles[Math.floor(Math.random() * styles.length)];
+        explode(clientX, clientY, {
+          scale: rand(0.95, 1.24),
+          style: style
+        });
+      }
+
+      stage.addEventListener('pointerdown', function (e) {
+        handleStageTap(e.clientX, e.clientY, e.target);
+      });
+
+      // Fallback for older WeChat WebViews without pointer events
+      if (!window.PointerEvent) {
+        stage.addEventListener('touchstart', function (e) {
+          if (e.touches && e.touches[0]) {
+            handleStageTap(e.touches[0].clientX, e.touches[0].clientY, e.target);
+          }
+        }, { passive: true });
+      }
+
+      // Fortune draw button interaction
+      var lastDrawAt = 0;
+      function onDrawFortune(e) {
+        if (e) e.stopPropagation();
+        var now = Date.now();
+        if (now - lastDrawAt < 260) return;
+        lastDrawAt = now;
+
+        var lot = nextFortune();
+        placeholder.style.display = 'none';
+        lotTag.textContent = lot.tag;
+        lotIndex.textContent = lot.index;
+        lotTitle.textContent = lot.title;
+        lotDesc.textContent = lot.desc;
+
+        // Retrigger crisp reveal & glow animations
+        content.classList.remove('visible');
+        void content.offsetWidth;
+        content.classList.add('visible');
+
+        card.classList.remove('pulse-glow');
+        void card.offsetWidth;
+        card.classList.add('pulse-glow');
+
+        // Launch multiple celebratory fireworks + button confetti burst
+        launchCelebrationVolley(6, true);
+      }
+
+      drawBtn.addEventListener('click', onDrawFortune);
+
+      // Pause background auto-spawning when tab is hidden
+      document.addEventListener('visibilitychange', function () {
+        if (document.hidden) {
+          stopAutoFireworks();
+        } else {
+          lastTime = performance.now();
+          startAutoFireworks();
+        }
+      });
+
+      // Boot
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+      requestAnimationFrame(render);
+      playOpeningShow();
+      startAutoFireworks();
+    })();
+  </script>
+</body>
+</html>
