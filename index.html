@@ -888,7 +888,8 @@
         var half = size * 0.5;
         var grad = g.createRadialGradient(half, half, 0, half, half, half);
         grad.addColorStop(0, inner);
-        grad.addColorStop(0.28, mid);
+        grad.addColorStop(0.14, mid);
+        grad.addColorStop(0.42, outer.replace(',0)', ',0.14)'));
         grad.addColorStop(1, outer);
         g.fillStyle = grad;
         g.fillRect(0, 0, size, size);
@@ -981,8 +982,19 @@
         rose: makeGlowSprite(64, 'rgba(255,240,238,1)', 'rgba(255,152,158,0.52)', 'rgba(232,84,112,0)'),
         blush: makeGlowSprite(64, 'rgba(255,248,244,1)', 'rgba(255,192,174,0.50)', 'rgba(240,128,128,0)'),
         crimson: makeGlowSprite(64, 'rgba(255,236,228,1)', 'rgba(255,102,110,0.52)', 'rgba(200,32,64,0)'),
-        bokehGold: makeGlowSprite(96, 'rgba(255,226,162,0.34)', 'rgba(255,192,118,0.12)', 'rgba(255,180,100,0)'),
-        bokehRose: makeGlowSprite(96, 'rgba(255,182,190,0.32)', 'rgba(255,132,148,0.11)', 'rgba(240,110,132,0)'),
+        // Subtle bokeh halo uses separate soft gradient stops (no sharp inner pin!)
+        bokehGold: (function () {
+          var c = document.createElement('canvas'); c.width = 96; c.height = 96;
+          var g = c.getContext('2d'); var gr = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+          gr.addColorStop(0, 'rgba(255,226,162,0.34)'); gr.addColorStop(0.45, 'rgba(255,192,118,0.14)'); gr.addColorStop(1, 'rgba(255,180,100,0)');
+          g.fillStyle = gr; g.fillRect(0, 0, 96, 96); return c;
+        })(),
+        bokehRose: (function () {
+          var c = document.createElement('canvas'); c.width = 96; c.height = 96;
+          var g = c.getContext('2d'); var gr = g.createRadialGradient(48, 48, 0, 48, 48, 48);
+          gr.addColorStop(0, 'rgba(255,182,190,0.30)'); gr.addColorStop(0.45, 'rgba(255,132,148,0.12)'); gr.addColorStop(1, 'rgba(240,110,132,0)');
+          g.fillStyle = gr; g.fillRect(0, 0, 96, 96); return c;
+        })(),
         star: makeStarSprite(48, 'rgba(255,248,224,0.92)'),
         petal: makePetalSprite(40),
         lantern: makeLanternSprite(64)
@@ -1186,11 +1198,11 @@
               vx: hx * hScale * rand(0.96, 1.04),
               vy: hy * hScale * rand(0.96, 1.04),
               life: 0, maxLife: rand(1.65, 2.3),
-              size: rand(15, 22),
+              size: rand(8.5, 13),
               color: i % 3 === 0 ? '#fff2e8' : heartPal.colors[1],
               sprite: i % 3 === 0 ? SPRITES.champagne : SPRITES.rose,
-              gravity: 26, drag: 0.968, streak: 0.045,
-              flicker: true, isFlash: false, starTip: i % 4 === 0
+              gravity: 26, drag: 0.968, streak: 0.036,
+              flicker: true, isFlash: false, starTip: i % 5 === 0
             });
           }
           for (i = 0; i < innerH; i++) {
@@ -1201,10 +1213,10 @@
               vx: Math.cos(a) * sp,
               vy: Math.sin(a) * sp,
               life: 0, maxLife: rand(1.1, 1.6),
-              size: rand(11, 16),
+              size: rand(6.5, 10),
               color: '#ffe6d2',
               sprite: SPRITES.champagne,
-              gravity: 28, drag: 0.955, streak: 0.032,
+              gravity: 28, drag: 0.955, streak: 0.024,
               flicker: true, isFlash: false, starTip: false
             });
           }
@@ -1223,10 +1235,10 @@
               vx: Math.cos(a) * sp,
               vy: Math.sin(a) * sp,
               life: 0, maxLife: rand(1.3, 1.9),
-              size: rand(13, 19),
+              size: rand(7.5, 12),
               color: i % 2 === 0 ? pal.colors[0] : pal.colors[1],
               sprite: i % 2 === 0 ? pal.sprites[0] : pal.sprites[1],
-              gravity: 56, drag: 0.968, streak: 0.052,
+              gravity: 56, drag: 0.968, streak: 0.044,
               flicker: true, isFlash: false, starTip: i % 7 === 0
             });
           }
@@ -1244,10 +1256,10 @@
               vx: Math.cos(a) * sp,
               vy: Math.sin(a) * sp - 28,
               life: 0, maxLife: rand(1.9, 2.75),
-              size: rand(11, 17),
+              size: rand(6.5, 10.5),
               color: i % 3 === 0 ? '#fff5dc' : '#ffc96c',
               sprite: i % 3 === 0 ? SPRITES.white : SPRITES.gold,
-              gravity: 94, drag: 0.965, streak: 0.095,
+              gravity: 94, drag: 0.965, streak: 0.088,
               flicker: true, isFlash: false, starTip: i % 8 === 0
             });
           }
@@ -1266,9 +1278,9 @@
               vx: Math.cos(a) * sp,
               vy: Math.sin(a) * sp,
               life: 0, maxLife: rand(1.25, 1.8),
-              size: rand(13, 19),
+              size: rand(7.5, 12),
               color: pal.colors[1], sprite: pal.sprites[1],
-              gravity: 78, drag: 0.962, streak: 0.055,
+              gravity: 78, drag: 0.962, streak: 0.046,
               flicker: true, isFlash: false, starTip: i % 6 === 0
             });
           }
@@ -1280,9 +1292,9 @@
               vx: Math.cos(a) * sp,
               vy: Math.sin(a) * sp,
               life: 0, maxLife: rand(1.05, 1.45),
-              size: rand(11, 16),
+              size: rand(6.5, 10),
               color: pal.colors[2], sprite: pal.sprites[2],
-              gravity: 56, drag: 0.956, streak: 0.04,
+              gravity: 56, drag: 0.956, streak: 0.032,
               flicker: false, isFlash: false, starTip: false
             });
           }
@@ -1301,10 +1313,10 @@
               vx: Math.cos(a) * sp,
               vy: Math.sin(a) * sp,
               life: 0, maxLife: rand(1.25, 2.15),
-              size: rand(13, 21),
+              size: rand(8, 13.5),
               color: k === 0 ? '#fff6de' : (k === 1 ? '#ffc972' : '#ff9aa8'),
               sprite: k === 0 ? SPRITES.champagne : (k === 1 ? SPRITES.gold : SPRITES.rose),
-              gravity: 195, drag: 0.956, streak: 0.05,
+              gravity: 195, drag: 0.956, streak: 0.042,
               flicker: true, isFlash: false, starTip: i % 5 === 0
             });
           }
@@ -1322,12 +1334,12 @@
             vx: Math.cos(a) * sp,
             vy: Math.sin(a) * sp,
             life: 0, maxLife: isBrocade ? rand(1.55, 2.25) : rand(1.18, 1.78),
-            size: rand(12, isBrocade ? 20 : 18),
+            size: rand(7, isBrocade ? 12.5 : 11),
             color: isBrocade ? (k === 0 ? '#fff7e0' : '#ffd078') : pal.colors[k],
             sprite: isBrocade ? (k === 0 ? SPRITES.white : SPRITES.gold) : pal.sprites[k],
             gravity: isBrocade ? 82 : 74,
             drag: isBrocade ? 0.966 : 0.964,
-            streak: isBrocade ? 0.078 : 0.058,
+            streak: isBrocade ? 0.072 : 0.052,
             flicker: isBrocade || i % 2 === 0,
             isFlash: false,
             starTip: i % 9 === 0
@@ -1512,8 +1524,8 @@
       }
 
       function renderFireworks(dt) {
-        // Frame-rate-independent silk trail fade (identical look at 60Hz, 90Hz, 120Hz!)
-        var fadeAlpha = 1 - Math.pow(0.86, dt * 60);
+        // Frame-rate-independent silk trail fade (clean zero-ghost decay at 60/90/120Hz)
+        var fadeAlpha = 1 - Math.pow(0.81, dt * 60);
         fwCtx.globalCompositeOperation = 'destination-out';
         fwCtx.fillStyle = 'rgba(0, 0, 0, ' + fadeAlpha.toFixed(4) + ')';
         fwCtx.fillRect(0, 0, width, height);
@@ -1569,17 +1581,17 @@
           rk.x += rk.vx * dt;
           rk.y += rk.vy * dt;
 
-          // Elongated comet tail
+          // Delicate comet tail
           fwCtx.strokeStyle = rk.palette.colors[1];
-          fwCtx.globalAlpha = 0.72;
-          fwCtx.lineWidth = 2.6;
+          fwCtx.globalAlpha = 0.56;
+          fwCtx.lineWidth = 1.45;
           fwCtx.beginPath();
-          fwCtx.moveTo(prevX - rk.vx * 0.032, prevY - rk.vy * 0.032);
+          fwCtx.moveTo(prevX - rk.vx * 0.026, prevY - rk.vy * 0.026);
           fwCtx.lineTo(rk.x, rk.y);
           fwCtx.stroke();
 
-          fwCtx.globalAlpha = 0.96;
-          fwCtx.drawImage(SPRITES.champagne, rk.x - 10, rk.y - 10, 20, 20);
+          fwCtx.globalAlpha = 0.92;
+          fwCtx.drawImage(SPRITES.champagne, rk.x - 7, rk.y - 7, 14, 14);
 
           if (rk.elapsed >= rk.flightTime) {
             explode(rk.x, rk.y, {
@@ -1620,11 +1632,11 @@
             alpha *= 0.62 + 0.38 * Math.sin(p.life * 34 + i);
           }
 
-          // Smooth photographic velocity streak (zero array shifts!)
+          // Crisp photographic hair-thin spark streak
           if (p.streak > 0) {
             fwCtx.strokeStyle = p.color;
-            fwCtx.globalAlpha = alpha * 0.55;
-            fwCtx.lineWidth = Math.max(0.9, p.size * 0.13 * (1 - progress * 0.45));
+            fwCtx.globalAlpha = alpha * 0.48;
+            fwCtx.lineWidth = Math.max(0.75, p.size * 0.12 * (1 - progress * 0.45));
             fwCtx.beginPath();
             fwCtx.moveTo(p.x - p.vx * p.streak, p.y - p.vy * p.streak);
             fwCtx.lineTo(p.x, p.y);
