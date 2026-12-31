@@ -17,324 +17,176 @@
   <title>缘缘 · 新年快乐 · 天天开心</title>
   <style>
     :root {
-      --vh: 1vh;
-      --flash-alpha: 0;
-      --flash-rgb: 120, 240, 214;
-      --tilt-x: 0deg;
-      --tilt-y: 0deg;
-      --ivory: #fffdf4;
-      --jade-100: #d8fff4;
-      --jade-300: #6ef0d2;
-      --gold-200: #ffe8ad;
+      --vh: 1vh; --flash-alpha: 0; --flash-rgb: 120, 240, 214; --tilt-x: 0deg; --tilt-y: 0deg;
+      --ivory: #fffdf4; --jade-100: #d8fff4; --jade-300: #6ef0d2; --gold-200: #ffe8ad;
       --font-serif: "STSong", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Georgia, serif;
       --font-sans: "PingFang SC", "Hiragino Sans GB", "HarmonyOS Sans SC", "MiSans", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
     }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      overscroll-behavior: none;
-      -webkit-overflow-scrolling: auto;
-      touch-action: none;
-      -webkit-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
-      background-color: #030e1f;
-      color: var(--ivory);
-      font-family: var(--font-sans);
+      width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none;
+      touch-action: none; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+      background: #030e1f; color: var(--ivory); font-family: var(--font-sans);
     }
 
-    /* Celestial Sapphire & Jade-Gold Starry Sky (zero CSS blur/drop-shadow filters!) */
     .stage {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: calc(var(--vh, 1vh) * 100);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding:
-        max(12px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(16px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
+      position: fixed; inset: 0; width: 100%; height: calc(var(--vh, 1vh) * 100);
+      overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
       background:
-        radial-gradient(ellipse 96% 42% at 50% 106%, rgba(86, 214, 192, 0.24) 0%, rgba(232, 196, 128, 0.16) 36%, transparent 74%),
+        radial-gradient(ellipse 96% 42% at 50% 106%, rgba(86, 214, 192, 0.26) 0%, rgba(232, 196, 128, 0.16) 36%, transparent 74%),
         radial-gradient(ellipse 80% 48% at 22% 16%, rgba(32, 136, 168, 0.30) 0%, transparent 62%),
-        radial-gradient(ellipse 75% 44% at 84% 12%, rgba(212, 178, 108, 0.16) 0%, transparent 58%),
         linear-gradient(178deg, #020c1c 0%, #07223e 32%, #0c364d 64%, #051624 100%);
     }
 
     .pattern-layer {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.06;
-      z-index: 0;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239ef6e2' stroke-width='0.6'%3E%3Ccircle cx='60' cy='60' r='34' opacity='0.35'/%3E%3Cpath d='M60 22 L98 60 L60 98 L22 60 Z' opacity='0.45'/%3E%3Ccircle cx='60' cy='22' r='2' fill='%23ffe8ad'/%3E%3Ccircle cx='98' cy='60' r='2' fill='%23ffe8ad'/%3E%3Ccircle cx='60' cy='98' r='2' fill='%23ffe8ad'/%3E%3Ccircle cx='22' cy='60' r='2' fill='%23ffe8ad'/%3E%3C/g%3E%3C/svg%3E");
+      position: absolute; inset: 0; pointer-events: none; opacity: 0.055; z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%239ef6e2' stroke-width='0.6'%3E%3Ccircle cx='60' cy='60' r='34' opacity='0.35'/%3E%3Cpath d='M60 22 L98 60 L60 98 L22 60 Z' opacity='0.45'/%3E%3Ccircle cx='60' cy='22' r='2' fill='%23ffe8ad'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 118px 118px;
     }
-
     .ambient-glow {
-      position: absolute;
-      left: 50%;
-      bottom: 6%;
-      width: min(100vw, 480px);
-      height: 460px;
-      transform: translateX(-50%);
-      pointer-events: none;
-      z-index: 1;
+      position: absolute; left: 50%; bottom: 5%; width: min(100vw, 480px); height: 460px; transform: translateX(-50%);
+      pointer-events: none; z-index: 1;
       background: radial-gradient(ellipse 52% 48% at 50% 52%, rgba(102, 232, 206, 0.16) 0%, rgba(255, 224, 152, 0.08) 44%, transparent 72%);
-      will-change: opacity, transform;
       animation: breatheAura 6.4s ease-in-out infinite;
     }
+    @keyframes breatheAura { 0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(0.96); } 50% { opacity: 1; transform: translateX(-50%) scale(1.04); } }
 
-    @keyframes breatheAura {
-      0%, 100% { opacity: 0.72; transform: translateX(-50%) scale(0.96); }
-      50% { opacity: 1; transform: translateX(-50%) scale(1.04); }
-    }
-
-    #scene {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 2;
-      touch-action: none;
-    }
+    #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; touch-action: none; }
 
     .audio-btn {
-      position: fixed;
-      top: max(12px, env(safe-area-inset-top));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 8;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      height: 28px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(154, 244, 224, 0.38);
-      background: rgba(8, 36, 56, 0.50);
-      color: rgba(224, 255, 246, 0.92);
-      font-size: 11px;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      touch-action: manipulation;
-      transition: background 0.25s ease, border-color 0.25s ease;
+      position: fixed; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+      z-index: 8; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px;
+      border-radius: 999px; border: 1px solid rgba(154, 244, 224, 0.38); background: rgba(8, 36, 56, 0.52);
+      color: rgba(224, 255, 246, 0.92); font-size: 11px; letter-spacing: 0.08em; cursor: pointer; touch-action: manipulation;
     }
-
-    .audio-btn.on {
-      background: rgba(96, 232, 204, 0.22);
-      border-color: rgba(255, 236, 178, 0.78);
-      color: #fffdf4;
-    }
+    .audio-btn.on { background: rgba(96, 232, 204, 0.22); border-color: rgba(255, 236, 178, 0.78); color: #fffdf4; }
     .audio-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
-    /* Jade-gold glazed moon lanterns */
-    .lantern-wrap {
-      position: absolute;
-      top: -6px;
-      z-index: 3;
-      pointer-events: none;
-      transform-origin: 50% 0%;
-      will-change: transform;
-    }
-    .lantern-left { left: clamp(4px, 2.4vw, 36px); animation: swayLeft 6.5s ease-in-out infinite; }
-    .lantern-right { right: clamp(4px, 2.4vw, 36px); animation: swayRight 7.1s ease-in-out infinite; }
+    .lantern-wrap { position: absolute; top: -6px; z-index: 3; pointer-events: none; transform-origin: 50% 0%; will-change: transform; }
+    .lantern-left { left: clamp(4px, 2.2vw, 36px); animation: swayLeft 6.5s ease-in-out infinite; }
+    .lantern-right { right: clamp(4px, 2.2vw, 36px); animation: swayRight 7.1s ease-in-out infinite; }
     .lantern-svg { width: clamp(42px, 11.2vw, 62px); height: auto; display: block; }
     @keyframes swayLeft { 0%, 100% { transform: rotate(-2.8deg); } 50% { transform: rotate(2.6deg); } }
     @keyframes swayRight { 0%, 100% { transform: rotate(2.9deg); } 50% { transform: rotate(-2.4deg); } }
 
     .horizon-spark {
-      position: absolute; left: 0; right: 0; bottom: 0;
-      height: 1.5px; z-index: 4; pointer-events: none;
-      background: linear-gradient(90deg, transparent 0%, rgba(110, 240, 210, 0.36) 22%, rgba(255, 238, 184, 0.86) 50%, rgba(110, 240, 210, 0.36) 78%, transparent 100%);
+      position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; z-index: 4; pointer-events: none;
+      background: linear-gradient(90deg, transparent 0%, rgba(110, 240, 210, 0.38) 22%, rgba(255, 238, 184, 0.88) 50%, rgba(110, 240, 210, 0.38) 78%, transparent 100%);
     }
 
-    /* Sapphire-jade crystal glass card */
-    .card-shell {
-      position: relative;
-      z-index: 5;
-      width: 100%;
-      max-width: 356px;
-      margin-bottom: clamp(4px, 1.8vh, 22px);
-      perspective: 900px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      pointer-events: none;
-      animation: cardEnter 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+    /* CREATIVE UI: Octagonal Chamfered Dunhuang Jade Window + Floating Crescent Moon Medallion + Spinning Astrolabe Wheel! */
+    .oct-shell {
+      position: relative; z-index: 5; width: 100%; max-width: 358px; margin-bottom: clamp(4px, 1.5vh, 18px);
+      perspective: 900px; display: flex; flex-direction: column; align-items: center; pointer-events: none;
+      animation: octEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
     }
+    @keyframes octEnter { 0% { opacity: 0; transform: translateY(20px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 
-    @keyframes cardEnter {
-      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
+    /* Interactive floating crescent-moon medallion sitting atop the octagon bezel (tap to summon Phoenix Comet!) */
+    .moon-crest {
+      position: relative; z-index: 7; width: 42px; height: 42px; margin-bottom: -21px;
+      border-radius: 50%; cursor: pointer; pointer-events: auto;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 38% 34%, #104966, #062136);
+      border: 1.5px solid rgba(255, 234, 174, 0.78);
+      box-shadow: 0 4px 16px rgba(102, 238, 212, 0.36);
+      animation: moonFloat 4s ease-in-out infinite;
     }
+    @keyframes moonFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    .moon-crest svg { width: 22px; height: 22px; }
 
-    .blessing-card {
-      position: relative;
-      width: 100%;
-      padding: clamp(18px, 2.7vh, 28px) clamp(18px, 5vw, 26px) clamp(16px, 2.4vh, 24px);
-      border-radius: 24px;
-      pointer-events: auto;
-      overflow: hidden;
-      text-align: center;
+    /* Glowing chamfered border wrapper */
+    .oct-frame {
+      position: relative; width: 100%; padding: 1.5px; pointer-events: auto;
+      clip-path: polygon(22px 0, calc(100% - 22px) 0, 100% 22px, 100% calc(100% - 22px), calc(100% - 22px) 100%, 22px 100%, 0 calc(100% - 22px), 0 22px);
+      background: linear-gradient(135deg, rgba(132, 246, 222, 0.72), rgba(255, 232, 168, 0.62), rgba(88, 206, 232, 0.56), rgba(255, 232, 168, 0.68));
       transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-      background: linear-gradient(158deg, rgba(14, 62, 84, 0.40) 0%, rgba(8, 34, 56, 0.56) 56%, rgba(4, 20, 36, 0.68) 100%);
-      backdrop-filter: blur(8px) saturate(135%);
-      -webkit-backdrop-filter: blur(8px) saturate(135%);
-      border: 1px solid rgba(154, 244, 224, 0.44);
-      box-shadow:
-        0 18px 46px rgba(2, 10, 22, 0.58),
-        0 0 40px rgba(var(--flash-rgb), calc(0.16 + var(--flash-alpha) * 0.42)),
-        inset 0 1px 0 rgba(224, 255, 248, calc(0.42 + var(--flash-alpha) * 0.36)),
-        inset 0 -1px 0 rgba(255, 232, 174, 0.28);
       will-change: transform;
     }
+    .oct-frame.pulse-glow { animation: octBurst 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes octBurst { 0% { transform: scale(1) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); } 30% { transform: scale(1.016) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); } 100% { transform: scale(1) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); } }
 
-    .blessing-card.pulse-glow { animation: cardBurst 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-    @keyframes cardBurst {
-      0% { transform: scale(1) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); }
-      28% { transform: scale(1.016) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); }
-      100% { transform: scale(1) rotateX(var(--tilt-x)) rotateY(var(--tilt-y)); }
+    .blessing-card {
+      position: relative; width: 100%;
+      padding: clamp(26px, 3.6vh, 32px) clamp(18px, 4.8vw, 24px) clamp(16px, 2.3vh, 22px);
+      clip-path: polygon(21px 0, calc(100% - 21px) 0, 100% 21px, 100% calc(100% - 21px), calc(100% - 21px) 100%, 21px 100%, 0 calc(100% - 21px), 0 21px);
+      background: linear-gradient(160deg, rgba(12, 54, 78, 0.80) 0%, rgba(6, 28, 48, 0.86) 56%, rgba(4, 16, 30, 0.90) 100%);
+      text-align: center; overflow: hidden;
     }
-
-    .blessing-card::before {
-      content: ""; position: absolute; inset: 7px; border-radius: 17px;
-      border: 1px solid rgba(255, 232, 176, 0.18); pointer-events: none;
-    }
-
     .blessing-card::after {
       content: ""; position: absolute; top: -45%; left: -70%; width: 56%; height: 190%;
       background: linear-gradient(102deg, transparent 0%, rgba(122, 242, 218, 0.04) 28%, rgba(255, 246, 218, 0.14) 50%, rgba(122, 242, 218, 0.04) 72%, transparent 100%);
-      transform: rotate(19deg); pointer-events: none; will-change: transform, opacity;
-      animation: glassSheen 7.6s ease-in-out infinite;
+      transform: rotate(19deg); pointer-events: none; animation: glassSheen 7.6s ease-in-out infinite;
     }
-    @keyframes glassSheen {
-      0%, 50% { transform: translateX(-110%) rotate(19deg); opacity: 0; }
-      68% { opacity: 1; }
-      100% { transform: translateX(460%) rotate(19deg); opacity: 0; }
+    @keyframes glassSheen { 0%, 50% { transform: translateX(-110%) rotate(19deg); opacity: 0; } 68% { opacity: 1; } 100% { transform: translateX(460%) rotate(19deg); opacity: 0; } }
+
+    .star-chrono {
+      display: inline-flex; align-items: center; gap: 6px; padding: 2px 11px; margin-bottom: 6px;
+      font-size: 10px; letter-spacing: 0.18em; color: var(--jade-100);
+      border-bottom: 1px solid rgba(154, 244, 224, 0.34); font-variant-numeric: tabular-nums;
     }
-
-    /* Astrolabe star-compass corner ornaments */
-    .corner { position: absolute; width: 22px; height: 22px; pointer-events: none; opacity: 0.85; }
-    .corner-tl { top: 10px; left: 10px; }
-    .corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
-    .corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
-    .corner-br { bottom: 10px; right: 10px; transform: scale(-1, -1); }
-
-    .top-crest {
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-      padding: 3px 13px; margin-bottom: clamp(7px, 1.2vh, 11px); border-radius: 999px;
-      background: linear-gradient(90deg, rgba(110, 240, 210, 0.08), rgba(255, 232, 168, 0.18), rgba(110, 240, 210, 0.08));
-      border: 1px solid rgba(176, 246, 228, 0.34);
-      font-size: 10.5px; letter-spacing: 0.22em; color: var(--jade-100); font-weight: 500;
-    }
-
-    .crest-ico { width: 10px; height: 10px; color: var(--gold-200); flex-shrink: 0; }
 
     .main-title {
-      font-family: var(--font-serif);
-      font-size: clamp(34px, 9.5vw, 46px); font-weight: 700; line-height: 1.16;
-      letter-spacing: 0.16em; padding-left: 0.16em;
-      color: #eafff8;
+      font-family: var(--font-serif); font-size: clamp(32px, 9vw, 42px); font-weight: 700; line-height: 1.15;
+      letter-spacing: 0.14em; padding-left: 0.14em; color: #eafff8;
       background: linear-gradient(112deg, #fffdf4 0%, #96f8e2 24%, #ffffff 44%, #ffe5a4 64%, #7eeedb 82%, #fff8e2 100%);
-      background-size: 240% 100%;
-      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      text-shadow: 0 2px 18px rgba(118, 240, 214, 0.26);
+      background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
       animation: jadeFlow 5.6s ease-in-out infinite alternate;
     }
     @keyframes jadeFlow { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 
-    .sub-title-row {
-      display: flex; align-items: center; justify-content: center; gap: 10px;
-      margin-top: 4px; margin-bottom: clamp(10px, 1.5vh, 14px);
-    }
-    .rule { width: clamp(22px, 6.5vw, 38px); height: 1px; background: linear-gradient(90deg, transparent, rgba(110, 240, 210, 0.85)); }
+    .sub-title-row { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 3px 0 8px; }
+    .rule { width: 22px; height: 1px; background: linear-gradient(90deg, transparent, rgba(110, 240, 210, 0.85)); }
     .rule.right { background: linear-gradient(270deg, transparent, rgba(255, 232, 168, 0.85)); }
+    .sub-title { font-family: var(--font-serif); font-size: clamp(16px, 4.2vw, 19.5px); font-weight: 600; letter-spacing: 0.22em; padding-left: 0.22em; color: var(--ivory); }
 
-    .sub-title {
-      font-family: var(--font-serif); font-size: clamp(16.5px, 4.4vw, 20.5px); font-weight: 600;
-      letter-spacing: 0.24em; padding-left: 0.24em;
-      color: var(--ivory); text-shadow: 0 1px 12px rgba(116, 240, 214, 0.42);
-    }
+    .blessing-copy { font-size: clamp(12.2px, 3.2vw, 13.5px); line-height: 1.68; letter-spacing: 0.04em; color: rgba(236, 252, 248, 0.94); margin-bottom: 10px; }
 
-    .blessing-copy {
-      font-size: clamp(13px, 3.35vw, 14.2px); line-height: 1.76; letter-spacing: 0.05em;
-      color: rgba(236, 252, 248, 0.94); margin-bottom: clamp(11px, 1.7vh, 16px);
-    }
-
-    .fortune-panel {
-      position: relative; min-height: clamp(98px, 14vh, 120px);
-      margin-bottom: clamp(12px, 1.8vh, 18px); padding: 11px 14px; border-radius: 16px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: linear-gradient(180deg, rgba(10, 46, 66, 0.48) 0%, rgba(5, 24, 42, 0.58) 100%);
-      border: 1px solid rgba(154, 244, 224, 0.28);
-      box-shadow: inset 0 2px 14px rgba(2, 12, 26, 0.36); overflow: hidden;
-    }
-    .fortune-panel::before {
-      content: ""; position: absolute; inset: 4px; border-radius: 12px;
-      border: 1px dashed rgba(255, 232, 174, 0.18); pointer-events: none;
-    }
-    .fortune-flash {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0;
-      background: radial-gradient(circle at 50% 50%, rgba(132, 246, 222, 0.42) 0%, rgba(255, 232, 170, 0.16) 46%, transparent 72%);
-    }
-    .fortune-flash.active { animation: lotFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    @keyframes lotFlash { 0% { opacity: 0.92; transform: scale(0.55); } 100% { opacity: 0; transform: scale(1.65); } }
-
-    .fortune-placeholder { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 7px; }
-    .seal-badge {
-      width: 34px; height: 34px; border-radius: 11px;
+    /* CREATIVE REVEAL: Spinning Celestial Astrolabe Wheel -> Unfolding Chamfered Star Scroll! */
+    .wheel-stage {
+      position: relative; width: 100%; min-height: clamp(106px, 14.8vh, 126px); margin-bottom: 12px;
       display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-serif); font-size: 16.5px; font-weight: 700;
-      color: #062b40;
-      background: linear-gradient(145deg, #f4fffb, #7df2d6 55%, #ffe6a4);
-      box-shadow: 0 5px 14px rgba(102, 234, 206, 0.34); transform: rotate(-3deg);
+      background: linear-gradient(180deg, rgba(10, 48, 68, 0.44), rgba(5, 22, 38, 0.56));
+      clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+      padding: 10px 12px;
     }
-    .placeholder-text { font-size: 12px; letter-spacing: 0.12em; color: rgba(214, 248, 240, 0.88); }
 
-    .fortune-content { position: relative; z-index: 1; display: none; flex-direction: column; align-items: center; gap: 5px; width: 100%; }
-    .fortune-content.visible { display: flex; animation: lotReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
-    @keyframes lotReveal { 0% { opacity: 0; transform: translateY(10px) scale(0.96); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    .astrolabe-wrap { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .astrolabe-svg { width: 72px; height: 72px; transform-origin: 50% 50%; animation: slowSpin 18s linear infinite; }
+    .astrolabe-svg.turbo { animation: turboSpin 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes turboSpin { from { transform: rotate(0deg) scale(1); } 65% { transform: rotate(900deg) scale(1.1); } to { transform: rotate(1080deg) scale(0.8); opacity: 0; } }
+    .astro-label { text-align: left; display: flex; flex-direction: column; gap: 4px; }
+    .astro-title { font-family: var(--font-serif); font-size: 13.5px; color: var(--gold-200); letter-spacing: 0.14em; }
+    .astro-sub { font-size: 11px; color: rgba(212, 248, 240, 0.82); letter-spacing: 0.08em; }
+
+    .star-scroll {
+      display: none; width: 100%; flex-direction: column; align-items: center; gap: 4px;
+      padding: 8px 10px;
+      background: linear-gradient(155deg, rgba(110, 240, 212, 0.10), rgba(255, 228, 158, 0.10));
+      border-top: 1px solid rgba(154, 244, 224, 0.38); border-bottom: 1px solid rgba(255, 232, 168, 0.38);
+    }
+    .star-scroll.visible { display: flex; animation: scrollUnfold 0.58s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @keyframes scrollUnfold { 0% { opacity: 0; transform: scaleX(0.35); } 100% { opacity: 1; transform: scaleX(1); } }
 
     .fortune-meta { display: inline-flex; align-items: center; gap: 7px; }
     .lot-tag {
       display: inline-block; padding: 2px 9px 2px calc(9px + 0.12em); border-radius: 999px;
-      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em;
-      color: #062c42; background: linear-gradient(120deg, #f4fffb 0%, #7ff2d6 52%, #ffe4a2 100%);
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: #062c42;
+      background: linear-gradient(120deg, #f4fffb 0%, #7ff2d6 52%, #ffe4a2 100%);
     }
     .lot-index { font-family: var(--font-serif); font-size: 11.5px; letter-spacing: 0.1em; color: rgba(255, 236, 188, 0.92); }
-    .fortune-title { font-family: var(--font-serif); font-size: clamp(17.5px, 4.7vw, 20.5px); font-weight: 700; letter-spacing: 0.1em; padding-left: 0.1em; color: var(--ivory); line-height: 1.28; }
-    .fortune-desc { font-size: clamp(12px, 3.2vw, 13px); line-height: 1.6; letter-spacing: 0.04em; color: rgba(232, 250, 246, 0.92); max-width: 274px; }
+    .fortune-title { font-family: var(--font-serif); font-size: clamp(17px, 4.6vw, 20px); font-weight: 700; letter-spacing: 0.1em; padding-left: 0.1em; color: var(--ivory); line-height: 1.28; }
+    .fortune-desc { font-size: clamp(12px, 3.15vw, 12.8px); line-height: 1.58; letter-spacing: 0.04em; color: rgba(232, 250, 246, 0.93); max-width: 274px; }
 
     .draw-btn {
-      position: relative; width: 100%; padding: 12px 18px; border: none; border-radius: 999px;
-      cursor: pointer; overflow: hidden;
-      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      position: relative; width: 100%; padding: 11.5px 18px; border: none;
+      clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%);
+      cursor: pointer; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 7px;
       font-family: var(--font-sans); font-size: clamp(14.5px, 3.8vw, 15.5px); font-weight: 700; letter-spacing: 0.12em;
-      color: #062c42;
-      background: linear-gradient(105deg, #f4fffb 0%, #86f2d6 45%, #ffe6a4 100%);
-      box-shadow:
-        0 10px 26px rgba(2, 12, 26, 0.48),
-        0 0 24px rgba(108, 238, 210, 0.32),
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        inset 0 -2px 4px rgba(12, 82, 92, 0.24);
-      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-      touch-action: manipulation; will-change: transform;
+      color: #062c42; background: linear-gradient(105deg, #f4fffb 0%, #86f2d6 45%, #ffe6a4 100%);
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1); touch-action: manipulation;
     }
     .draw-btn::before {
       content: ""; position: absolute; top: 0; left: -85%; width: 55%; height: 100%;
@@ -343,50 +195,27 @@
     }
     @keyframes btnShimmer { 0%, 44% { left: -85%; } 82%, 100% { left: 155%; } }
     .draw-btn:active { transform: scale(0.95); }
-
     .draw-btn.locked {
-      cursor: default;
-      opacity: 0.86;
-      background: linear-gradient(105deg, rgba(132, 240, 214, 0.22) 0%, rgba(255, 228, 162, 0.22) 100%);
+      cursor: default; opacity: 0.88;
+      background: linear-gradient(105deg, rgba(132, 240, 214, 0.24), rgba(255, 228, 162, 0.24));
       color: var(--jade-100);
-      border: 1px solid rgba(154, 244, 224, 0.42);
-      box-shadow: none;
     }
     .draw-btn.locked::before { display: none; }
     .draw-btn.locked:active { transform: none; }
-
-    .btn-ripple {
-      position: absolute; border-radius: 50%; pointer-events: none;
-      background: radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(132, 246, 222, 0.18) 60%, transparent 76%);
-      transform: translate(-50%, -50%) scale(0);
-      animation: rippleOut 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-    @keyframes rippleOut { to { transform: translate(-50%, -50%) scale(3.4); opacity: 0; } }
     .draw-btn .btn-icon { width: 14px; height: 14px; flex-shrink: 0; position: relative; z-index: 1; }
     .draw-btn .btn-text { position: relative; z-index: 1; }
 
-    .tap-hint {
-      margin-top: clamp(10px, 1.5vh, 14px);
-      font-size: 11px; letter-spacing: 0.13em; padding-left: 0.13em;
-      color: rgba(212, 246, 238, 0.72); pointer-events: none;
-      animation: hintPulse 4s ease-in-out infinite;
-    }
-    @keyframes hintPulse { 0%, 100% { opacity: 0.52; } 50% { opacity: 0.92; } }
+    .tap-hint { margin-top: clamp(9px, 1.4vh, 13px); font-size: 11px; letter-spacing: 0.12em; padding-left: 0.12em; color: rgba(212, 246, 238, 0.74); pointer-events: none; }
 
     @media (min-width: 720px) {
       .stage { justify-content: center; padding: 32px; }
-      .card-shell { max-width: 392px; margin-bottom: 0; }
-      .blessing-card { padding: 34px 30px 28px; }
-      .ambient-glow { bottom: 50%; transform: translate(-50%, 50%); }
-      @keyframes breatheAura { 0%, 100% { opacity: 0.72; transform: translate(-50%, 50%) scale(0.96); } 50% { opacity: 1; transform: translate(-50%, 50%) scale(1.04); } }
+      .oct-shell { max-width: 394px; margin-bottom: 0; }
+      .blessing-card { padding: 36px 28px 28px; }
     }
-    @media (max-height: 580px) {
-      .blessing-card { padding: 14px 16px 14px; }
-      .top-crest { margin-bottom: 5px; }
-      .sub-title-row { margin-bottom: 7px; }
-      .blessing-copy { font-size: 12.5px; line-height: 1.58; margin-bottom: 8px; }
-      .fortune-panel { min-height: 86px; margin-bottom: 10px; padding: 8px 12px; }
-      .tap-hint { margin-top: 7px; }
+    @media (max-height: 590px) {
+      .blessing-card { padding: 20px 14px 12px; }
+      .astrolabe-svg { width: 58px; height: 58px; }
+      .blessing-copy { font-size: 11.8px; margin-bottom: 7px; }
     }
   </style>
 </head>
@@ -399,43 +228,25 @@
 
     <button type="button" class="audio-btn on" id="audioBtn" aria-label="开启或关闭古筝音效">
       <svg id="audioIconOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-        <line x1="23" y1="9" x2="17" y2="15"/>
-        <line x1="17" y1="9" x2="23" y2="15"/>
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
       </svg>
       <svg id="audioIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
-        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
       </svg>
       <span id="audioLabel">已开</span>
     </button>
 
-    <!-- Glazed jade-gold lanterns -->
     <div class="lantern-wrap lantern-left" aria-hidden="true">
       <svg class="lantern-svg" viewBox="0 0 80 128" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="jh1" cx="50%" cy="46%" r="48%">
-            <stop offset="0%" stop-color="rgba(110,240,212,0.44)"/>
-            <stop offset="55%" stop-color="rgba(255,228,158,0.16)"/>
-            <stop offset="100%" stop-color="rgba(110,240,212,0)"/>
-          </radialGradient>
-          <radialGradient id="jl1" cx="50%" cy="40%" r="58%">
-            <stop offset="0%" stop-color="#cafff2"/>
-            <stop offset="48%" stop-color="#1e949a"/>
-            <stop offset="100%" stop-color="#0a3a54"/>
-          </radialGradient>
-          <linearGradient id="jc1" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#b88c42"/>
-            <stop offset="50%" stop-color="#fff4d0"/>
-            <stop offset="100%" stop-color="#9e7430"/>
-          </linearGradient>
+          <radialGradient id="jh1" cx="50%" cy="46%" r="48%"><stop offset="0%" stop-color="rgba(110,240,212,0.44)"/><stop offset="100%" stop-color="rgba(110,240,212,0)"/></radialGradient>
+          <radialGradient id="jl1" cx="50%" cy="40%" r="58%"><stop offset="0%" stop-color="#cafff2"/><stop offset="48%" stop-color="#1e949a"/><stop offset="100%" stop-color="#0a3a54"/></radialGradient>
+          <linearGradient id="jc1" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b88c42"/><stop offset="50%" stop-color="#fff4d0"/><stop offset="100%" stop-color="#9e7430"/></linearGradient>
         </defs>
         <circle cx="40" cy="56" r="38" fill="url(#jh1)"/>
         <line x1="40" y1="0" x2="40" y2="26" stroke="#f0dba4" stroke-width="1.5"/>
         <rect x="29" y="25" width="22" height="5" rx="2.2" fill="url(#jc1)"/>
         <ellipse cx="40" cy="54" rx="21.5" ry="24" fill="url(#jl1)" stroke="rgba(255,238,186,0.88)" stroke-width="0.9"/>
-        <ellipse cx="40" cy="54" rx="13" ry="23.5" stroke="rgba(220,255,244,0.38)" stroke-width="0.8"/>
         <text x="40" y="60.5" text-anchor="middle" font-family="STSong, Songti SC, serif" font-size="18" font-weight="700" fill="#fff9e6">缘</text>
         <rect x="29" y="77" width="22" height="5" rx="2.2" fill="url(#jc1)"/>
         <circle cx="40" cy="86" r="2.4" fill="#ffe9ac"/>
@@ -446,27 +257,14 @@
     <div class="lantern-wrap lantern-right" aria-hidden="true">
       <svg class="lantern-svg" viewBox="0 0 80 128" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <radialGradient id="jh2" cx="50%" cy="46%" r="48%">
-            <stop offset="0%" stop-color="rgba(255,232,162,0.44)"/>
-            <stop offset="55%" stop-color="rgba(110,240,212,0.16)"/>
-            <stop offset="100%" stop-color="rgba(110,240,212,0)"/>
-          </radialGradient>
-          <radialGradient id="jl2" cx="50%" cy="40%" r="58%">
-            <stop offset="0%" stop-color="#cafff2"/>
-            <stop offset="48%" stop-color="#198290"/>
-            <stop offset="100%" stop-color="#0a3a54"/>
-          </radialGradient>
-          <linearGradient id="jc2" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#b88c42"/>
-            <stop offset="50%" stop-color="#fff4d0"/>
-            <stop offset="100%" stop-color="#9e7430"/>
-          </linearGradient>
+          <radialGradient id="jh2" cx="50%" cy="46%" r="48%"><stop offset="0%" stop-color="rgba(255,232,162,0.44)"/><stop offset="100%" stop-color="rgba(110,240,212,0)"/></radialGradient>
+          <radialGradient id="jl2" cx="50%" cy="40%" r="58%"><stop offset="0%" stop-color="#cafff2"/><stop offset="48%" stop-color="#198290"/><stop offset="100%" stop-color="#0a3a54"/></radialGradient>
+          <linearGradient id="jc2" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#b88c42"/><stop offset="50%" stop-color="#fff4d0"/><stop offset="100%" stop-color="#9e7430"/></linearGradient>
         </defs>
         <circle cx="40" cy="60" r="38" fill="url(#jh2)"/>
         <line x1="40" y1="0" x2="40" y2="30" stroke="#f0dba4" stroke-width="1.5"/>
         <rect x="29" y="29" width="22" height="5" rx="2.2" fill="url(#jc2)"/>
         <ellipse cx="40" cy="58" rx="21.5" ry="24" fill="url(#jl2)" stroke="rgba(255,238,186,0.88)" stroke-width="0.9"/>
-        <ellipse cx="40" cy="58" rx="13" ry="23.5" stroke="rgba(220,255,244,0.38)" stroke-width="0.8"/>
         <text x="40" y="64.5" text-anchor="middle" font-family="STSong, Songti SC, serif" font-size="18" font-weight="700" fill="#fff9e6">吉</text>
         <rect x="29" y="81" width="22" height="5" rx="2.2" fill="url(#jc2)"/>
         <circle cx="40" cy="90" r="2.4" fill="#ffe9ac"/>
@@ -474,80 +272,68 @@
       </svg>
     </div>
 
-    <main class="card-shell">
-      <section class="blessing-card" id="blessingCard" aria-label="缘缘专属新年祝福卡片">
-        <svg class="corner corner-tl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M2 22V5C2 3.34 3.34 2 5 2H22" stroke="#9ef2dc" stroke-width="1.35" stroke-linecap="round"/>
-          <path d="M11 4.5A5.5 5.5 0 1 0 11 14A4.2 4.2 0 1 1 11 4.5Z" fill="#ffe8ad"/>
-          <circle cx="15" cy="7.5" r="1.4" fill="#e2fff8"/>
+    <main class="oct-shell">
+      <!-- Interactive Moon Medallion: Tap to launch Jade-Gold Phoenix Comet! -->
+      <button type="button" class="moon-crest" id="moonBtn" aria-label="轻点月轮唤起流星">
+        <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M19.5 4.5A9.5 9.5 0 1 0 23.5 18.5A7.6 7.6 0 1 1 19.5 4.5Z" fill="#ffe8ad"/>
+          <path d="M19.5 9.5L20.3 12L22.8 12.8L20.3 13.6L19.5 16.1L18.7 13.6L16.2 12.8L18.7 12Z" fill="#9ef6e2"/>
         </svg>
-        <svg class="corner corner-tr" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M2 22V5C2 3.34 3.34 2 5 2H22" stroke="#9ef2dc" stroke-width="1.35" stroke-linecap="round"/>
-          <path d="M11 4.5A5.5 5.5 0 1 0 11 14A4.2 4.2 0 1 1 11 4.5Z" fill="#ffe8ad"/>
-          <circle cx="15" cy="7.5" r="1.4" fill="#e2fff8"/>
-        </svg>
-        <svg class="corner corner-bl" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M2 22V5C2 3.34 3.34 2 5 2H22" stroke="#9ef2dc" stroke-width="1.35" stroke-linecap="round"/>
-          <path d="M11 4.5A5.5 5.5 0 1 0 11 14A4.2 4.2 0 1 1 11 4.5Z" fill="#ffe8ad"/>
-          <circle cx="15" cy="7.5" r="1.4" fill="#e2fff8"/>
-        </svg>
-        <svg class="corner corner-br" viewBox="0 0 28 28" fill="none" aria-hidden="true">
-          <path d="M2 22V5C2 3.34 3.34 2 5 2H22" stroke="#9ef2dc" stroke-width="1.35" stroke-linecap="round"/>
-          <path d="M11 4.5A5.5 5.5 0 1 0 11 14A4.2 4.2 0 1 1 11 4.5Z" fill="#ffe8ad"/>
-          <circle cx="15" cy="7.5" r="1.4" fill="#e2fff8"/>
-        </svg>
+      </button>
 
-        <div class="top-crest">
-          <svg class="crest-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.5 3A9 9 0 1 0 21 15.6A7.2 7.2 0 1 1 17.5 3Z"/>
-          </svg>
-          <span>星月结缘 · 专属缘缘</span>
-          <svg class="crest-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
-          </svg>
-        </div>
+      <div class="oct-frame" id="octFrame">
+        <section class="blessing-card" id="blessingCard" aria-label="缘缘专属青金星盘">
+          <div class="star-chrono" id="starChrono">星历 · 2027 迎新</div>
 
-        <h1 class="main-title">新年快乐</h1>
+          <h1 class="main-title">新年快乐</h1>
 
-        <div class="sub-title-row">
-          <span class="rule"></span>
-          <h2 class="sub-title">缘缘天天开心</h2>
-          <span class="rule right"></span>
-        </div>
-
-        <p class="blessing-copy">
-          愿星河织就温柔，所有美好因缘都奔向缘缘<br />
-          月色长明，岁岁顺遂，每一天都熠熠生辉
-        </p>
-
-        <div class="fortune-panel" id="fortunePanel" aria-live="polite">
-          <div class="fortune-flash" id="fortuneFlash" aria-hidden="true"></div>
-          <div class="fortune-placeholder" id="fortunePlaceholder">
-            <div class="seal-badge">缘</div>
-            <span class="placeholder-text">轻启星签 · 解锁缘缘今日良缘</span>
+          <div class="sub-title-row">
+            <span class="rule"></span>
+            <h2 class="sub-title">缘缘天天开心</h2>
+            <span class="rule right"></span>
           </div>
-          <div class="fortune-content" id="fortuneContent">
-            <div class="fortune-meta">
-              <span class="lot-tag" id="lotTag">上上签 · 佳缘</span>
-              <span class="lot-index" id="lotIndex">第一签</span>
+
+          <p class="blessing-copy">
+            愿星河织就温柔，所有美好因缘都奔向缘缘<br />
+            月色长明，岁岁顺遂，每一天都熠熠生辉
+          </p>
+
+          <!-- Spinning Astrolabe Wheel -> Unfolding Chamfered Star Scroll -->
+          <div class="wheel-stage" aria-live="polite">
+            <div class="astrolabe-wrap" id="astroWrap">
+              <svg class="astrolabe-svg" id="astroSvg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="40" cy="40" r="35" stroke="rgba(132,246,222,0.55)" stroke-width="1" stroke-dasharray="3 4"/>
+                <circle cx="40" cy="40" r="26" stroke="rgba(255,232,168,0.65)" stroke-width="1"/>
+                <polygon points="40,10 66,40 40,70 14,40" stroke="rgba(132,246,222,0.62)" stroke-width="1" fill="rgba(102,238,212,0.06)"/>
+                <polygon points="18,18 62,18 62,62 18,62" stroke="rgba(255,232,168,0.45)" stroke-width="0.9" fill="none"/>
+                <circle cx="40" cy="40" r="11" fill="rgba(10,48,68,0.85)" stroke="#ffe8ad" stroke-width="1.2"/>
+                <text x="40" y="45" text-anchor="middle" font-family="STSong, serif" font-size="13" font-weight="700" fill="#e6fff8">缘</text>
+              </svg>
+              <div class="astro-label">
+                <span class="astro-title">命运星盘待启</span>
+                <span class="astro-sub">仅此一签 · 落子定良缘</span>
+              </div>
             </div>
-            <div class="fortune-title" id="lotTitle"></div>
-            <p class="fortune-desc" id="lotDesc"></p>
+
+            <div class="star-scroll" id="starScroll">
+              <div class="fortune-meta">
+                <span class="lot-tag" id="lotTag">上上签 · 佳缘</span>
+                <span class="lot-index" id="lotIndex">第一签</span>
+              </div>
+              <div class="fortune-title" id="lotTitle"></div>
+              <p class="fortune-desc" id="lotDesc"></p>
+            </div>
           </div>
-        </div>
 
-        <button type="button" class="draw-btn" id="drawBtn">
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
-          </svg>
-          <span class="btn-text">点击抽取缘缘上上签</span>
-          <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
-          </svg>
-        </button>
-      </section>
+          <button type="button" class="draw-btn" id="drawBtn">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+            <span class="btn-text">点击抽取缘缘上上签</span>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/></svg>
+          </button>
+        </section>
+      </div>
 
-      <div class="tap-hint">轻触星网烟花 · 滑动连星 · 长按唤星阵</div>
+      <div class="tap-hint">轻触星网 · 点月轮唤彗星 · 长按启星阵</div>
     </main>
 
     <div class="horizon-spark" aria-hidden="true"></div>
@@ -557,20 +343,24 @@
     (function () {
       'use strict';
 
-      function getViewportSize() {
-        return {
-          w: window.innerWidth || document.documentElement.clientWidth || 375,
-          h: window.innerHeight || document.documentElement.clientHeight || 667
-        };
-      }
-      function syncViewportHeight() {
-        document.documentElement.style.setProperty('--vh', (getViewportSize().h * 0.01) + 'px');
-      }
-      syncViewportHeight();
+      function vp() { return { w: window.innerWidth || document.documentElement.clientWidth || 375, h: window.innerHeight || document.documentElement.clientHeight || 667 }; }
+      function syncVH() { document.documentElement.style.setProperty('--vh', (vp().h * 0.01) + 'px'); }
+      syncVH();
       document.addEventListener('gesturestart', function (e) { e.preventDefault(); }, { passive: false });
       document.addEventListener('gesturechange', function (e) { e.preventDefault(); }, { passive: false });
       document.addEventListener('dblclick', function (e) { e.preventDefault(); }, { passive: false });
       document.addEventListener('touchmove', function (e) { e.preventDefault(); }, { passive: false });
+
+      // Countdown chrono
+      var targetMs = new Date('2027-01-01T00:00:00+08:00').getTime(), scEl = document.getElementById('starChrono'), midnightFired = Date.now() >= targetMs;
+      function p2(n) { return n < 10 ? '0' + n : '' + n; }
+      function updCd() {
+        var d = targetMs - Date.now();
+        if (d <= 0) { scEl.textContent = '星历 · 2027 岁岁顺遂'; if (!midnightFired) { midnightFired = true; launchVolley(); } return; }
+        var s = Math.floor(d / 1000), h = Math.floor(s / 3600) % 24, m = Math.floor(s / 60) % 60, sec = s % 60;
+        scEl.textContent = '星历 · 距 2027 尚余 ' + p2(h) + ':' + p2(m) + ':' + p2(sec);
+      }
+      updCd(); setInterval(updCd, 1000);
 
       // ---------- 16 Bespoke Fortune Lots for 缘缘 ----------
       var FORTUNES = [
@@ -591,418 +381,198 @@
         { tag: '上上签 · 恬然', index: '第十五签', title: '心有静月 · 事事从容', desc: '急时不乱，闲时听风，内心自有清朗明月，岁月不慌不忙愈发温柔。' },
         { tag: '上上签 · 圆满', index: '第十六签', title: '星辰为证 · 事事圆满', desc: '愿这片青金星海为缘缘写下序章，新的一年所有期待都圆满如愿。' }
       ];
+      function pickFortune() { return FORTUNES[Math.floor(Math.random() * FORTUNES.length)]; }
 
-      var bag = [], lastIdx = -1;
-      function nextFortune() {
-        if (!bag.length) {
-          for (var i = 0; i < FORTUNES.length; i++) bag.push(i);
-          for (var j = bag.length - 1; j > 0; j--) {
-            var k = Math.floor(Math.random() * (j + 1));
-            var t = bag[j]; bag[j] = bag[k]; bag[k] = t;
-          }
-          if (bag[0] === lastIdx && bag.length > 1) { var s = bag[0]; bag[0] = bag[bag.length - 1]; bag[bag.length - 1] = s; }
-        }
-        lastIdx = bag.shift();
-        return FORTUNES[lastIdx];
-      }
-
-      // ---------- Airy GuZheng Pentatonic Plucked-String Synthesizer (Default ON, auto-unlocks in WeChat!) ----------
+      // ---------- Airy GuZheng Pentatonic Audio (Default ON + WeChat auto-unlock) ----------
       var audioOn = true, actx = null;
-      var audioBtn = document.getElementById('audioBtn');
-      var audioIconOff = document.getElementById('audioIconOff');
-      var audioIconOn = document.getElementById('audioIconOn');
-      var audioLabel = document.getElementById('audioLabel');
-      var GUZHENG_NOTES = [293.66, 329.63, 392.0, 440.0, 493.88, 587.33, 659.25, 783.99]; // D pentatonic
+      var audioBtn = document.getElementById('audioBtn'), audioIconOff = document.getElementById('audioIconOff'), audioIconOn = document.getElementById('audioIconOn'), audioLabel = document.getElementById('audioLabel');
+      var NOTES = [293.66, 329.63, 392.0, 440.0, 493.88, 587.33, 659.25, 783.99];
 
       function ensureAudio() {
         try {
-          if (!actx) {
-            var AC = window.AudioContext || window.webkitAudioContext;
-            if (!AC) return false;
-            actx = new AC();
-          }
-          if (actx.state === 'suspended') {
-            var res = actx.resume();
-            if (res && typeof res.catch === 'function') res.catch(function () {});
-          }
+          if (!actx) { var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; actx = new AC(); }
+          if (actx.state === 'suspended') { var r = actx.resume(); if (r && r.catch) r.catch(function () {}); }
           return true;
-        } catch (err) {
-          return false;
-        }
+        } catch (e) { return false; }
       }
-
       ensureAudio();
-      function unlockAudioOnce() {
-        if (audioOn) ensureAudio();
-      }
-      document.addEventListener('WeixinJSBridgeReady', unlockAudioOnce, false);
-      ['pointerdown', 'touchstart', 'click'].forEach(function (evName) {
-        window.addEventListener(evName, unlockAudioOnce, { once: true, passive: true });
-      });
+      function unlockOnce() { if (audioOn) ensureAudio(); }
+      document.addEventListener('WeixinJSBridgeReady', unlockOnce, false);
+      ['pointerdown', 'touchstart', 'click'].forEach(function (ev) { window.addEventListener(ev, unlockOnce, { once: true, passive: true }); });
 
       function playPluck(freq, delay, vol) {
         if (!audioOn || !actx || actx.state !== 'running') return;
-        var t = actx.currentTime + (delay || 0);
-        var o = actx.createOscillator();
-        var filt = actx.createBiquadFilter();
-        var g = actx.createGain();
-        o.type = 'sawtooth';
-        o.frequency.setValueAtTime(freq, t);
-        o.frequency.exponentialRampToValueAtTime(freq * 1.004, t + 0.03);
-        o.frequency.exponentialRampToValueAtTime(freq, t + 0.14);
-        filt.type = 'lowpass';
-        filt.frequency.setValueAtTime(freq * 6, t);
-        filt.frequency.exponentialRampToValueAtTime(freq * 1.5, t + 0.8);
-        g.gain.setValueAtTime(0.0005, t);
-        g.gain.linearRampToValueAtTime(vol || 0.055, t + 0.008);
-        g.gain.exponentialRampToValueAtTime(0.0004, t + 1.45);
-        o.connect(filt); filt.connect(g); g.connect(actx.destination);
-        o.start(t); o.stop(t + 1.5);
+        var t = actx.currentTime + (delay || 0), o = actx.createOscillator(), flt = actx.createBiquadFilter(), g = actx.createGain();
+        o.type = 'sawtooth'; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 1.004, t + 0.03); o.frequency.exponentialRampToValueAtTime(freq, t + 0.14);
+        flt.type = 'lowpass'; flt.frequency.setValueAtTime(freq * 6, t); flt.frequency.exponentialRampToValueAtTime(freq * 1.5, t + 0.8);
+        g.gain.setValueAtTime(0.0005, t); g.gain.linearRampToValueAtTime(vol || 0.055, t + 0.008); g.gain.exponentialRampToValueAtTime(0.0004, t + 1.45);
+        o.connect(flt); flt.connect(g); g.connect(actx.destination); o.start(t); o.stop(t + 1.5);
       }
-
-      function playStrum(n) {
-        for (var i = 0; i < (n || 5); i++) {
-          playPluck(GUZHENG_NOTES[Math.min(GUZHENG_NOTES.length - 1, Math.floor(i * 1.3))], i * 0.075, 0.045);
-        }
-      }
+      function playStrum(n) { for (var i = 0; i < (n || 5); i++) playPluck(NOTES[Math.min(NOTES.length - 1, Math.floor(i * 1.3))], i * 0.075, 0.045); }
 
       audioBtn.addEventListener('click', function (e) {
         e.stopPropagation();
-        if (!audioOn) {
-          if (ensureAudio()) {
-            audioOn = true; audioBtn.classList.add('on');
-            audioIconOff.style.display = 'none'; audioIconOn.style.display = 'block';
-            audioLabel.textContent = '已开';
-            playStrum(5);
-          }
-        } else {
-          audioOn = false; audioBtn.classList.remove('on');
-          audioIconOff.style.display = 'block'; audioIconOn.style.display = 'none';
-          audioLabel.textContent = '古筝';
-        }
+        if (!audioOn) { if (ensureAudio()) { audioOn = true; audioBtn.classList.add('on'); audioIconOff.style.display = 'none'; audioIconOn.style.display = 'block'; audioLabel.textContent = '已开'; playStrum(5); } }
+        else { audioOn = false; audioBtn.classList.remove('on'); audioIconOff.style.display = 'block'; audioIconOn.style.display = 'none'; audioLabel.textContent = '古筝'; }
       });
 
-      // ---------- Pre-rendered Jade / Moon / Gold Sprites ----------
-      function makeSpark(size, core, mid, rgb) {
-        var c = document.createElement('canvas'); c.width = size; c.height = size;
-        var g = c.getContext('2d'), h = size * 0.5;
-        var gr = g.createRadialGradient(h, h, 0, h, h, h);
-        gr.addColorStop(0, core); gr.addColorStop(0.22, mid);
-        gr.addColorStop(0.56, 'rgba(' + rgb + ',0.22)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
-        g.fillStyle = gr; g.fillRect(0, 0, size, size); return c;
+      // ---------- Pre-rendered Sprites ----------
+      function mkSpark(sz, core, mid, rgb) {
+        var c = document.createElement('canvas'); c.width = sz; c.height = sz; var g = c.getContext('2d'), h = sz * 0.5, gr = g.createRadialGradient(h, h, 0, h, h, h);
+        gr.addColorStop(0, core); gr.addColorStop(0.22, mid); gr.addColorStop(0.56, 'rgba(' + rgb + ',0.22)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+        g.fillStyle = gr; g.fillRect(0, 0, sz, sz); return c;
       }
-
-      function makeStar(size, rgb) {
-        var c = document.createElement('canvas'); c.width = size; c.height = size;
-        var g = c.getContext('2d'), h = size * 0.5;
-        var gr = g.createRadialGradient(h, h, 0, h, h, h);
-        gr.addColorStop(0, '#ffffff'); gr.addColorStop(0.25, 'rgba(' + rgb + ',0.62)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
-        g.fillStyle = gr; g.fillRect(0, 0, size, size);
-        g.fillStyle = '#fffdf6';
-        g.beginPath();
-        g.moveTo(h, h * 0.12); g.quadraticCurveTo(h * 1.07, h * 0.93, h * 1.88, h);
-        g.quadraticCurveTo(h * 1.07, h * 1.07, h, h * 1.88);
-        g.quadraticCurveTo(h * 0.93, h * 1.07, h * 0.12, h);
-        g.quadraticCurveTo(h * 0.93, h * 0.93, h, h * 0.12);
-        g.closePath(); g.fill(); return c;
+      function mkStar(sz, rgb) {
+        var c = document.createElement('canvas'); c.width = sz; c.height = sz; var g = c.getContext('2d'), h = sz * 0.5, gr = g.createRadialGradient(h, h, 0, h, h, h);
+        gr.addColorStop(0, '#fff'); gr.addColorStop(0.25, 'rgba(' + rgb + ',0.62)'); gr.addColorStop(1, 'rgba(' + rgb + ',0)');
+        g.fillStyle = gr; g.fillRect(0, 0, sz, sz); g.fillStyle = '#fffdf6';
+        g.beginPath(); g.moveTo(h, h * 0.12); g.quadraticCurveTo(h * 1.07, h * 0.93, h * 1.88, h); g.quadraticCurveTo(h * 1.07, h * 1.07, h, h * 1.88);
+        g.quadraticCurveTo(h * 0.93, h * 1.07, h * 0.12, h); g.quadraticCurveTo(h * 0.93, h * 0.93, h, h * 0.12); g.closePath(); g.fill(); return c;
       }
-
       var SP = {
-        white: makeSpark(48, '#fffef8', 'rgba(224,255,248,0.84)', '168,244,228'),
-        jade:  makeSpark(48, '#f0fffa', 'rgba(102,242,212,0.88)', '46,204,178'),
-        gold:  makeSpark(48, '#fffcf0', 'rgba(255,226,142,0.86)', '246,192,82'),
-        aqua:  makeSpark(48, '#f0fbff', 'rgba(116,216,255,0.86)', '58,162,238'),
-        star:  makeStar(44, '255,232,170'),
-        jStar: makeStar(44, '122,246,220')
+        white: mkSpark(48, '#fffef8', 'rgba(224,255,248,0.84)', '168,244,228'),
+        jade: mkSpark(48, '#f0fffa', 'rgba(102,242,212,0.88)', '46,204,178'),
+        gold: mkSpark(48, '#fffcf0', 'rgba(255,226,142,0.86)', '246,192,82'),
+        aqua: mkSpark(48, '#f0fbff', 'rgba(116,216,255,0.86)', '58,162,238'),
+        star: mkStar(44, '255,232,170'), jStar: mkStar(44, '122,246,220')
       };
-
       var PALS = [
         { colors: ['#fffdf4', '#72f2d2', '#ffe49c'], sprites: [SP.white, SP.jade, SP.gold], rgb: '116,240,212' },
         { colors: ['#fffef6', '#ffe49c', '#74d6ff'], sprites: [SP.white, SP.gold, SP.aqua], rgb: '255,224,148' },
         { colors: ['#f2fffc', '#76e0ff', '#72f2d2'], sprites: [SP.white, SP.aqua, SP.jade], rgb: '118,224,255' }
       ];
 
-      // ---------- Text Morph Sampler ----------
       var TEXT_CACHE = {};
       function sampleText(text, maxPts) {
-        var key = text + ':' + maxPts;
-        if (TEXT_CACHE[key]) return TEXT_CACHE[key];
-        var c = document.createElement('canvas');
-        var cw = text.length <= 2 ? 128 : 240, ch = 80;
-        c.width = cw; c.height = ch;
-        var g = c.getContext('2d');
-        var fSize = text.length <= 2 ? 54 : (/[0-9]/.test(text) ? 54 : 44);
-        g.font = 'bold ' + fSize + 'px "PingFang SC", "STSong", "Microsoft YaHei", sans-serif';
-        g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff';
-        g.fillText(text, cw * 0.5, ch * 0.52);
-        var img = g.getImageData(0, 0, cw, ch).data;
-        var raw = [], step = 3, minX = cw, maxX = 0, minY = ch, maxY = 0;
-        for (var y = 0; y < ch; y += step) {
-          for (var x = 0; x < cw; x += step) {
-            if (img[(y * cw + x) * 4 + 3] > 140) {
-              raw.push({ x: x, y: y });
-              if (x < minX) minX = x; if (x > maxX) maxX = x;
-              if (y < minY) minY = y; if (y > maxY) maxY = y;
-            }
-          }
-        }
+        var key = text + ':' + maxPts; if (TEXT_CACHE[key]) return TEXT_CACHE[key];
+        var c = document.createElement('canvas'), cw = text.length <= 2 ? 128 : 240, ch = 80;
+        c.width = cw; c.height = ch; var g = c.getContext('2d');
+        g.font = 'bold ' + (text.length <= 2 ? 54 : (/[0-9]/.test(text) ? 54 : 44)) + 'px "PingFang SC", "STSong", "Microsoft YaHei", sans-serif';
+        g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.fillText(text, cw * 0.5, ch * 0.52);
+        var img = g.getImageData(0, 0, cw, ch).data, raw = [], minX = cw, maxX = 0, minY = ch, maxY = 0;
+        for (var y = 0; y < ch; y += 3) for (var x = 0; x < cw; x += 3) if (img[(y * cw + x) * 4 + 3] > 140) { raw.push({ x: x, y: y }); if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
         if (!raw.length) return [];
-        var bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY);
-        var mx = (minX + maxX) * 0.5, my = (minY + maxY) * 0.5;
-        var out = [], stride = Math.max(1, raw.length / maxPts);
-        for (var i = 0; i < raw.length && out.length < maxPts; i += stride) {
-          var pt = raw[Math.floor(i)];
-          out.push({ nx: (pt.x - mx) / bw, ny: (pt.y - my) / bh, ar: bw / bh });
-        }
+        var bw = Math.max(1, maxX - minX), bh = Math.max(1, maxY - minY), mx = (minX + maxX) * 0.5, my = (minY + maxY) * 0.5, out = [], stride = Math.max(1, raw.length / maxPts);
+        for (var i = 0; i < raw.length && out.length < maxPts; i += stride) { var pt = raw[Math.floor(i)]; out.push({ nx: (pt.x - mx) / bw, ny: (pt.y - my) / bh, ar: bw / bh }); }
         TEXT_CACHE[key] = out; return out;
       }
 
-      // ---------- Engine State ----------
-      var canvas = document.getElementById('scene');
-      var ctx = canvas.getContext('2d');
-      var card = document.getElementById('blessingCard');
-      var drawBtn = document.getElementById('drawBtn');
-      var width = 375, height = 667, isPortrait = true, skyBottom = 260;
-      var MAX_P = 760, TRAIL = 8;
+      // ---------- Engine: True 3D Rotating Fibonacci Star-Sphere + Constellation Web + Phoenix Comet! ----------
+      var canvas = document.getElementById('scene'), ctx = canvas.getContext('2d');
+      var octFrame = document.getElementById('octFrame'), drawBtn = document.getElementById('drawBtn'), moonBtn = document.getElementById('moonBtn');
+      var width = 375, height = 667, isPortrait = true, skyBottom = 260, MAX_P = 760, TRAIL = 8;
 
-      var stars = [], fireflies = [], particles = [], rockets = [], waves = [], ribChain = [], webNodes = [];
-      var flashAlpha = 0, flashRgb = '120,240,214';
-      var parX = 0, parY = 0, tParX = 0, tParY = 0;
+      var spherePts = [], fireflies = [], phoenix = null, particles = [], rockets = [], waves = [], ribChain = [], webNodes = [];
+      var flashAlpha = 0, flashRgb = '120,240,214', parX = 0, parY = 0, tParX = 0, tParY = 0;
       var hold = false, holdMoved = false, holdAt = 0, holdX = 0, holdY = 0, holdPow = 0;
-      var WORDS = ['缘缘', '2027', '天天开心', '星月常伴', '佳缘顺遂'];
-      var wordIdx = 0, autoCount = 0;
+      var WORDS = ['缘缘', '2027', '天天开心', '星月常伴', '佳缘顺遂'], wordIdx = 0, autoCount = 0, nextGid = 1;
+
+      // Precompute mathematically uniform 3D Fibonacci sphere coordinates!
+      (function buildSphere() {
+        var N = 46, golden = Math.PI * (3 - Math.sqrt(5));
+        for (var i = 0; i < N; i++) {
+          var y = 1 - (i / (N - 1)) * 2;
+          var r = Math.sqrt(Math.max(0, 1 - y * y));
+          var th = golden * i;
+          spherePts.push({ x: Math.cos(th) * r, y: y, z: Math.sin(th) * r, gold: i % 3 === 0 });
+        }
+      })();
 
       function rand(a, b) { return a + Math.random() * (b - a); }
       function pickPal() { return PALS[Math.floor(Math.random() * PALS.length)]; }
       function swapRem(arr, i) { var l = arr.length - 1; if (i !== l) arr[i] = arr[l]; arr.pop(); }
-      function pulseRim(rgb, s) {
-        if (s > flashAlpha) { flashAlpha = Math.min(1, s); flashRgb = rgb; document.documentElement.style.setProperty('--flash-rgb', rgb); }
-      }
-
-      function updateBounds() {
-        var r = card.getBoundingClientRect();
-        skyBottom = isPortrait ? Math.max(height * 0.24, Math.min(height * 0.5, r.top - 10)) : height * 0.44;
-      }
+      function pulseRim(rgb, s) { if (s > flashAlpha) { flashAlpha = Math.min(1, s); flashRgb = rgb; document.documentElement.style.setProperty('--flash-rgb', rgb); } }
+      function updateBounds() { var r = octFrame.getBoundingClientRect(); skyBottom = isPortrait ? Math.max(height * 0.24, Math.min(height * 0.48, r.top - 14)) : height * 0.44; }
 
       function initAmbient() {
-        var i;
-        stars.length = 0;
-        for (i = 0; i < (isPortrait ? 44 : 74); i++) {
-          stars.push({
-            x: Math.random() * width, y: Math.random() * (isPortrait ? skyBottom * 1.4 : height * 0.72),
-            size: rand(7, 17), phase: Math.random() * 6.28, speed: rand(1.0, 2.4),
-            base: rand(0.32, 0.86), depth: rand(0.25, 1), jade: Math.random() < 0.45
-          });
-        }
-        // Constellation-linked jade-gold fireflies (visualizing 缘 = luminous threads between stars!)
         fireflies.length = 0;
         var fN = isPortrait ? 18 : 28;
-        for (i = 0; i < fN; i++) {
-          fireflies.push({
-            x: Math.random() * width, y: rand(24, height * 0.92),
-            vx: rand(-20, 20), vy: rand(-16, 16),
-            size: rand(5, 10), phase: Math.random() * 6.28, gold: i % 2 === 0
-          });
-        }
+        for (var i = 0; i < fN; i++) fireflies.push({ x: Math.random() * width, y: rand(24, height * 0.92), vx: rand(-20, 20), vy: rand(-16, 16), size: rand(5, 10), ph: Math.random() * 6.28, gold: i % 2 === 0 });
       }
-
       function resize() {
-        syncViewportHeight();
-        var sz = getViewportSize(); width = sz.w; height = sz.h;
-        isPortrait = width < 720; MAX_P = isPortrait ? 760 : 1200;
+        syncVH(); var sz = vp(); width = sz.w; height = sz.h; isPortrait = width < 720; MAX_P = isPortrait ? 760 : 1200;
         var dpr = Math.min(window.devicePixelRatio || 1, isPortrait ? 1.75 : 2);
         canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
-        canvas.style.width = width + 'px'; canvas.style.height = height + 'px';
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        canvas.style.width = width + 'px'; canvas.style.height = height + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         updateBounds(); initAmbient();
       }
 
       function pushP(o) {
         if (particles.length >= MAX_P) return;
         var p = {
-          x: o.x, y: o.y, vx: o.vx, vy: o.vy, life: 0, maxLife: o.maxLife,
-          size: o.size, color: o.color, sprite: o.sprite, gravity: o.gravity, drag: o.drag,
-          flicker: !!o.flicker, star: !!o.star, jade: !!o.jade, isFlash: !!o.isFlash,
-          isMorph: !!o.isMorph, txT: o.txT || 0, tyT: o.tyT || 0, hold: o.hold || 0,
-          groupId: o.groupId || 0,
-          tx: o.isFlash ? null : new Float32Array(TRAIL),
-          ty: o.isFlash ? null : new Float32Array(TRAIL),
-          head: 0, count: 0, acc: 0
+          x: o.x, y: o.y, vx: o.vx, vy: o.vy, life: 0, maxLife: o.maxLife, size: o.size, color: o.color, sprite: o.sprite,
+          gravity: o.gravity, drag: o.drag, flicker: !!o.flicker, star: !!o.star, jade: !!o.jade, isFlash: !!o.isFlash,
+          isMorph: !!o.isMorph, txT: o.txT || 0, tyT: o.tyT || 0, hold: o.hold || 0, gid: o.gid || 0,
+          tx: o.isFlash ? null : new Float32Array(TRAIL), ty: o.isFlash ? null : new Float32Array(TRAIL), head: 0, count: 0, acc: 0
         };
         if (!p.isFlash) { p.tx[0] = p.x; p.ty[0] = p.y; p.count = 1; }
         particles.push(p);
       }
+      function addWave(x, y, r, c) { waves.push({ x: x, y: y, r: 6, maxR: r, a: 0.78, color: c }); }
 
-      function addWave(x, y, maxR, color) { waves.push({ x: x, y: y, r: 6, maxR: maxR, a: 0.78, color: color }); }
-      var nextGroupId = 1;
+      function launchPhoenixComet() {
+        playStrum(7);
+        phoenix = { t: 0, dur: 1.15, fromLeft: Math.random() < 0.5, trail: [] };
+      }
 
-      // ---------- Bespoke 缘缘 Firework Shells ----------
       function explodeText(text, cx, cy, pal) {
-        pal = pal || PALS[0];
-        var pts = sampleText(text, isPortrait ? (text.length <= 2 ? 145 : 175) : 220);
-        if (!pts.length) return;
-        var ar = pts[0].ar || 2.1;
-        var maxW = isPortrait ? Math.min(width * 0.68, 255) : Math.min(width * 0.5, 340);
-        var maxH = isPortrait ? Math.max(76, skyBottom * 0.48) : 132;
+        pal = pal || PALS[0]; var pts = sampleText(text, isPortrait ? (text.length <= 2 ? 145 : 175) : 220); if (!pts.length) return;
+        var ar = pts[0].ar || 2.1, maxW = isPortrait ? Math.min(width * 0.68, 255) : Math.min(width * 0.5, 340), maxH = isPortrait ? Math.max(76, skyBottom * 0.48) : 132;
         var boxW = Math.min(maxW, maxH * ar), boxH = boxW / ar;
-
         addWave(cx, cy, Math.max(boxW, boxH) * 0.72, pal.colors[1]);
         pushP({ x: cx, y: cy, vx: 0, vy: 0, maxLife: 0.4, size: boxW * 0.9, color: pal.colors[0], sprite: pal.sprites[1], gravity: 0, drag: 1, isFlash: true });
-        pulseRim(pal.rgb, 0.92);
-        playStrum(5);
-
-        for (var i = 0; i < pts.length; i++) {
-          var pt = pts[i], ang = Math.random() * 6.28, b = rand(40, 125), k = i % 3;
-          pushP({
-            x: cx, y: cy, vx: Math.cos(ang) * b, vy: Math.sin(ang) * b,
-            maxLife: rand(2.35, 3.0), size: rand(9.5, 13.5),
-            color: pal.colors[k], sprite: pal.sprites[k],
-            gravity: 48, drag: 0.96, flicker: true, star: i % 7 === 0, jade: k === 1,
-            isMorph: true, txT: cx + pt.nx * boxW, tyT: cy + pt.ny * boxH, hold: rand(1.6, 1.95)
-          });
-        }
+        pulseRim(pal.rgb, 0.92); playStrum(5);
+        for (var i = 0; i < pts.length; i++) { var pt = pts[i], a = Math.random() * 6.28, b = rand(40, 125), k = i % 3; pushP({ x: cx, y: cy, vx: Math.cos(a) * b, vy: Math.sin(a) * b, maxLife: rand(2.35, 3.0), size: rand(9.5, 13.5), color: pal.colors[k], sprite: pal.sprites[k], gravity: 48, drag: 0.96, flicker: true, star: i % 7 === 0, jade: k === 1, isMorph: true, txT: cx + pt.nx * boxW, tyT: cy + pt.ny * boxH, hold: rand(1.6, 1.95) }); }
       }
 
       function explode(x, y, opt) {
-        opt = opt || {};
-        var pal = opt.pal || pickPal(), sc = opt.scale || 1, style = opt.style;
-        if (!style) {
-          var r = Math.random();
-          if (r < 0.28) style = 'constellation';
-          else if (r < 0.52) style = 'crescent';
-          else if (r < 0.76) style = 'lotus';
-          else style = 'helix';
-        }
+        opt = opt || {}; var pal = opt.pal || pickPal(), sc = opt.scale || 1, style = opt.style;
+        if (!style) { var r = Math.random(); style = r < 0.28 ? 'constellation' : (r < 0.52 ? 'crescent' : (r < 0.76 ? 'lotus' : 'helix')); }
         if (style === 'text') { explodeText(opt.text || WORDS[wordIdx++ % WORDS.length], x, y, pal); return; }
-
         addWave(x, y, (isPortrait ? 66 : 94) * sc, pal.colors[1]);
         pushP({ x: x, y: y, vx: 0, vy: 0, maxLife: 0.36, size: (isPortrait ? 124 : 168) * sc, color: pal.colors[0], sprite: pal.sprites[1], gravity: 0, drag: 1, isFlash: true });
-        pulseRim(pal.rgb, 0.55 * sc);
-        playPluck(GUZHENG_NOTES[Math.floor(Math.random() * GUZHENG_NOTES.length)], 0, 0.042);
-
+        pulseRim(pal.rgb, 0.55 * sc); playPluck(NOTES[Math.floor(Math.random() * NOTES.length)], 0, 0.042);
         var n = Math.round((isPortrait ? 56 : 82) * sc), i, a, sp, k;
-
         if (style === 'constellation') {
-          // Star-Web Shell: expanding bright stars auto-linked by luminous golden threads!
-          var gid = nextGroupId++;
-          var nodesN = isPortrait ? 16 : 22;
-          for (i = 0; i < nodesN; i++) {
-            a = (Math.PI * 2 * i) / nodesN + rand(-0.22, 0.22);
-            sp = rand(88, 225) * sc * (isPortrait ? 0.88 : 1);
-            pushP({
-              x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-              maxLife: rand(1.65, 2.25), size: rand(11, 16),
-              color: i % 2 === 0 ? '#ffe8ad' : '#7ef2d4',
-              sprite: i % 2 === 0 ? SP.gold : SP.jade,
-              gravity: 24, drag: 0.96, flicker: true, star: true, jade: i % 2 !== 0, groupId: gid
-            });
-          }
+          var gid = nextGid++, nodesN = isPortrait ? 16 : 22;
+          for (i = 0; i < nodesN; i++) { a = (6.283 * i) / nodesN + rand(-0.22, 0.22); sp = rand(88, 225) * sc * (isPortrait ? 0.88 : 1); pushP({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, maxLife: rand(1.65, 2.25), size: rand(11, 16), color: i % 2 === 0 ? '#ffe8ad' : '#7ef2d4', sprite: i % 2 === 0 ? SP.gold : SP.jade, gravity: 24, drag: 0.96, flicker: true, star: true, jade: i % 2 !== 0, gid: gid }); }
           return;
         }
-
         if (style === 'crescent') {
-          // Crescent Moon cradling a golden star!
-          var arcN = Math.round(n * 0.7);
-          var rBase = (isPortrait ? 185 : 230) * sc;
-          for (i = 0; i < arcN; i++) {
-            var u = i / Math.max(1, arcN - 1);
-            a = -0.85 * Math.PI + u * 1.42 * Math.PI;
-            var outer = i < arcN * 0.55;
-            var rr = outer ? rBase : rBase * 0.72;
-            var cxOff = outer ? 0 : 28 * sc;
-            pushP({
-              x: x, y: y, vx: Math.cos(a) * rr + cxOff, vy: Math.sin(a) * rr,
-              maxLife: rand(1.5, 2.1), size: rand(9.5, 14),
-              color: outer ? '#fff7dc' : '#8ef2da',
-              sprite: outer ? SP.gold : SP.jade,
-              gravity: 18, drag: 0.962, flicker: true, star: i % 5 === 0
-            });
-          }
-          // Glowing cradled star right beside the crescent!
-          for (i = 0; i < 8; i++) {
-            a = (Math.PI * 2 * i) / 8;
-            sp = 42 * sc;
-            pushP({ x: x + 22 * sc, y: y - 10 * sc, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, maxLife: rand(1.3, 1.8), size: 12, color: '#fffdf2', sprite: SP.gold, gravity: 16, drag: 0.95, star: i % 2 === 0 });
-          }
+          var arcN = Math.round(n * 0.7), rb = (isPortrait ? 185 : 230) * sc;
+          for (i = 0; i < arcN; i++) { var u = i / Math.max(1, arcN - 1); a = -0.85 * Math.PI + u * 1.42 * Math.PI; var outer = i < arcN * 0.55; pushP({ x: x, y: y, vx: Math.cos(a) * (outer ? rb : rb * 0.72) + (outer ? 0 : 28 * sc), vy: Math.sin(a) * (outer ? rb : rb * 0.72), maxLife: rand(1.5, 2.1), size: rand(9.5, 14), color: outer ? '#fff7dc' : '#8ef2da', sprite: outer ? SP.gold : SP.jade, gravity: 18, drag: 0.962, flicker: true, star: i % 5 === 0 }); }
+          for (i = 0; i < 8; i++) { a = (6.283 * i) / 8; pushP({ x: x + 22 * sc, y: y - 10 * sc, vx: Math.cos(a) * 42 * sc, vy: Math.sin(a) * 42 * sc, maxLife: rand(1.3, 1.8), size: 12, color: '#fffdf2', sprite: SP.gold, gravity: 16, drag: 0.95, star: i % 2 === 0 }); }
           return;
         }
-
         if (style === 'lotus') {
-          // 8-petal glazed jade-gold lotus mandala!
-          for (i = 0; i < n; i++) {
-            a = (Math.PI * 2 * i) / n;
-            var rMod = 0.52 + 0.52 * Math.abs(Math.cos(4 * a));
-            sp = (isPortrait ? 192 : 240) * sc * rMod;
-            k = i % 3;
-            pushP({
-              x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp,
-              maxLife: rand(1.35, 1.9), size: rand(9, 14),
-              color: pal.colors[k], sprite: pal.sprites[k],
-              gravity: 34, drag: 0.962, flicker: true, star: i % 6 === 0, jade: k === 1
-            });
-          }
+          for (i = 0; i < n; i++) { a = (6.283 * i) / n; sp = (isPortrait ? 192 : 240) * sc * (0.52 + 0.52 * Math.abs(Math.cos(4 * a))); k = i % 3; pushP({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, maxLife: rand(1.35, 1.9), size: rand(9, 14), color: pal.colors[k], sprite: pal.sprites[k], gravity: 34, drag: 0.962, flicker: true, star: i % 6 === 0, jade: k === 1 }); }
           return;
         }
-
-        // Double-Helix Starlight Ribbon!
-        for (i = 0; i < n; i++) {
-          var u2 = (i / n) * 2 - 1;
-          var strand = i % 2 === 0 ? 1 : -1;
-          var hx = u2 * (isPortrait ? 210 : 270) * sc;
-          var hy = Math.sin(u2 * Math.PI * 2.2) * (isPortrait ? 72 : 92) * sc * strand;
-          pushP({
-            x: x, y: y, vx: hx, vy: hy,
-            maxLife: rand(1.5, 2.1), size: rand(9.5, 14.5),
-            color: strand > 0 ? '#72f2d2' : '#ffe49e',
-            sprite: strand > 0 ? SP.jade : SP.gold,
-            gravity: 26, drag: 0.962, flicker: true, star: i % 6 === 0, jade: strand > 0
-          });
-        }
+        for (i = 0; i < n; i++) { var u2 = (i / n) * 2 - 1, st = i % 2 === 0 ? 1 : -1; pushP({ x: x, y: y, vx: u2 * (isPortrait ? 210 : 270) * sc, vy: Math.sin(u2 * 6.9) * (isPortrait ? 72 : 92) * sc * st, maxLife: rand(1.5, 2.1), size: rand(9.5, 14.5), color: st > 0 ? '#72f2d2' : '#ffe49e', sprite: st > 0 ? SP.jade : SP.gold, gravity: 26, drag: 0.962, flicker: true, star: i % 6 === 0, jade: st > 0 }); }
       }
-
-      function explodeAstrolabe(x, y, pow) {
-        var sc = 1.02 + pow * 0.4;
-        addWave(x, y, 145 * sc, '#7ef2d4');
-        addWave(x, y, 98 * sc, '#ffe6a2');
+      function explodeAstrolabe(x, y, pw) {
+        var sc = 1.02 + pw * 0.4; addWave(x, y, 145 * sc, '#7ef2d4'); addWave(x, y, 98 * sc, '#ffe6a2');
         explode(x, y, { style: 'constellation', scale: sc * 1.1 });
         setTimeout(function () { if (!document.hidden) explode(x, y, { style: 'lotus', scale: sc * 0.92, pal: PALS[0] }); }, 160);
         setTimeout(function () { if (!document.hidden) explode(x, y, { style: 'crescent', scale: sc * 0.85, pal: PALS[1] }); }, 320);
-        pulseRim('116,242,214', 1.0);
-        playStrum(7);
+        pulseRim('116,242,214', 1.0); playStrum(7);
       }
 
       function launchRocket(tx, ty, opt) {
-        opt = opt || {};
-        var sx = tx + rand(-width * 0.12, width * 0.12), sy = height + 8;
-        var ft = opt.flightTime || rand(0.56, 0.78), grav = 260;
-        var rk = {
-          x: sx, y: sy, vx: (tx - sx) / ft, vy: (ty - sy - 0.5 * grav * ft * ft) / ft,
-          gravity: grav, elapsed: 0, ft: ft, pal: opt.pal || pickPal(),
-          scale: opt.scale || rand(0.94, 1.18), style: opt.style, text: opt.text,
-          tx: new Float32Array(8), ty: new Float32Array(8), head: 0, count: 1, acc: 0
-        };
+        opt = opt || {}; var sx = tx + rand(-width * 0.12, width * 0.12), sy = height + 8, ft = opt.flightTime || rand(0.56, 0.78), grav = 260;
+        var rk = { x: sx, y: sy, vx: (tx - sx) / ft, vy: (ty - sy - 0.5 * grav * ft * ft) / ft, gravity: grav, elapsed: 0, ft: ft, pal: opt.pal || pickPal(), scale: opt.scale || rand(0.94, 1.18), style: opt.style, text: opt.text, tx: new Float32Array(8), ty: new Float32Array(8), head: 0, count: 1, acc: 0 };
         rk.tx[0] = sx; rk.ty[0] = sy; rockets.push(rk);
       }
-
       function skyT(slot) {
-        if (isPortrait) {
-          var minY = Math.max(54, skyBottom * 0.25), maxY = Math.max(minY + 34, skyBottom * 0.86);
-          var x = slot === 'left' ? rand(width * 0.16, width * 0.36) : (slot === 'right' ? rand(width * 0.64, width * 0.84) : (slot === 'center' ? width * 0.5 : rand(width * 0.16, width * 0.84)));
-          return { x: x, y: rand(minY, maxY) };
-        }
+        if (isPortrait) { var minY = Math.max(54, skyBottom * 0.25), maxY = Math.max(minY + 34, skyBottom * 0.86); return { x: slot === 'left' ? rand(width * 0.16, width * 0.36) : (slot === 'right' ? rand(width * 0.64, width * 0.84) : (slot === 'center' ? width * 0.5 : rand(width * 0.16, width * 0.84))), y: rand(minY, maxY) }; }
         return { x: slot === 'left' ? rand(width * 0.14, width * 0.28) : (slot === 'right' ? rand(width * 0.72, width * 0.86) : (slot === 'center' ? width * 0.5 : rand(width * 0.12, width * 0.88))), y: rand(height * 0.1, height * 0.42) };
       }
-
       function launchVolley() {
-        var w = WORDS[wordIdx++ % WORDS.length];
-        explodeText(w, width * 0.5, Math.max(114, skyBottom * 0.64), PALS[wordIdx % PALS.length]);
+        explodeText(WORDS[wordIdx++ % WORDS.length], width * 0.5, Math.max(114, skyBottom * 0.64), PALS[wordIdx % PALS.length]);
         setTimeout(function () { if (!document.hidden) explode(width * 0.23, Math.max(60, skyBottom * 0.26), { style: 'crescent', scale: 0.72, pal: PALS[1] }); }, 220);
         setTimeout(function () { if (!document.hidden) explode(width * 0.77, Math.max(58, skyBottom * 0.25), { style: 'constellation', scale: 0.74, pal: PALS[0] }); }, 400);
-        setTimeout(function () { if (!document.hidden) explode(width * 0.2, Math.max(92, skyBottom * 0.84), { style: 'lotus', scale: 0.78 }); }, 980);
-        var r = drawBtn.getBoundingClientRect();
-        explode(r.left + r.width * 0.5, r.top + 6, { style: 'constellation', scale: 0.72 });
+        setTimeout(function () { if (!document.hidden) launchPhoenixComet(); }, 900);
       }
-
       function playOpening() {
         updateBounds();
         explodeText('缘缘', width * 0.5, Math.max(116, skyBottom * 0.64), PALS[0]);
@@ -1011,58 +581,50 @@
         setTimeout(function () { if (!document.hidden) launchRocket(width * 0.5, Math.max(62, skyBottom * 0.42), { style: 'constellation', scale: 0.96, flightTime: 0.6 }); }, 1450);
       }
 
-      // ---------- Rotating Sacred Astrolabe & Star-Track Dome ----------
-      function drawAstrolabe(sec) {
+      // True 3D Projected Rotating Fibonacci Star-Sphere!
+      function draw3DSphere(sec) {
         var cx = width * 0.5 - parX * 10;
         var cy = isPortrait ? skyBottom * 0.52 - parY * 6 : height * 0.28 - parY * 6;
-        var baseR = isPortrait ? Math.min(width * 0.34, skyBottom * 0.42) : 148;
-        ctx.save();
-        ctx.translate(cx, cy);
+        var R = isPortrait ? Math.min(width * 0.28, skyBottom * 0.36) : 138;
+        var rotY = sec * 0.32 + parX * 0.6, rotX = 0.28 + Math.sin(sec * 0.25) * 0.14 + parY * 0.4;
+        var cyR = Math.cos(rotY), syR = Math.sin(rotY), cxR = Math.cos(rotX), sxR = Math.sin(rotX);
+
         ctx.globalCompositeOperation = 'lighter';
-
-        // Outer dashed star orbit
-        ctx.strokeStyle = 'rgba(132, 240, 218, 0.14)';
-        ctx.lineWidth = 1;
-        ctx.setLineDash([4, 8]);
-        ctx.save(); ctx.rotate(sec * 0.08);
-        ctx.beginPath(); ctx.arc(0, 0, baseR, 0, 6.283); ctx.stroke();
-        ctx.restore();
-
-        // Inner fine golden track
-        ctx.setLineDash([]);
-        ctx.strokeStyle = 'rgba(255, 228, 158, 0.14)';
-        ctx.beginPath(); ctx.arc(0, 0, baseR * 0.74, 0, 6.283); ctx.stroke();
-
-        // Orbiting bright stars
-        for (var k = 0; k < 3; k++) {
-          var a = sec * (0.28 + k * 0.11) + k * 2.1;
-          var r = k === 0 ? baseR : baseR * 0.74;
-          var ox = Math.cos(a) * r, oy = Math.sin(a) * r;
-          ctx.globalAlpha = 0.7;
-          ctx.drawImage(k === 0 ? SP.jStar : SP.star, ox - 8, oy - 8, 16, 16);
+        var proj = [];
+        for (var i = 0; i < spherePts.length; i++) {
+          var p = spherePts[i];
+          var x1 = p.x * cyR - p.z * syR, z1 = p.x * syR + p.z * cyR;
+          var y2 = p.y * cxR - z1 * sxR, z2 = p.y * sxR + z1 * cxR;
+          var persp = 2.4 / (2.4 - z2);
+          proj.push({ x: cx + x1 * R * persp, y: cy + y2 * R * persp, z: z2, gold: p.gold });
         }
-        ctx.restore();
+        // Subtle front-hemisphere orbital wire edges
+        ctx.strokeStyle = 'rgba(132, 240, 218, 0.12)'; ctx.lineWidth = 0.7;
+        for (var a = 0; a < proj.length; a++) {
+          for (var b = a + 1; b < proj.length; b++) {
+            if (proj[a].z < -0.2 || proj[b].z < -0.2) continue;
+            var d = Math.hypot(proj[a].x - proj[b].x, proj[a].y - proj[b].y);
+            if (d < R * 0.62) { ctx.globalAlpha = (1 - d / (R * 0.62)) * 0.24; ctx.beginPath(); ctx.moveTo(proj[a].x, proj[a].y); ctx.lineTo(proj[b].x, proj[b].y); ctx.stroke(); }
+          }
+        }
+        for (var k = 0; k < proj.length; k++) {
+          var q = proj[k], depthA = 0.22 + (q.z + 1) * 0.36, sz = 7 + (q.z + 1) * 5.5;
+          ctx.globalAlpha = depthA;
+          ctx.drawImage(q.gold ? SP.star : SP.jStar, q.x - sz * 0.5, q.y - sz * 0.5, sz, sz);
+        }
       }
 
-      function drawTrail(p, baseW, alpha) {
-        if (p.count < 1) return;
-        ctx.strokeStyle = p.color; ctx.globalAlpha = alpha; ctx.lineWidth = Math.max(0.85, baseW);
+      function drawTrail(p, bw, a) {
+        if (p.count < 1) return; ctx.strokeStyle = p.color; ctx.globalAlpha = a; ctx.lineWidth = Math.max(0.85, bw);
         ctx.beginPath(); ctx.moveTo(p.tx[p.head], p.ty[p.head]); ctx.lineTo(p.x, p.y); ctx.stroke();
-        for (var s = 1; s < p.count; s++) {
-          var i0 = (p.head - s + TRAIL * 4) % TRAIL, i1 = (p.head - s + 1 + TRAIL * 4) % TRAIL;
-          var f = 1 - s / p.count;
-          ctx.globalAlpha = alpha * f * f; ctx.lineWidth = Math.max(0.75, baseW * f);
-          ctx.beginPath(); ctx.moveTo(p.tx[i0], p.ty[i0]); ctx.lineTo(p.tx[i1], p.ty[i1]); ctx.stroke();
-        }
+        for (var s = 1; s < p.count; s++) { var i0 = (p.head - s + TRAIL * 4) % TRAIL, i1 = (p.head - s + 1 + TRAIL * 4) % TRAIL, f = 1 - s / p.count; ctx.globalAlpha = a * f * f; ctx.lineWidth = Math.max(0.75, bw * f); ctx.beginPath(); ctx.moveTo(p.tx[i0], p.ty[i0]); ctx.lineTo(p.tx[i1], p.ty[i1]); ctx.stroke(); }
       }
 
-      // ---------- Frame Loop ----------
       var lastTime = performance.now(), sec = 0, autoTimer = null;
       function startAuto() {
         stopAuto();
         autoTimer = setInterval(function () {
-          if (document.hidden) return;
-          autoCount++;
+          if (document.hidden) return; autoCount++;
           if (autoCount % 4 === 0) launchRocket(width * 0.5, Math.max(106, skyBottom * 0.6), { style: 'text', text: WORDS[wordIdx++ % WORDS.length] });
           else {
             var t = skyT('any'); launchRocket(t.x, t.y, { scale: rand(0.92, 1.18) });
@@ -1073,210 +635,108 @@
       function stopAuto() { if (autoTimer) { clearInterval(autoTimer); autoTimer = null; } }
 
       function render(now) {
-        var dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.045);
-        lastTime = now; sec += dt;
-        parX += (tParX - parX) * Math.min(1, dt * 5);
-        parY += (tParY - parY) * Math.min(1, dt * 5);
+        var dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.045); lastTime = now; sec += dt;
+        parX += (tParX - parX) * Math.min(1, dt * 5); parY += (tParY - parY) * Math.min(1, dt * 5);
         if (flashAlpha > 0.005) { flashAlpha *= Math.exp(-3.4 * dt); document.documentElement.style.setProperty('--flash-alpha', flashAlpha.toFixed(3)); }
         if (hold && !holdMoved) holdPow = Math.min(1, (now - holdAt) / 900);
 
-        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1;
-        ctx.clearRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, width, height);
+        draw3DSphere(sec);
 
-        // 1. Rotating celestial astrolabe ring
-        drawAstrolabe(sec);
-
-        var i, j, it, x, y, a;
-        // 2. Stars
-        ctx.globalCompositeOperation = 'lighter';
-        for (i = 0; i < stars.length; i++) {
-          it = stars[i];
-          ctx.globalAlpha = it.base * (0.45 + 0.55 * Math.sin(sec * it.speed + it.phase));
-          x = it.x - parX * 12 * it.depth; y = it.y - parY * 8 * it.depth;
-          ctx.drawImage(it.jade ? SP.jStar : SP.star, x - it.size * 0.5, y - it.size * 0.5, it.size, it.size);
-        }
-
-        // 3. Auto-linking constellation fireflies (缘 = luminous destiny threads!)
-        var maxDist = isPortrait ? 105 : 135;
-        ctx.lineWidth = 0.85;
+        var i, j, a;
+        // Auto-linking fireflies
+        var maxDist = isPortrait ? 105 : 135; ctx.lineWidth = 0.85;
         for (i = 0; i < fireflies.length; i++) {
           var f = fireflies[i];
-          if (hold && !holdMoved) {
-            f.vx += (holdX - f.x) * 2.2 * dt; f.vy += (holdY - f.y) * 2.2 * dt;
-            f.vx *= 0.96; f.vy *= 0.96;
-          } else {
-            f.vx += Math.sin(sec * 0.7 + f.phase) * 14 * dt;
-            f.vy += Math.cos(sec * 0.6 + f.phase) * 12 * dt;
-            if (Math.hypot(f.vx, f.vy) > 36) { f.vx *= 0.96; f.vy *= 0.96; }
-          }
+          if (hold && !holdMoved) { f.vx += (holdX - f.x) * 2.2 * dt; f.vy += (holdY - f.y) * 2.2 * dt; f.vx *= 0.96; f.vy *= 0.96; }
+          else { f.vx += Math.sin(sec * 0.7 + f.ph) * 14 * dt; f.vy += Math.cos(sec * 0.6 + f.ph) * 12 * dt; if (Math.hypot(f.vx, f.vy) > 36) { f.vx *= 0.96; f.vy *= 0.96; } }
           f.x += f.vx * dt; f.y += f.vy * dt;
           if (f.x < 0) { f.x = 0; f.vx = Math.abs(f.vx); } if (f.x > width) { f.x = width; f.vx = -Math.abs(f.vx); }
           if (f.y < 0) { f.y = 0; f.vy = Math.abs(f.vy); } if (f.y > height) { f.y = height; f.vy = -Math.abs(f.vy); }
         }
         ctx.strokeStyle = '#9ef4de';
         for (i = 0; i < fireflies.length; i++) {
-          for (j = i + 1; j < fireflies.length; j++) {
-            var dx = fireflies[i].x - fireflies[j].x, dy = fireflies[i].y - fireflies[j].y;
-            var d = Math.hypot(dx, dy);
-            if (d < maxDist) {
-              ctx.globalAlpha = (1 - d / maxDist) * 0.34;
-              ctx.beginPath(); ctx.moveTo(fireflies[i].x, fireflies[i].y); ctx.lineTo(fireflies[j].x, fireflies[j].y); ctx.stroke();
-            }
-          }
-          if (hold && !holdMoved) {
-            var hd = Math.hypot(fireflies[i].x - holdX, fireflies[i].y - holdY);
-            if (hd < 180) {
-              ctx.strokeStyle = '#ffe6a2'; ctx.globalAlpha = (1 - hd / 180) * 0.58;
-              ctx.beginPath(); ctx.moveTo(fireflies[i].x, fireflies[i].y); ctx.lineTo(holdX, holdY); ctx.stroke();
-              ctx.strokeStyle = '#9ef4de';
-            }
-          }
-          var ff = fireflies[i];
-          ctx.globalAlpha = 0.6 + 0.4 * Math.sin(sec * 2.4 + ff.phase);
-          ctx.drawImage(ff.gold ? SP.gold : SP.jade, ff.x - ff.size, ff.y - ff.size, ff.size * 2, ff.size * 2);
+          for (j = i + 1; j < fireflies.length; j++) { var d = Math.hypot(fireflies[i].x - fireflies[j].x, fireflies[i].y - fireflies[j].y); if (d < maxDist) { ctx.globalAlpha = (1 - d / maxDist) * 0.34; ctx.beginPath(); ctx.moveTo(fireflies[i].x, fireflies[i].y); ctx.lineTo(fireflies[j].x, fireflies[j].y); ctx.stroke(); } }
+          if (hold && !holdMoved) { var hd = Math.hypot(fireflies[i].x - holdX, fireflies[i].y - holdY); if (hd < 180) { ctx.strokeStyle = '#ffe6a2'; ctx.globalAlpha = (1 - hd / 180) * 0.58; ctx.beginPath(); ctx.moveTo(fireflies[i].x, fireflies[i].y); ctx.lineTo(holdX, holdY); ctx.stroke(); ctx.strokeStyle = '#9ef4de'; } }
+          var ff = fireflies[i]; ctx.globalAlpha = 0.6 + 0.4 * Math.sin(sec * 2.4 + ff.ph); ctx.drawImage(ff.gold ? SP.gold : SP.jade, ff.x - ff.size, ff.y - ff.size, ff.size * 2, ff.size * 2);
         }
 
-        // 4. Shimmering horizon moonlit water tide
-        if (flashAlpha > 0.02) {
-          var hg = ctx.createRadialGradient(width * 0.5, height, 0, width * 0.5, height, width * 0.78);
-          hg.addColorStop(0, 'rgba(' + flashRgb + ',' + (flashAlpha * 0.28).toFixed(3) + ')');
-          hg.addColorStop(1, 'rgba(' + flashRgb + ',0)');
-          ctx.globalAlpha = 1; ctx.fillStyle = hg; ctx.fillRect(0, height - 120, width, 120);
+        // Blazing Jade-Gold Phoenix Comet triggered by Moon Medallion!
+        if (phoenix) {
+          phoenix.t += dt; var pu = phoenix.t / phoenix.dur;
+          var px = phoenix.fromLeft ? (-20 + pu * (width + 40)) : (width + 20 - pu * (width + 40));
+          var py = skyBottom * 0.45 + Math.sin(pu * Math.PI * 2.5) * 42;
+          phoenix.trail.push({ x: px, y: py }); if (phoenix.trail.length > 26) phoenix.trail.shift();
+          for (i = 1; i < phoenix.trail.length; i++) { var tf = i / phoenix.trail.length; ctx.strokeStyle = i % 2 ? '#7ef2d4' : '#ffe8a8'; ctx.globalAlpha = tf * 0.85; ctx.lineWidth = tf * 4; ctx.beginPath(); ctx.moveTo(phoenix.trail[i - 1].x, phoenix.trail[i - 1].y); ctx.lineTo(phoenix.trail[i].x, phoenix.trail[i].y); ctx.stroke(); }
+          ctx.globalAlpha = 1; ctx.drawImage(SP.star, px - 18, py - 18, 36, 36);
+          if (Math.abs(pu - 0.5) < 0.025) explode(px, py, { style: 'constellation', scale: 0.92 });
+          if (pu >= 1) { explode(width * 0.5, skyBottom * 0.48, { style: 'lotus', scale: 0.98 }); phoenix = null; }
         }
 
-        // 5. Shockwaves & Hold Astrolabe Star Sigil
+        // Calm sinusoidal moonlit water reflection waves along bottom edge
+        if (flashAlpha > 0.02) { var hg = ctx.createRadialGradient(width * 0.5, height, 0, width * 0.5, height, width * 0.78); hg.addColorStop(0, 'rgba(' + flashRgb + ',' + (flashAlpha * 0.28).toFixed(3) + ')'); hg.addColorStop(1, 'rgba(' + flashRgb + ',0)'); ctx.globalAlpha = 1; ctx.fillStyle = hg; ctx.fillRect(0, height - 120, width, 120); }
+        ctx.strokeStyle = 'rgba(132, 240, 218, 0.22)'; ctx.lineWidth = 1;
+        for (i = 0; i < 3; i++) { ctx.globalAlpha = 0.25 + flashAlpha * 0.4; ctx.beginPath(); for (var wx = 0; wx <= width; wx += 24) { var wy = height - 18 - i * 10 + Math.sin(wx * 0.025 + sec * 2.2 + i * 2) * (2.5 + flashAlpha * 3.5); if (wx === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy); } ctx.stroke(); }
+
+        // Shockwaves & Astrolabe Hold Sigil
         ctx.lineCap = 'round';
-        for (i = waves.length - 1; i >= 0; i--) {
-          var w = waves[i]; w.r += (w.maxR - w.r) * (1 - Math.exp(-7 * dt)); w.a -= dt * 1.45;
-          if (w.a <= 0.02) { swapRem(waves, i); continue; }
-          ctx.strokeStyle = w.color; ctx.globalAlpha = w.a * 0.52; ctx.lineWidth = 1.6;
-          ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, 6.283); ctx.stroke();
-        }
-
+        for (i = waves.length - 1; i >= 0; i--) { var w = waves[i]; w.r += (w.maxR - w.r) * (1 - Math.exp(-7 * dt)); w.a -= dt * 1.45; if (w.a <= 0.02) { swapRem(waves, i); continue; } ctx.strokeStyle = w.color; ctx.globalAlpha = w.a * 0.52; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, 6.283); ctx.stroke(); }
         if (hold && !holdMoved && holdPow > 0.05) {
-          var cr = 20 + holdPow * 40;
-          ctx.globalAlpha = 0.75; ctx.drawImage(SP.jade, holdX - cr, holdY - cr, cr * 2, cr * 2);
-          ctx.save(); ctx.translate(holdX, holdY); ctx.rotate(-sec * (2.2 + holdPow * 4));
-          ctx.strokeStyle = '#ffe8a8'; ctx.lineWidth = 1.3; ctx.globalAlpha = 0.85;
-          // Rotating 8-point celestial star-compass sigil!
-          ctx.beginPath();
-          for (var tIdx = 0; tIdx < 2; tIdx++) {
-            var rot = tIdx * (Math.PI * 0.25);
-            for (var v = 0; v < 4; v++) {
-              var va = rot + v * (Math.PI * 0.5);
-              if (v === 0) ctx.moveTo(Math.cos(va) * cr * 0.88, Math.sin(va) * cr * 0.88);
-              else ctx.lineTo(Math.cos(va) * cr * 0.88, Math.sin(va) * cr * 0.88);
-            }
-            ctx.closePath();
-          }
-          ctx.stroke();
-          ctx.restore();
+          var cr = 20 + holdPow * 40; ctx.globalAlpha = 0.75; ctx.drawImage(SP.jade, holdX - cr, holdY - cr, cr * 2, cr * 2);
+          ctx.save(); ctx.translate(holdX, holdY); ctx.rotate(-sec * (2.2 + holdPow * 4)); ctx.strokeStyle = '#ffe8a8'; ctx.lineWidth = 1.3; ctx.globalAlpha = 0.85;
+          ctx.beginPath(); for (var tIdx = 0; tIdx < 2; tIdx++) { var rot = tIdx * 0.785; for (var v = 0; v < 4; v++) { var va = rot + v * 1.571; if (v === 0) ctx.moveTo(Math.cos(va) * cr * 0.88, Math.sin(va) * cr * 0.88); else ctx.lineTo(Math.cos(va) * cr * 0.88, Math.sin(va) * cr * 0.88); } ctx.closePath(); } ctx.stroke(); ctx.restore();
         }
 
-        // 6. Swipe auto-linking star constellation chain!
-        for (i = ribChain.length - 1; i >= 0; i--) {
-          ribChain[i].life += dt;
-          if (ribChain[i].life >= ribChain[i].maxLife) ribChain.splice(i, 1);
-        }
-        if (ribChain.length > 1) {
-          ctx.strokeStyle = '#9ef4de'; ctx.lineWidth = 1.1;
-          for (i = 1; i < ribChain.length; i++) {
-            var p0 = ribChain[i - 1], p1 = ribChain[i];
-            if (Math.hypot(p1.x - p0.x, p1.y - p0.y) < 90) {
-              ctx.globalAlpha = (1 - p1.life / p1.maxLife) * 0.6;
-              ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke();
-            }
-          }
-        }
-        for (i = 0; i < ribChain.length; i++) {
-          var rp = ribChain[i], rf = 1 - rp.life / rp.maxLife, rs = 12 + rf * 14;
-          ctx.globalAlpha = rf * 0.88;
-          ctx.drawImage(rp.gold ? SP.star : SP.jStar, rp.x - rs * 0.5, rp.y - rs * 0.5, rs, rs);
-        }
+        // Swipe auto-linking star chain
+        for (i = ribChain.length - 1; i >= 0; i--) { ribChain[i].life += dt; if (ribChain[i].life >= ribChain[i].maxLife) ribChain.splice(i, 1); }
+        if (ribChain.length > 1) { ctx.strokeStyle = '#9ef4de'; ctx.lineWidth = 1.1; for (i = 1; i < ribChain.length; i++) { var p0 = ribChain[i - 1], p1 = ribChain[i]; if (Math.hypot(p1.x - p0.x, p1.y - p0.y) < 90) { ctx.globalAlpha = (1 - p1.life / p1.maxLife) * 0.6; ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke(); } } }
+        for (i = 0; i < ribChain.length; i++) { var rp = ribChain[i], rf = 1 - rp.life / rp.maxLife, rs = 12 + rf * 14; ctx.globalAlpha = rf * 0.88; ctx.drawImage(rp.gold ? SP.star : SP.jStar, rp.x - rs * 0.5, rp.y - rs * 0.5, rs, rs); }
 
-        // 7. Rising rockets
+        // Rockets
         for (i = rockets.length - 1; i >= 0; i--) {
-          var rk = rockets[i]; rk.elapsed += dt; rk.vy += rk.gravity * dt; rk.x += rk.vx * dt; rk.y += rk.vy * dt;
-          rk.acc += dt;
+          var rk = rockets[i]; rk.elapsed += dt; rk.vy += rk.gravity * dt; rk.x += rk.vx * dt; rk.y += rk.vy * dt; rk.acc += dt;
           if (rk.acc >= 0.022) { rk.acc = 0; rk.head = (rk.head + 1) % 8; rk.tx[rk.head] = rk.x; rk.ty[rk.head] = rk.y; if (rk.count < 8) rk.count++; }
-          ctx.strokeStyle = rk.pal.colors[1]; ctx.globalAlpha = 0.9; ctx.lineWidth = 2.5;
-          ctx.beginPath(); ctx.moveTo(rk.tx[rk.head], rk.ty[rk.head]); ctx.lineTo(rk.x, rk.y); ctx.stroke();
-          for (var m = 1; m < rk.count; m++) {
-            var i0 = (rk.head - m + 16) % 8, i1 = (rk.head - m + 1 + 16) % 8, f2 = 1 - m / rk.count;
-            ctx.globalAlpha = f2 * 0.82; ctx.lineWidth = Math.max(0.9, 2.3 * f2);
-            ctx.beginPath(); ctx.moveTo(rk.tx[i0], rk.ty[i0]); ctx.lineTo(rk.tx[i1], rk.ty[i1]); ctx.stroke();
-          }
+          ctx.strokeStyle = rk.pal.colors[1]; ctx.globalAlpha = 0.9; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(rk.tx[rk.head], rk.ty[rk.head]); ctx.lineTo(rk.x, rk.y); ctx.stroke();
+          for (var m = 1; m < rk.count; m++) { var i0 = (rk.head - m + 16) % 8, i1 = (rk.head - m + 1 + 16) % 8, f2 = 1 - m / rk.count; ctx.globalAlpha = f2 * 0.82; ctx.lineWidth = Math.max(0.9, 2.3 * f2); ctx.beginPath(); ctx.moveTo(rk.tx[i0], rk.ty[i0]); ctx.lineTo(rk.tx[i1], rk.ty[i1]); ctx.stroke(); }
           ctx.globalAlpha = 1; ctx.drawImage(SP.white, rk.x - 9, rk.y - 9, 18, 18);
           if (rk.elapsed >= rk.ft) { explode(rk.x, rk.y, { pal: rk.pal, scale: rk.scale, style: rk.style, text: rk.text }); swapRem(rockets, i); }
         }
 
-        // 8. Firework particles + dynamic Constellation Web lines between grouped stars!
+        // Particles + dynamic Constellation Web threads
         webNodes.length = 0;
         for (i = particles.length - 1; i >= 0; i--) {
-          var p = particles[i]; p.life += dt;
-          if (p.life >= p.maxLife) { swapRem(particles, i); continue; }
+          var p = particles[i]; p.life += dt; if (p.life >= p.maxLife) { swapRem(particles, i); continue; }
           var prog = p.life / p.maxLife; a = 1 - prog * prog;
           if (p.isFlash) { var fs = p.size * (0.55 + prog * 1.15); ctx.globalAlpha = (1 - prog) * 0.88; ctx.drawImage(p.sprite, p.x - fs * 0.5, p.y - fs * 0.5, fs, fs); continue; }
-
           if (p.isMorph && p.life < p.hold) {
             if (p.life < 0.2) { var md = Math.pow(0.92, dt * 60); p.vx *= md; p.vy *= md; p.x += p.vx * dt; p.y += p.vy * dt; }
             else { var lk = 1 - Math.exp(-9.2 * dt); p.x += (p.txT - p.x) * lk; p.y += (p.tyT - p.y) * lk; p.vx = (Math.random() - 0.5) * 18; p.vy = rand(-8, 14); }
             a = p.life < 0.08 ? p.life * 12 : (0.8 + 0.2 * Math.sin(p.life * 20 + i));
           } else {
-            var dp = Math.pow(p.drag, dt * 60); p.vx *= dp; p.vy = p.vy * dp + p.gravity * dt;
-            p.x += p.vx * dt; p.y += p.vy * dt;
+            var dp = Math.pow(p.drag, dt * 60); p.vx *= dp; p.vy = p.vy * dp + p.gravity * dt; p.x += p.vx * dt; p.y += p.vy * dt;
             if (p.flicker && prog > 0.4) a *= 0.6 + 0.4 * Math.sin(p.life * 32 + i);
           }
-          if (p.groupId > 0) webNodes.push({ x: p.x, y: p.y, gid: p.groupId, a: a });
-          p.acc += dt;
-          if (p.acc >= 0.024) { p.acc = 0; p.head = (p.head + 1) % TRAIL; p.tx[p.head] = p.x; p.ty[p.head] = p.y; if (p.count < TRAIL) p.count++; }
-
+          if (p.gid > 0) webNodes.push({ x: p.x, y: p.y, gid: p.gid, a: a });
+          p.acc += dt; if (p.acc >= 0.024) { p.acc = 0; p.head = (p.head + 1) % TRAIL; p.tx[p.head] = p.x; p.ty[p.head] = p.y; if (p.count < TRAIL) p.count++; }
           if (!p.isMorph || p.life >= p.hold) drawTrail(p, p.size * 0.22, a * 0.78);
           var ds = p.size * (p.isMorph && p.life < p.hold ? (0.94 + 0.12 * Math.sin(p.life * 16 + i)) : (1 - prog * 0.35));
           ctx.globalAlpha = a; ctx.drawImage(p.sprite, p.x - ds * 0.5, p.y - ds * 0.5, ds, ds);
           if (p.star && prog < 0.8) { var ss = ds * 1.1; ctx.globalAlpha = a * 0.82; ctx.drawImage(p.jade ? SP.jStar : SP.star, p.x - ss * 0.5, p.y - ss * 0.5, ss, ss); }
         }
-
-        // Draw gleaming geometric web threads connecting same-shell Constellation stars!
         if (webNodes.length > 1) {
           ctx.strokeStyle = '#ffe8ad'; ctx.lineWidth = 0.9;
-          for (i = 0; i < webNodes.length; i++) {
-            for (j = i + 1; j < webNodes.length; j++) {
-              if (webNodes[i].gid !== webNodes[j].gid) continue;
-              var wd = Math.hypot(webNodes[i].x - webNodes[j].x, webNodes[i].y - webNodes[j].y);
-              if (wd < 98) {
-                ctx.globalAlpha = Math.min(webNodes[i].a, webNodes[j].a) * (1 - wd / 98) * 0.72;
-                ctx.beginPath(); ctx.moveTo(webNodes[i].x, webNodes[i].y); ctx.lineTo(webNodes[j].x, webNodes[j].y); ctx.stroke();
-              }
-            }
-          }
+          for (i = 0; i < webNodes.length; i++) for (j = i + 1; j < webNodes.length; j++) { if (webNodes[i].gid !== webNodes[j].gid) continue; var wd = Math.hypot(webNodes[i].x - webNodes[j].x, webNodes[i].y - webNodes[j].y); if (wd < 98) { ctx.globalAlpha = Math.min(webNodes[i].a, webNodes[j].a) * (1 - wd / 98) * 0.72; ctx.beginPath(); ctx.moveTo(webNodes[i].x, webNodes[i].y); ctx.lineTo(webNodes[j].x, webNodes[j].y); ctx.stroke(); } }
         }
-        ctx.globalAlpha = 1;
-        requestAnimationFrame(render);
+        ctx.globalAlpha = 1; requestAnimationFrame(render);
       }
 
       // ---------- Interactions ----------
       var stage = document.getElementById('stage'), lastRib = 0;
-      function addRib(x, y) {
-        var t = performance.now(); if (t - lastRib < 24 || ribChain.length > 48) return; lastRib = t;
-        ribChain.push({ x: x, y: y, life: 0, maxLife: rand(0.65, 1.05), gold: Math.random() < 0.5 });
-      }
-      function onDown(x, y, tgt) { if (drawBtn.contains(tgt) || audioBtn.contains(tgt)) return; hold = true; holdMoved = false; holdAt = performance.now(); holdX = x; holdY = y; holdPow = 0; addRib(x, y); }
-      function onMove(x, y, isM) {
-        if (isM) {
-          tParX = (x / width - 0.5) * 2; tParY = (y / height - 0.5) * 2;
-          if (!isPortrait) { card.style.setProperty('--tilt-x', (-tParY * 3.8).toFixed(2) + 'deg'); card.style.setProperty('--tilt-y', (tParX * 4.2).toFixed(2) + 'deg'); }
-        }
-        if (hold) { if (Math.hypot(x - holdX, y - holdY) > 14) holdMoved = true; addRib(x, y); }
-      }
-      function onUp(x, y) {
-        if (!hold) return;
-        var ms = performance.now() - holdAt, mv = holdMoved, pw = holdPow; hold = false; holdPow = 0;
-        if (!mv) {
-          if (ms >= 380) explodeAstrolabe(holdX, holdY, Math.max(0.35, pw));
-          else explode(x, y, { scale: rand(0.95, 1.22) });
-        }
-      }
+      moonBtn.addEventListener('click', function (e) { e.stopPropagation(); if (audioOn) ensureAudio(); launchPhoenixComet(); });
+      function addRib(x, y) { var t = performance.now(); if (t - lastRib < 24 || ribChain.length > 48) return; lastRib = t; ribChain.push({ x: x, y: y, life: 0, maxLife: rand(0.65, 1.05), gold: Math.random() < 0.5 }); }
+      function onDown(x, y, tgt) { if (drawBtn.contains(tgt) || audioBtn.contains(tgt) || moonBtn.contains(tgt)) return; hold = true; holdMoved = false; holdAt = performance.now(); holdX = x; holdY = y; holdPow = 0; addRib(x, y); }
+      function onMove(x, y, isM) { if (isM) { tParX = (x / width - 0.5) * 2; tParY = (y / height - 0.5) * 2; if (!isPortrait) { octFrame.style.setProperty('--tilt-x', (-tParY * 3.8).toFixed(2) + 'deg'); octFrame.style.setProperty('--tilt-y', (tParX * 4.2).toFixed(2) + 'deg'); } } if (hold) { if (Math.hypot(x - holdX, y - holdY) > 14) holdMoved = true; addRib(x, y); } }
+      function onUp(x, y) { if (!hold) return; var ms = performance.now() - holdAt, mv = holdMoved, pw = holdPow; hold = false; holdPow = 0; if (!mv) { if (ms >= 380) explodeAstrolabe(holdX, holdY, Math.max(0.35, pw)); else explode(x, y, { scale: rand(0.95, 1.22) }); } }
       if (window.PointerEvent) {
         stage.addEventListener('pointerdown', function (e) { onDown(e.clientX, e.clientY, e.target); });
         stage.addEventListener('pointermove', function (e) { onMove(e.clientX, e.clientY, e.pointerType === 'mouse'); });
@@ -1288,56 +748,35 @@
         window.addEventListener('touchend', function () { onUp(holdX, holdY); }, { passive: true });
       }
       if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission !== 'function') {
-        window.addEventListener('deviceorientation', function (e) {
-          if (e.gamma == null || e.beta == null) return;
-          tParX = Math.max(-1, Math.min(1, e.gamma / 26));
-          tParY = Math.max(-1, Math.min(1, (e.beta - 45) / 28));
-        }, { passive: true });
+        window.addEventListener('deviceorientation', function (e) { if (e.gamma == null || e.beta == null) return; tParX = Math.max(-1, Math.min(1, e.gamma / 26)); tParY = Math.max(-1, Math.min(1, (e.beta - 45) / 28)); }, { passive: true });
       }
 
-      var placeholder = document.getElementById('fortunePlaceholder');
-      var content = document.getElementById('fortuneContent');
-      var fFlash = document.getElementById('fortuneFlash');
-      var lTag = document.getElementById('lotTag'), lIdx = document.getElementById('lotIndex'), lTit = document.getElementById('lotTitle'), lDesc = document.getElementById('lotDesc');
-      var hasDrawn = false;
-
+      // Single-draw Turbo Spinning Astrolabe -> Unfolding Chamfered Star Scroll!
+      var hasDrawn = false, astroWrap = document.getElementById('astroWrap'), astroSvg = document.getElementById('astroSvg'), starScroll = document.getElementById('starScroll');
       drawBtn.addEventListener('click', function (e) {
-        if (e) e.stopPropagation();
-        if (hasDrawn) return;
-        hasDrawn = true;
+        if (e) e.stopPropagation(); if (hasDrawn) return; hasDrawn = true;
         if (audioOn) ensureAudio();
-        var rect = drawBtn.getBoundingClientRect();
-        var rip = document.createElement('span'); rip.className = 'btn-ripple';
-        var rs = Math.max(rect.width, rect.height) * 0.42;
-        rip.style.width = rs + 'px'; rip.style.height = rs + 'px';
-        rip.style.left = (e && e.clientX ? e.clientX - rect.left : rect.width * 0.5) + 'px';
-        rip.style.top = (e && e.clientY ? e.clientY - rect.top : rect.height * 0.5) + 'px';
-        drawBtn.appendChild(rip); setTimeout(function () { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 650);
-
-        var lot = nextFortune();
-        placeholder.style.display = 'none';
-        lTag.textContent = lot.tag; lIdx.textContent = lot.index; lTit.textContent = lot.title; lDesc.textContent = lot.desc;
-        content.classList.remove('visible'); fFlash.classList.remove('active'); card.classList.remove('pulse-glow');
-        void content.offsetWidth;
-        content.classList.add('visible'); fFlash.classList.add('active'); card.classList.add('pulse-glow');
-
-        drawBtn.disabled = true;
-        drawBtn.classList.add('locked');
-        drawBtn.setAttribute('aria-disabled', 'true');
-        var btnTextEl = drawBtn.querySelector('.btn-text');
-        if (btnTextEl) btnTextEl.textContent = '已收下缘缘上上签';
-
-        updateBounds(); launchVolley();
+        drawBtn.disabled = true; drawBtn.classList.add('locked'); drawBtn.setAttribute('aria-disabled', 'true');
+        drawBtn.querySelector('.btn-text').textContent = '星盘飞转定缘中…';
+        astroSvg.classList.add('turbo'); playStrum(6);
+        setTimeout(function () {
+          var lot = pickFortune();
+          astroWrap.style.display = 'none';
+          document.getElementById('lotTag').textContent = lot.tag;
+          document.getElementById('lotIndex').textContent = lot.index;
+          document.getElementById('lotTitle').textContent = lot.title;
+          document.getElementById('lotDesc').textContent = lot.desc;
+          starScroll.classList.add('visible');
+          octFrame.classList.remove('pulse-glow'); void octFrame.offsetWidth; octFrame.classList.add('pulse-glow');
+          drawBtn.querySelector('.btn-text').textContent = '已收下缘缘上上签';
+          updateBounds(); launchVolley();
+        }, 720);
       });
 
       document.addEventListener('visibilitychange', function () { if (document.hidden) stopAuto(); else { lastTime = performance.now(); startAuto(); } });
-      window.addEventListener('resize', resize);
-      window.addEventListener('orientationchange', function () { setTimeout(resize, 150); });
-
-      resize();
-      setTimeout(function () { updateBounds(); playOpening(); }, 45);
-      requestAnimationFrame(render);
-      startAuto();
+      window.addEventListener('resize', resize); window.addEventListener('orientationchange', function () { setTimeout(resize, 150); });
+      resize(); setTimeout(function () { updateBounds(); playOpening(); }, 45);
+      requestAnimationFrame(render); startAuto();
     })();
   </script>
 </body>
