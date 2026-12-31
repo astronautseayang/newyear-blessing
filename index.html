@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no, email=no, address=no" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -555,6 +556,23 @@
       transform: scale(0.95);
     }
 
+    .draw-btn.locked {
+      cursor: default;
+      opacity: 0.86;
+      background: linear-gradient(180deg, rgba(255, 236, 200, 0.28) 0%, rgba(232, 182, 112, 0.24) 100%);
+      color: var(--gold-100);
+      border: 1px solid rgba(255, 222, 162, 0.42);
+      box-shadow: none;
+    }
+
+    .draw-btn.locked::before {
+      display: none;
+    }
+
+    .draw-btn.locked:active {
+      transform: none;
+    }
+
     .btn-ripple {
       position: absolute;
       border-radius: 50%;
@@ -624,18 +642,18 @@
 
     <canvas id="scene" aria-hidden="true"></canvas>
 
-    <button type="button" class="audio-btn" id="audioBtn" aria-label="开启或关闭烟花音效">
-      <svg id="audioIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <button type="button" class="audio-btn on" id="audioBtn" aria-label="开启或关闭烟花音效">
+      <svg id="audioIconOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
         <line x1="23" y1="9" x2="17" y2="15"/>
         <line x1="17" y1="9" x2="23" y2="15"/>
       </svg>
-      <svg id="audioIconOn" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg id="audioIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
         <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
       </svg>
-      <span id="audioLabel">音效</span>
+      <span id="audioLabel">已开</span>
     </button>
 
     <div class="lantern-wrap lantern-left" id="lanternLeft" aria-hidden="true">
@@ -839,8 +857,8 @@
         return FORTUNES[lastFortuneIdx];
       }
 
-      // ---------- Zero-Dependency Procedural Web Audio Synthesizer ----------
-      var audioEnabled = false;
+      // ---------- Zero-Dependency Procedural Web Audio Synthesizer (Default ON, auto-unlocks in WeChat!) ----------
+      var audioEnabled = true;
       var audioCtx = null;
       var noiseBuf = null;
       var audioBtn = document.getElementById('audioBtn');
@@ -849,19 +867,35 @@
       var audioLabel = document.getElementById('audioLabel');
 
       function ensureAudio() {
-        if (!audioCtx) {
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return false;
-          audioCtx = new AC();
-          // Pre-bake 1s soft white noise buffer for firework crackle
-          var len = audioCtx.sampleRate;
-          noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-          var data = noiseBuf.getChannelData(0);
-          for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+        try {
+          if (!audioCtx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
+            audioCtx = new AC();
+            var len = audioCtx.sampleRate;
+            noiseBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
+            var data = noiseBuf.getChannelData(0);
+            for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+          }
+          if (audioCtx.state === 'suspended') {
+            var res = audioCtx.resume();
+            if (res && typeof res.catch === 'function') res.catch(function () {});
+          }
+          return true;
+        } catch (err) {
+          return false;
         }
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        return true;
       }
+
+      // Attempt immediate startup + guaranteed unlock on first gesture / WeixinJSBridgeReady
+      ensureAudio();
+      function unlockAudioOnce() {
+        if (audioEnabled) ensureAudio();
+      }
+      document.addEventListener('WeixinJSBridgeReady', unlockAudioOnce, false);
+      ['pointerdown', 'touchstart', 'click'].forEach(function (evName) {
+        window.addEventListener(evName, unlockAudioOnce, { once: true, passive: true });
+      });
 
       function playBoomSound(intensity) {
         if (!audioEnabled || !audioCtx || audioCtx.state !== 'running') return;
@@ -1993,12 +2027,12 @@
         }, { passive: true });
       }
 
-      var lastDraw = 0;
+      var hasDrawn = false;
       function onDrawFortune(e) {
         if (e) e.stopPropagation();
-        var now = Date.now();
-        if (now - lastDraw < 260) return;
-        lastDraw = now;
+        if (hasDrawn) return;
+        hasDrawn = true;
+        if (audioEnabled) ensureAudio();
 
         var rect = drawBtn.getBoundingClientRect();
         var rip = document.createElement('span');
@@ -2024,6 +2058,13 @@
         content.classList.add('visible');
         fortuneFlash.classList.add('active');
         blessingCard.classList.add('pulse-glow');
+
+        // Lock button after the single fortune draw for this page visit
+        drawBtn.disabled = true;
+        drawBtn.classList.add('locked');
+        drawBtn.setAttribute('aria-disabled', 'true');
+        var btnTextEl = drawBtn.querySelector('.btn-text');
+        if (btnTextEl) btnTextEl.textContent = '已收下专属上上签';
 
         updateSkyBounds();
         launchCelebrationVolley();

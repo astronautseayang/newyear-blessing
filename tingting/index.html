@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="format-detection" content="telephone=no, email=no, address=no" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -418,6 +419,17 @@
     @keyframes btnShimmer { 0%, 44% { left: -85%; } 82%, 100% { left: 155%; } }
     .draw-btn:active { transform: scale(0.95); }
 
+    .draw-btn.locked {
+      cursor: default;
+      opacity: 0.86;
+      background: linear-gradient(105deg, rgba(255, 224, 242, 0.24) 0%, rgba(198, 224, 255, 0.22) 100%);
+      color: var(--sakura-100);
+      border: 1px solid rgba(255, 212, 236, 0.42);
+      box-shadow: none;
+    }
+    .draw-btn.locked::before { display: none; }
+    .draw-btn.locked:active { transform: none; }
+
     .btn-ripple {
       position: absolute; border-radius: 50%; pointer-events: none;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.78) 0%, rgba(255, 196, 232, 0.18) 60%, transparent 76%);
@@ -461,18 +473,18 @@
 
     <canvas id="scene" aria-hidden="true"></canvas>
 
-    <button type="button" class="audio-btn" id="audioBtn" aria-label="开启或关闭八音盒音效">
-      <svg id="audioIconOff" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <button type="button" class="audio-btn on" id="audioBtn" aria-label="开启或关闭八音盒音效">
+      <svg id="audioIconOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
         <line x1="23" y1="9" x2="17" y2="15"/>
         <line x1="17" y1="9" x2="23" y2="15"/>
       </svg>
-      <svg id="audioIconOn" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <svg id="audioIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
         <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
         <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
       </svg>
-      <span id="audioLabel">八音盒</span>
+      <span id="audioLabel">已开</span>
     </button>
 
     <!-- Sakura crystal palace lanterns -->
@@ -674,8 +686,8 @@
         return FORTUNES[lastIdx];
       }
 
-      // ---------- Music-Box Lydian Procedural Audio (Zero external files!) ----------
-      var audioOn = false, actx = null;
+      // ---------- Music-Box Lydian Procedural Audio (Default ON, auto-unlocks in WeChat!) ----------
+      var audioOn = true, actx = null;
       var audioBtn = document.getElementById('audioBtn');
       var audioIconOff = document.getElementById('audioIconOff');
       var audioIconOn = document.getElementById('audioIconOn');
@@ -683,14 +695,30 @@
       var MUSIC_BOX_NOTES = [698.46, 783.99, 880.0, 987.77, 1046.5, 1174.66, 1318.51, 1396.91]; // F Lydian crystal music box
 
       function ensureAudio() {
-        if (!actx) {
-          var AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return false;
-          actx = new AC();
+        try {
+          if (!actx) {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return false;
+            actx = new AC();
+          }
+          if (actx.state === 'suspended') {
+            var res = actx.resume();
+            if (res && typeof res.catch === 'function') res.catch(function () {});
+          }
+          return true;
+        } catch (err) {
+          return false;
         }
-        if (actx.state === 'suspended') actx.resume();
-        return true;
       }
+
+      ensureAudio();
+      function unlockAudioOnce() {
+        if (audioOn) ensureAudio();
+      }
+      document.addEventListener('WeixinJSBridgeReady', unlockAudioOnce, false);
+      ['pointerdown', 'touchstart', 'click'].forEach(function (evName) {
+        window.addEventListener(evName, unlockAudioOnce, { once: true, passive: true });
+      });
 
       function playBell(freq, delay, vol) {
         if (!audioOn || !actx || actx.state !== 'running') return;
@@ -1377,11 +1405,13 @@
       var content = document.getElementById('fortuneContent');
       var fFlash = document.getElementById('fortuneFlash');
       var lTag = document.getElementById('lotTag'), lIdx = document.getElementById('lotIndex'), lTit = document.getElementById('lotTitle'), lDesc = document.getElementById('lotDesc');
-      var lastDraw = 0;
+      var hasDrawn = false;
 
       drawBtn.addEventListener('click', function (e) {
         if (e) e.stopPropagation();
-        var now = Date.now(); if (now - lastDraw < 260) return; lastDraw = now;
+        if (hasDrawn) return;
+        hasDrawn = true;
+        if (audioOn) ensureAudio();
         var rect = drawBtn.getBoundingClientRect();
         var rip = document.createElement('span'); rip.className = 'btn-ripple';
         var rs = Math.max(rect.width, rect.height) * 0.42;
@@ -1396,6 +1426,13 @@
         content.classList.remove('visible'); fFlash.classList.remove('active'); card.classList.remove('pulse-glow');
         void content.offsetWidth;
         content.classList.add('visible'); fFlash.classList.add('active'); card.classList.add('pulse-glow');
+
+        drawBtn.disabled = true;
+        drawBtn.classList.add('locked');
+        drawBtn.setAttribute('aria-disabled', 'true');
+        var btnTextEl = drawBtn.querySelector('.btn-text');
+        if (btnTextEl) btnTextEl.textContent = '已收下婷婷上上签';
+
         updateBounds(); launchVolley();
       });
 
