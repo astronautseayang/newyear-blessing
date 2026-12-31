@@ -105,7 +105,7 @@
       position: relative; width: 100%; pointer-events: auto;
       border-radius: 26px;
       border: 1.5px solid rgba(154, 244, 224, 0.56);
-      box-shadow: 0 18px 46px rgba(2, 10, 22, 0.62), 0 0 38px rgba(var(--flash-rgb), calc(0.16 + var(--flash-alpha) * 0.42)), inset 0 1px 0 rgba(255, 236, 182, 0.48);
+      box-shadow: 0 18px 46px rgba(2, 10, 22, 0.62), 0 0 34px rgba(116, 240, 212, 0.18), inset 0 1px 0 rgba(255, 236, 182, 0.48);
       background: linear-gradient(160deg, rgba(12, 54, 78, 0.82) 0%, rgba(6, 28, 48, 0.88) 56%, rgba(4, 16, 30, 0.92) 100%);
     }
     .oct-frame.pulse-glow { animation: octBurst 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
@@ -474,38 +474,44 @@
       // ---------- Engine: True 3D Rotating Fibonacci Star-Sphere + Constellation Web + Phoenix Comet! ----------
       var canvas = document.getElementById('scene'), ctx = canvas.getContext('2d');
       var octFrame = document.getElementById('octFrame'), drawBtn = document.getElementById('drawBtn'), moonBtn = document.getElementById('moonBtn');
-      var width = 375, height = 667, isPortrait = true, skyBottom = 260, MAX_P = 760, TRAIL = 8;
-
-      var spherePts = [], fireflies = [], phoenix = null, particles = [], rockets = [], waves = [], ribChain = [], webNodes = [];
-      var flashAlpha = 0, flashRgb = '120,240,214', parX = 0, parY = 0, tParX = 0, tParY = 0;
+      var width = 375, height = 667, isPortrait = true, skyBottom = 260, MAX_P = 400;
+      var spherePts = [], sphereEdges = [], fireflies = [], phoenix = null, particles = [], rockets = [], waves = [], ribChain = [], webNodes = [];
+      var flashAlpha = 0, lastTransform = '', parX = 0, parY = 0, tParX = 0, tParY = 0;
       var hold = false, holdMoved = false, holdAt = 0, holdX = 0, holdY = 0, holdPow = 0;
       var WORDS = ['缘缘', '2027', '天天开心', '星月常伴', '佳缘顺遂'], wordIdx = 0, autoCount = 0, nextGid = 1;
+      var horizonSprite = null;
 
-      // Precompute mathematically uniform 3D Fibonacci sphere coordinates!
-      (function buildSphere() {
-        var N = 46, golden = Math.PI * (3 - Math.sqrt(5));
-        for (var i = 0; i < N; i++) {
-          var y = 1 - (i / (N - 1)) * 2;
-          var r = Math.sqrt(Math.max(0, 1 - y * y));
-          var th = golden * i;
+      (function bakeAndBuild() {
+        var hc = document.createElement('canvas'); hc.width = 256; hc.height = 96;
+        var hg = hc.getContext('2d'), gr = hg.createRadialGradient(128, 96, 0, 128, 96, 128);
+        gr.addColorStop(0, 'rgba(116,240,212,0.38)'); gr.addColorStop(1, 'rgba(116,240,212,0)');
+        hg.fillStyle = gr; hg.fillRect(0, 0, 256, 96); horizonSprite = hc;
+        // Precompute uniform 3D Fibonacci sphere AND neighbor edges ONCE (zero O(N²) per frame!)
+        var N = 32, golden = Math.PI * (3 - Math.sqrt(5)), i, j;
+        for (i = 0; i < N; i++) {
+          var y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(Math.max(0, 1 - y * y)), th = golden * i;
           spherePts.push({ x: Math.cos(th) * r, y: y, z: Math.sin(th) * r, gold: i % 3 === 0 });
+        }
+        for (i = 0; i < N; i++) for (j = i + 1; j < N; j++) {
+          var dx = spherePts[i].x - spherePts[j].x, dy = spherePts[i].y - spherePts[j].y, dz = spherePts[i].z - spherePts[j].z;
+          if (dx * dx + dy * dy + dz * dz < 0.56) sphereEdges.push([i, j]);
         }
       })();
 
       function rand(a, b) { return a + Math.random() * (b - a); }
       function pickPal() { return PALS[Math.floor(Math.random() * PALS.length)]; }
       function swapRem(arr, i) { var l = arr.length - 1; if (i !== l) arr[i] = arr[l]; arr.pop(); }
-      function pulseRim(rgb, s) { if (s > flashAlpha) { flashAlpha = Math.min(1, s); flashRgb = rgb; document.documentElement.style.setProperty('--flash-rgb', rgb); } }
+      function pulseRim(rgb, s) { if (s > flashAlpha) flashAlpha = Math.min(1, s); }
       function updateBounds() { var r = octFrame.getBoundingClientRect(); skyBottom = isPortrait ? Math.max(height * 0.24, Math.min(height * 0.48, r.top - 14)) : height * 0.44; }
 
       function initAmbient() {
         fireflies.length = 0;
-        var fN = isPortrait ? 18 : 28;
-        for (var i = 0; i < fN; i++) fireflies.push({ x: Math.random() * width, y: rand(24, height * 0.92), vx: rand(-20, 20), vy: rand(-16, 16), size: rand(5, 10), ph: Math.random() * 6.28, gold: i % 2 === 0 });
+        var fN = isPortrait ? 13 : 22;
+        for (var i = 0; i < fN; i++) fireflies.push({ x: Math.random() * width, y: rand(24, height * 0.92), vx: rand(-20, 20), vy: rand(-16, 16), size: rand(5, 9.5), ph: Math.random() * 6.28, gold: i % 2 === 0 });
       }
       function resize() {
-        syncVH(); var sz = vp(); width = sz.w; height = sz.h; isPortrait = width < 720; MAX_P = isPortrait ? 760 : 1200;
-        var dpr = Math.min(window.devicePixelRatio || 1, isPortrait ? 1.75 : 2);
+        syncVH(); var sz = vp(); width = sz.w; height = sz.h; isPortrait = width < 720; MAX_P = isPortrait ? 400 : 860;
+        var dpr = Math.min(window.devicePixelRatio || 1, isPortrait ? 1.5 : 2);
         canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
         canvas.style.width = width + 'px'; canvas.style.height = height + 'px'; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
         updateBounds(); initAmbient();
@@ -513,14 +519,11 @@
 
       function pushP(o) {
         if (particles.length >= MAX_P) return;
-        var p = {
-          x: o.x, y: o.y, vx: o.vx, vy: o.vy, life: 0, maxLife: o.maxLife, size: o.size, color: o.color, sprite: o.sprite,
+        particles.push({
+          x: o.x, y: o.y, px: o.x, py: o.y, p2x: o.x, p2y: o.y, vx: o.vx, vy: o.vy, life: 0, maxLife: o.maxLife, size: o.size, color: o.color, sprite: o.sprite,
           gravity: o.gravity, drag: o.drag, flicker: !!o.flicker, star: !!o.star, jade: !!o.jade, isFlash: !!o.isFlash,
-          isMorph: !!o.isMorph, txT: o.txT || 0, tyT: o.tyT || 0, hold: o.hold || 0, gid: o.gid || 0,
-          tx: o.isFlash ? null : new Float32Array(TRAIL), ty: o.isFlash ? null : new Float32Array(TRAIL), head: 0, count: 0, acc: 0
-        };
-        if (!p.isFlash) { p.tx[0] = p.x; p.ty[0] = p.y; p.count = 1; }
-        particles.push(p);
+          isMorph: !!o.isMorph, txT: o.txT || 0, tyT: o.tyT || 0, hold: o.hold || 0, gid: o.gid || 0, acc: 0
+        });
       }
       function addWave(x, y, r, c) { waves.push({ x: x, y: y, r: 6, maxR: r, a: 0.78, color: c }); }
 
@@ -530,7 +533,7 @@
       }
 
       function explodeText(text, cx, cy, pal) {
-        pal = pal || PALS[0]; var pts = sampleText(text, isPortrait ? (text.length <= 2 ? 145 : 175) : 220); if (!pts.length) return;
+        pal = pal || PALS[0]; var pts = sampleText(text, isPortrait ? (text.length <= 2 ? 105 : 132) : 196); if (!pts.length) return;
         var ar = pts[0].ar || 2.1, maxW = isPortrait ? Math.min(width * 0.68, 255) : Math.min(width * 0.5, 340), maxH = isPortrait ? Math.max(76, skyBottom * 0.48) : 132;
         var boxW = Math.min(maxW, maxH * ar), boxH = boxW / ar;
         addWave(cx, cy, Math.max(boxW, boxH) * 0.72, pal.colors[1]);
@@ -546,7 +549,7 @@
         addWave(x, y, (isPortrait ? 66 : 94) * sc, pal.colors[1]);
         pushP({ x: x, y: y, vx: 0, vy: 0, maxLife: 0.36, size: (isPortrait ? 124 : 168) * sc, color: pal.colors[0], sprite: pal.sprites[1], gravity: 0, drag: 1, isFlash: true });
         pulseRim(pal.rgb, 0.55 * sc); playPluck(NOTES[Math.floor(Math.random() * NOTES.length)], 0, 0.042);
-        var n = Math.round((isPortrait ? 56 : 82) * sc), i, a, sp, k;
+        var n = Math.round((isPortrait ? 40 : 72) * sc), i, a, sp, k;
         if (style === 'constellation') {
           var gid = nextGid++, nodesN = isPortrait ? 16 : 22;
           for (i = 0; i < nodesN; i++) { a = (6.283 * i) / nodesN + rand(-0.22, 0.22); sp = rand(88, 225) * sc * (isPortrait ? 0.88 : 1); pushP({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, maxLife: rand(1.65, 2.25), size: rand(11, 16), color: i % 2 === 0 ? '#ffe8ad' : '#7ef2d4', sprite: i % 2 === 0 ? SP.gold : SP.jade, gravity: 24, drag: 0.96, flicker: true, star: true, jade: i % 2 !== 0, gid: gid }); }
@@ -612,26 +615,25 @@
           var persp = 2.4 / (2.4 - z2);
           proj.push({ x: cx + x1 * R * persp, y: cy + y2 * R * persp, z: z2, gold: p.gold });
         }
-        // Subtle front-hemisphere orbital wire edges
-        ctx.strokeStyle = 'rgba(132, 240, 218, 0.12)'; ctx.lineWidth = 0.7;
-        for (var a = 0; a < proj.length; a++) {
-          for (var b = a + 1; b < proj.length; b++) {
-            if (proj[a].z < -0.2 || proj[b].z < -0.2) continue;
-            var d = Math.hypot(proj[a].x - proj[b].x, proj[a].y - proj[b].y);
-            if (d < R * 0.62) { ctx.globalAlpha = (1 - d / (R * 0.62)) * 0.24; ctx.beginPath(); ctx.moveTo(proj[a].x, proj[a].y); ctx.lineTo(proj[b].x, proj[b].y); ctx.stroke(); }
-          }
+        // Precomputed neighbor edges batched in ONE single beginPath/stroke!
+        ctx.strokeStyle = 'rgba(132, 240, 218, 0.20)'; ctx.lineWidth = 0.75; ctx.globalAlpha = 1;
+        ctx.beginPath();
+        for (var e = 0; e < sphereEdges.length; e++) {
+          var a = proj[sphereEdges[e][0]], b = proj[sphereEdges[e][1]];
+          if (a.z < -0.15 || b.z < -0.15) continue;
+          ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
         }
+        ctx.stroke();
         for (var k = 0; k < proj.length; k++) {
-          var q = proj[k], depthA = 0.22 + (q.z + 1) * 0.36, sz = 7 + (q.z + 1) * 5.5;
+          var q = proj[k], depthA = 0.24 + (q.z + 1) * 0.36, sz = 7 + (q.z + 1) * 5.2;
           ctx.globalAlpha = depthA;
           ctx.drawImage(q.gold ? SP.star : SP.jStar, q.x - sz * 0.5, q.y - sz * 0.5, sz, sz);
         }
       }
 
       function drawTrail(p, bw, a) {
-        if (p.count < 1) return; ctx.strokeStyle = p.color; ctx.globalAlpha = a; ctx.lineWidth = Math.max(0.85, bw);
-        ctx.beginPath(); ctx.moveTo(p.tx[p.head], p.ty[p.head]); ctx.lineTo(p.x, p.y); ctx.stroke();
-        for (var s = 1; s < p.count; s++) { var i0 = (p.head - s + TRAIL * 4) % TRAIL, i1 = (p.head - s + 1 + TRAIL * 4) % TRAIL, f = 1 - s / p.count; ctx.globalAlpha = a * f * f; ctx.lineWidth = Math.max(0.75, bw * f); ctx.beginPath(); ctx.moveTo(p.tx[i0], p.ty[i0]); ctx.lineTo(p.tx[i1], p.ty[i1]); ctx.stroke(); }
+        ctx.strokeStyle = p.color; ctx.globalAlpha = a; ctx.lineWidth = Math.max(1.0, bw);
+        ctx.beginPath(); ctx.moveTo(p.p2x, p.p2y); ctx.lineTo(p.x, p.y); ctx.stroke();
       }
 
       var lastTime = performance.now(), sec = 0, autoTimer = null;
@@ -660,53 +662,55 @@
         sprRX = Math.max(-5.8, Math.min(5.8, sprRX + sprVRX * dt));
         sprRY = Math.max(-6.2, Math.min(6.2, sprRY + sprVRY * dt));
         sprRZ = Math.max(-2.0, Math.min(2.0, sprRZ + sprVRZ * dt));
-        cardMotionRoot.style.transform =
-          'perspective(1000px) translate3d(' + sprX.toFixed(2) + 'px,' + sprY.toFixed(2) + 'px,0) ' +
-          'rotateX(' + sprRX.toFixed(2) + 'deg) rotateY(' + sprRY.toFixed(2) + 'deg) rotateZ(' + sprRZ.toFixed(2) + 'deg)';
+        var nextTf = 'perspective(1000px) translate3d(' + sprX.toFixed(1) + 'px,' + sprY.toFixed(1) + 'px,0) rotateX(' + sprRX.toFixed(1) + 'deg) rotateY(' + sprRY.toFixed(1) + 'deg) rotateZ(' + sprRZ.toFixed(1) + 'deg)';
+        if (nextTf !== lastTransform) { lastTransform = nextTf; cardMotionRoot.style.transform = nextTf; }
         tMoveX *= Math.exp(-6 * dt); tMoveY *= Math.exp(-6 * dt); tRotZ *= Math.exp(-6 * dt);
 
-        if (flashAlpha > 0.005) { flashAlpha *= Math.exp(-3.4 * dt); document.documentElement.style.setProperty('--flash-alpha', flashAlpha.toFixed(3)); }
+        if (flashAlpha > 0.005) flashAlpha *= Math.exp(-3.4 * dt);
         if (hold && !holdMoved) holdPow = Math.min(1, (now - holdAt) / 900);
 
-        ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, width, height);
+        ctx.globalCompositeOperation = 'lighter'; ctx.globalAlpha = 1; ctx.clearRect(0, 0, width, height);
         draw3DSphere(sec);
 
-        var i, j, a;
-        // Auto-linking fireflies
-        var maxDist = isPortrait ? 105 : 135; ctx.lineWidth = 0.85;
+        var i, j, a, maxD2 = isPortrait ? 11025 : 18225;
         for (i = 0; i < fireflies.length; i++) {
           var f = fireflies[i];
           if (hold && !holdMoved) { f.vx += (holdX - f.x) * 2.2 * dt; f.vy += (holdY - f.y) * 2.2 * dt; f.vx *= 0.96; f.vy *= 0.96; }
-          else { f.vx += Math.sin(sec * 0.7 + f.ph) * 14 * dt; f.vy += Math.cos(sec * 0.6 + f.ph) * 12 * dt; if (Math.hypot(f.vx, f.vy) > 36) { f.vx *= 0.96; f.vy *= 0.96; } }
+          else { f.vx += Math.sin(sec * 0.7 + f.ph) * 14 * dt; f.vy += Math.cos(sec * 0.6 + f.ph) * 12 * dt; if (f.vx * f.vx + f.vy * f.vy > 1296) { f.vx *= 0.96; f.vy *= 0.96; } }
           f.x += f.vx * dt; f.y += f.vy * dt;
           if (f.x < 0) { f.x = 0; f.vx = Math.abs(f.vx); } if (f.x > width) { f.x = width; f.vx = -Math.abs(f.vx); }
           if (f.y < 0) { f.y = 0; f.vy = Math.abs(f.vy); } if (f.y > height) { f.y = height; f.vy = -Math.abs(f.vy); }
         }
-        ctx.strokeStyle = '#9ef4de';
+        // Single batched stroke for all firefly constellation lines!
+        ctx.strokeStyle = '#9ef4de'; ctx.lineWidth = 0.85; ctx.globalAlpha = 0.28; ctx.beginPath();
         for (i = 0; i < fireflies.length; i++) {
-          for (j = i + 1; j < fireflies.length; j++) { var d = Math.hypot(fireflies[i].x - fireflies[j].x, fireflies[i].y - fireflies[j].y); if (d < maxDist) { ctx.globalAlpha = (1 - d / maxDist) * 0.34; ctx.beginPath(); ctx.moveTo(fireflies[i].x, fireflies[i].y); ctx.lineTo(fireflies[j].x, fireflies[j].y); ctx.stroke(); } }
-          if (hold && !holdMoved) { var hd = Math.hypot(fireflies[i].x - holdX, fireflies[i].y - holdY); if (hd < 180) { ctx.strokeStyle = '#ffe6a2'; ctx.globalAlpha = (1 - hd / 180) * 0.58; ctx.beginPath(); ctx.moveTo(fireflies[i].x, fireflies[i].y); ctx.lineTo(holdX, holdY); ctx.stroke(); ctx.strokeStyle = '#9ef4de'; } }
-          var ff = fireflies[i]; ctx.globalAlpha = 0.6 + 0.4 * Math.sin(sec * 2.4 + ff.ph); ctx.drawImage(ff.gold ? SP.gold : SP.jade, ff.x - ff.size, ff.y - ff.size, ff.size * 2, ff.size * 2);
+          for (j = i + 1; j < fireflies.length; j++) {
+            var dx = fireflies[i].x - fireflies[j].x, dy = fireflies[i].y - fireflies[j].y;
+            if (dx * dx + dy * dy < maxD2) { ctx.moveTo(fireflies[i].x, fireflies[i].y); ctx.lineTo(fireflies[j].x, fireflies[j].y); }
+          }
+        }
+        ctx.stroke();
+        for (i = 0; i < fireflies.length; i++) {
+          var ff = fireflies[i]; ctx.globalAlpha = 0.62 + 0.38 * Math.sin(sec * 2.4 + ff.ph);
+          ctx.drawImage(ff.gold ? SP.gold : SP.jade, ff.x - ff.size, ff.y - ff.size, ff.size * 2, ff.size * 2);
         }
 
-        // Blazing Jade-Gold Phoenix Comet triggered by Moon Medallion!
         if (phoenix) {
           phoenix.t += dt; var pu = phoenix.t / phoenix.dur;
           var px = phoenix.fromLeft ? (-20 + pu * (width + 40)) : (width + 20 - pu * (width + 40));
-          var py = skyBottom * 0.45 + Math.sin(pu * Math.PI * 2.5) * 42;
-          phoenix.trail.push({ x: px, y: py }); if (phoenix.trail.length > 26) phoenix.trail.shift();
-          for (i = 1; i < phoenix.trail.length; i++) { var tf = i / phoenix.trail.length; ctx.strokeStyle = i % 2 ? '#7ef2d4' : '#ffe8a8'; ctx.globalAlpha = tf * 0.85; ctx.lineWidth = tf * 4; ctx.beginPath(); ctx.moveTo(phoenix.trail[i - 1].x, phoenix.trail[i - 1].y); ctx.lineTo(phoenix.trail[i].x, phoenix.trail[i].y); ctx.stroke(); }
-          ctx.globalAlpha = 1; ctx.drawImage(SP.star, px - 18, py - 18, 36, 36);
-          if (Math.abs(pu - 0.5) < 0.025) explode(px, py, { style: 'constellation', scale: 0.92 });
-          if (pu >= 1) { explode(width * 0.5, skyBottom * 0.48, { style: 'lotus', scale: 0.98 }); phoenix = null; }
+          var py = skyBottom * 0.45 + Math.sin(pu * 7.85) * 42;
+          phoenix.trail.push({ x: px, y: py }); if (phoenix.trail.length > 20) phoenix.trail.shift();
+          ctx.strokeStyle = '#7ef2d4'; ctx.lineWidth = 2.6; ctx.globalAlpha = 0.78; ctx.beginPath();
+          for (i = 1; i < phoenix.trail.length; i++) { ctx.moveTo(phoenix.trail[i - 1].x, phoenix.trail[i - 1].y); ctx.lineTo(phoenix.trail[i].x, phoenix.trail[i].y); }
+          ctx.stroke(); ctx.globalAlpha = 1; ctx.drawImage(SP.star, px - 18, py - 18, 36, 36);
+          if (pu >= 1) { explode(width * 0.5, skyBottom * 0.48, { style: 'lotus', scale: 0.96 }); phoenix = null; }
         }
 
-        // Calm sinusoidal moonlit water reflection waves along bottom edge
-        if (flashAlpha > 0.02) { var hg = ctx.createRadialGradient(width * 0.5, height, 0, width * 0.5, height, width * 0.78); hg.addColorStop(0, 'rgba(' + flashRgb + ',' + (flashAlpha * 0.28).toFixed(3) + ')'); hg.addColorStop(1, 'rgba(' + flashRgb + ',0)'); ctx.globalAlpha = 1; ctx.fillStyle = hg; ctx.fillRect(0, height - 120, width, 120); }
-        ctx.strokeStyle = 'rgba(132, 240, 218, 0.22)'; ctx.lineWidth = 1;
-        for (i = 0; i < 3; i++) { ctx.globalAlpha = 0.25 + flashAlpha * 0.4; ctx.beginPath(); for (var wx = 0; wx <= width; wx += 24) { var wy = height - 18 - i * 10 + Math.sin(wx * 0.025 + sec * 2.2 + i * 2) * (2.5 + flashAlpha * 3.5); if (wx === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy); } ctx.stroke(); }
+        if (flashAlpha > 0.02 && horizonSprite) { ctx.globalAlpha = flashAlpha * 0.8; ctx.drawImage(horizonSprite, 0, height - 110, width, 110); }
+        ctx.strokeStyle = 'rgba(132, 240, 218, 0.24)'; ctx.lineWidth = 1; ctx.globalAlpha = 0.32 + flashAlpha * 0.35; ctx.beginPath();
+        for (i = 0; i < 2; i++) { for (var wx = 0; wx <= width; wx += 36) { var wy = height - 18 - i * 11 + Math.sin(wx * 0.025 + sec * 2.2 + i * 2) * 3; if (wx === 0) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy); } }
+        ctx.stroke();
 
-        // Shockwaves & Astrolabe Hold Sigil
         ctx.lineCap = 'round';
         for (i = waves.length - 1; i >= 0; i--) { var w = waves[i]; w.r += (w.maxR - w.r) * (1 - Math.exp(-7 * dt)); w.a -= dt * 1.45; if (w.a <= 0.02) { swapRem(waves, i); continue; } ctx.strokeStyle = w.color; ctx.globalAlpha = w.a * 0.52; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(w.x, w.y, w.r, 0, 6.283); ctx.stroke(); }
         if (hold && !holdMoved && holdPow > 0.05) {
@@ -714,46 +718,39 @@
           ctx.save(); ctx.translate(holdX, holdY); ctx.rotate(-sec * (2.2 + holdPow * 4)); ctx.strokeStyle = '#ffe8a8'; ctx.lineWidth = 1.3; ctx.globalAlpha = 0.85;
           ctx.beginPath(); for (var tIdx = 0; tIdx < 2; tIdx++) { var rot = tIdx * 0.785; for (var v = 0; v < 4; v++) { var va = rot + v * 1.571; if (v === 0) ctx.moveTo(Math.cos(va) * cr * 0.88, Math.sin(va) * cr * 0.88); else ctx.lineTo(Math.cos(va) * cr * 0.88, Math.sin(va) * cr * 0.88); } ctx.closePath(); } ctx.stroke(); ctx.restore();
         }
-
-        // Swipe auto-linking star chain
         for (i = ribChain.length - 1; i >= 0; i--) { ribChain[i].life += dt; if (ribChain[i].life >= ribChain[i].maxLife) ribChain.splice(i, 1); }
-        if (ribChain.length > 1) { ctx.strokeStyle = '#9ef4de'; ctx.lineWidth = 1.1; for (i = 1; i < ribChain.length; i++) { var p0 = ribChain[i - 1], p1 = ribChain[i]; if (Math.hypot(p1.x - p0.x, p1.y - p0.y) < 90) { ctx.globalAlpha = (1 - p1.life / p1.maxLife) * 0.6; ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); ctx.stroke(); } } }
+        if (ribChain.length > 1) { ctx.strokeStyle = '#9ef4de'; ctx.lineWidth = 1.1; ctx.globalAlpha = 0.45; ctx.beginPath(); for (i = 1; i < ribChain.length; i++) { var p0 = ribChain[i - 1], p1 = ribChain[i], rdx = p1.x - p0.x, rdy = p1.y - p0.y; if (rdx * rdx + rdy * rdy < 8100) { ctx.moveTo(p0.x, p0.y); ctx.lineTo(p1.x, p1.y); } } ctx.stroke(); }
         for (i = 0; i < ribChain.length; i++) { var rp = ribChain[i], rf = 1 - rp.life / rp.maxLife, rs = 12 + rf * 14; ctx.globalAlpha = rf * 0.88; ctx.drawImage(rp.gold ? SP.star : SP.jStar, rp.x - rs * 0.5, rp.y - rs * 0.5, rs, rs); }
-
-        // Rockets
         for (i = rockets.length - 1; i >= 0; i--) {
-          var rk = rockets[i]; rk.elapsed += dt; rk.vy += rk.gravity * dt; rk.x += rk.vx * dt; rk.y += rk.vy * dt; rk.acc += dt;
-          if (rk.acc >= 0.022) { rk.acc = 0; rk.head = (rk.head + 1) % 8; rk.tx[rk.head] = rk.x; rk.ty[rk.head] = rk.y; if (rk.count < 8) rk.count++; }
-          ctx.strokeStyle = rk.pal.colors[1]; ctx.globalAlpha = 0.9; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(rk.tx[rk.head], rk.ty[rk.head]); ctx.lineTo(rk.x, rk.y); ctx.stroke();
-          for (var m = 1; m < rk.count; m++) { var i0 = (rk.head - m + 16) % 8, i1 = (rk.head - m + 1 + 16) % 8, f2 = 1 - m / rk.count; ctx.globalAlpha = f2 * 0.82; ctx.lineWidth = Math.max(0.9, 2.3 * f2); ctx.beginPath(); ctx.moveTo(rk.tx[i0], rk.ty[i0]); ctx.lineTo(rk.tx[i1], rk.ty[i1]); ctx.stroke(); }
+          var rk = rockets[i]; rk.elapsed += dt; rk.vy += rk.gravity * dt; rk.x += rk.vx * dt; rk.y += rk.vy * dt;
+          ctx.strokeStyle = rk.pal.colors[1]; ctx.globalAlpha = 0.85; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(rk.x - rk.vx * 0.08, rk.y - rk.vy * 0.08); ctx.lineTo(rk.x, rk.y); ctx.stroke();
           ctx.globalAlpha = 1; ctx.drawImage(SP.white, rk.x - 9, rk.y - 9, 18, 18);
           if (rk.elapsed >= rk.ft) { explode(rk.x, rk.y, { pal: rk.pal, scale: rk.scale, style: rk.style, text: rk.text }); swapRem(rockets, i); }
         }
-
-        // Particles + dynamic Constellation Web threads
         webNodes.length = 0;
         for (i = particles.length - 1; i >= 0; i--) {
           var p = particles[i]; p.life += dt; if (p.life >= p.maxLife) { swapRem(particles, i); continue; }
           var prog = p.life / p.maxLife; a = 1 - prog * prog;
-          if (p.isFlash) { var fs = p.size * (0.55 + prog * 1.15); ctx.globalAlpha = (1 - prog) * 0.88; ctx.drawImage(p.sprite, p.x - fs * 0.5, p.y - fs * 0.5, fs, fs); continue; }
+          if (p.isFlash) { var fs = p.size * (0.55 + prog * 0.9); ctx.globalAlpha = (1 - prog) * 0.84; ctx.drawImage(p.sprite, p.x - fs * 0.5, p.y - fs * 0.5, fs, fs); continue; }
           if (p.isMorph && p.life < p.hold) {
             if (p.life < 0.2) { var md = Math.pow(0.92, dt * 60); p.vx *= md; p.vy *= md; p.x += p.vx * dt; p.y += p.vy * dt; }
-            else { var lk = 1 - Math.exp(-9.2 * dt); p.x += (p.txT - p.x) * lk; p.y += (p.tyT - p.y) * lk; p.vx = (Math.random() - 0.5) * 18; p.vy = rand(-8, 14); }
+            else { var lk = 1 - Math.exp(-9.2 * dt); p.x += (p.txT - p.x) * lk; p.y += (p.tyT - p.y) * lk; p.vx = 0; p.vy = 0; }
             a = p.life < 0.08 ? p.life * 12 : (0.8 + 0.2 * Math.sin(p.life * 20 + i));
           } else {
             var dp = Math.pow(p.drag, dt * 60); p.vx *= dp; p.vy = p.vy * dp + p.gravity * dt; p.x += p.vx * dt; p.y += p.vy * dt;
             if (p.flicker && prog > 0.4) a *= 0.6 + 0.4 * Math.sin(p.life * 32 + i);
           }
-          if (p.gid > 0) webNodes.push({ x: p.x, y: p.y, gid: p.gid, a: a });
-          p.acc += dt; if (p.acc >= 0.024) { p.acc = 0; p.head = (p.head + 1) % TRAIL; p.tx[p.head] = p.x; p.ty[p.head] = p.y; if (p.count < TRAIL) p.count++; }
-          if (!p.isMorph || p.life >= p.hold) drawTrail(p, p.size * 0.22, a * 0.78);
-          var ds = p.size * (p.isMorph && p.life < p.hold ? (0.94 + 0.12 * Math.sin(p.life * 16 + i)) : (1 - prog * 0.35));
+          if (p.gid > 0) webNodes.push(p);
+          p.acc += dt; if (p.acc >= 0.045) { p.acc = 0; p.p2x = p.px; p.p2y = p.py; p.px = p.x; p.py = p.y; }
+          if (!p.isMorph || p.life >= p.hold) drawTrail(p, p.size * 0.22, a * 0.72);
+          var ds = p.size * (p.isMorph && p.life < p.hold ? (1.02 + 0.1 * Math.sin(p.life * 16 + i)) : (1 - prog * 0.35));
           ctx.globalAlpha = a; ctx.drawImage(p.sprite, p.x - ds * 0.5, p.y - ds * 0.5, ds, ds);
           if (p.star && prog < 0.8) { var ss = ds * 1.1; ctx.globalAlpha = a * 0.82; ctx.drawImage(p.jade ? SP.jStar : SP.star, p.x - ss * 0.5, p.y - ss * 0.5, ss, ss); }
         }
         if (webNodes.length > 1) {
-          ctx.strokeStyle = '#ffe8ad'; ctx.lineWidth = 0.9;
-          for (i = 0; i < webNodes.length; i++) for (j = i + 1; j < webNodes.length; j++) { if (webNodes[i].gid !== webNodes[j].gid) continue; var wd = Math.hypot(webNodes[i].x - webNodes[j].x, webNodes[i].y - webNodes[j].y); if (wd < 98) { ctx.globalAlpha = Math.min(webNodes[i].a, webNodes[j].a) * (1 - wd / 98) * 0.72; ctx.beginPath(); ctx.moveTo(webNodes[i].x, webNodes[i].y); ctx.lineTo(webNodes[j].x, webNodes[j].y); ctx.stroke(); } }
+          ctx.strokeStyle = '#ffe8ad'; ctx.lineWidth = 0.9; ctx.globalAlpha = 0.52; ctx.beginPath();
+          for (i = 0; i < webNodes.length; i++) for (j = i + 1; j < webNodes.length; j++) { if (webNodes[i].gid !== webNodes[j].gid) continue; var wdx = webNodes[i].x - webNodes[j].x, wdy = webNodes[i].y - webNodes[j].y; if (wdx * wdx + wdy * wdy < 9604) { ctx.moveTo(webNodes[i].x, webNodes[i].y); ctx.lineTo(webNodes[j].x, webNodes[j].y); } }
+          ctx.stroke();
         }
         ctx.globalAlpha = 1; requestAnimationFrame(render);
       }
