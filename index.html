@@ -281,12 +281,6 @@
         </svg>
         <span id="audioLabel">已开</span>
       </button>
-      <button type="button" class="motion-btn" id="motionBtn" style="display:none" aria-label="开启摇一摇晃动感应">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 8l-1 4 1 4M21 8l1 4-1 4"/>
-        </svg>
-        <span id="motionLabel">摇动感应</span>
-      </button>
     </div>
 
     <div class="lantern-wrap lantern-left" aria-hidden="true">
@@ -748,17 +742,20 @@
       function render(now) {
         var dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.045); lastTime = now; sec += dt;
         parX += (tParX - parX) * Math.min(1, dt * 5); parY += (tParY - parY) * Math.min(1, dt * 5);
-        // Smooth spring-damper 3D phone-shake & tilt physics for the card!
-        sprVX += (tMoveX - sprX) * 62 * dt; sprVY += (tMoveY - sprY) * 62 * dt;
-        sprVRX += (tRotX - sprRX) * 58 * dt; sprVRY += (tRotY - sprRY) * 58 * dt; sprVRZ += (tRotZ - sprRZ) * 56 * dt;
-        var sDamp = Math.exp(-7.2 * dt);
+        // Critically-damped heavy glass spring physics (ζ≈0.95 -> calm, natural, zero jelly jitter!)
+        sprVX += (tMoveX - sprX) * 36 * dt; sprVY += (tMoveY - sprY) * 36 * dt;
+        sprVRX += (tRotX - sprRX) * 36 * dt; sprVRY += (tRotY - sprRY) * 36 * dt; sprVRZ += (tRotZ - sprRZ) * 36 * dt;
+        var sDamp = Math.exp(-11.4 * dt);
         sprVX *= sDamp; sprVY *= sDamp; sprVRX *= sDamp; sprVRY *= sDamp; sprVRZ *= sDamp;
-        sprX += sprVX * dt; sprY += sprVY * dt; sprRX += sprVRX * dt; sprRY += sprVRY * dt; sprRZ += sprVRZ * dt;
+        sprX = Math.max(-10, Math.min(10, sprX + sprVX * dt));
+        sprY = Math.max(-8, Math.min(8, sprY + sprVY * dt));
+        sprRX = Math.max(-5.8, Math.min(5.8, sprRX + sprVRX * dt));
+        sprRY = Math.max(-6.2, Math.min(6.2, sprRY + sprVRY * dt));
+        sprRZ = Math.max(-2.0, Math.min(2.0, sprRZ + sprVRZ * dt));
         cardMotionRoot.style.transform =
-          'perspective(900px) translate3d(' + sprX.toFixed(2) + 'px,' + sprY.toFixed(2) + 'px,0) ' +
+          'perspective(1000px) translate3d(' + sprX.toFixed(2) + 'px,' + sprY.toFixed(2) + 'px,0) ' +
           'rotateX(' + sprRX.toFixed(2) + 'deg) rotateY(' + sprRY.toFixed(2) + 'deg) rotateZ(' + sprRZ.toFixed(2) + 'deg)';
-        // Decay impulse targets gently back to rest
-        tMoveX *= Math.exp(-4.8 * dt); tMoveY *= Math.exp(-4.8 * dt); tRotZ *= Math.exp(-4.8 * dt);
+        tMoveX *= Math.exp(-6 * dt); tMoveY *= Math.exp(-6 * dt); tRotZ *= Math.exp(-6 * dt);
 
         if (flashAlpha > 0.005) { flashAlpha *= Math.exp(-3.4 * dt); document.documentElement.style.setProperty('--flash-alpha', flashAlpha.toFixed(3)); }
         if (fanGlow > 0.01) fanGlow *= Math.exp(-2.2 * dt);
@@ -868,51 +865,53 @@
         ctx.globalAlpha = 1; requestAnimationFrame(render);
       }
 
-      // ---------- Phone Shake & Gyroscope Spring-Physics Card Controller ----------
+      // ---------- Subtle Realistic Phone Shake & Tilt Controller (Default ON, no button!) ----------
       var cardMotionRoot = document.getElementById('cardMotionRoot');
-      var motionBtn = document.getElementById('motionBtn');
-      var motionLabel = document.getElementById('motionLabel');
       var sprX = 0, sprY = 0, sprRX = 0, sprRY = 0, sprRZ = 0;
       var sprVX = 0, sprVY = 0, sprVRX = 0, sprVRY = 0, sprVRZ = 0;
       var tMoveX = 0, tMoveY = 0, tRotX = 0, tRotY = 0, tRotZ = 0;
       var baseBeta = null, baseGamma = null, lastGX = 0, lastGY = 0, lastGZ = 0, lastShakeFx = 0;
-      var motionAttached = false;
+      var motionAttached = false, permTried = false;
 
       function handleOrientation(e) {
         if (e.gamma == null || e.beta == null) return;
         if (baseBeta === null) { baseBeta = e.beta; baseGamma = e.gamma; }
-        var dg = Math.max(-32, Math.min(32, e.gamma - baseGamma));
-        var db = Math.max(-32, Math.min(32, e.beta - baseBeta));
-        tParX = dg / 24; tParY = db / 24;
-        tRotY = dg * 0.42; tRotX = -db * 0.34;
-        tMoveX = Math.max(-18, Math.min(18, dg * 0.55));
-        tMoveY = Math.max(-14, Math.min(14, db * 0.38));
-        tRotZ = Math.max(-5.5, Math.min(5.5, dg * 0.14));
+        // Slowly adapt neutral angle so shifting hand posture never pins the card sideways
+        baseBeta += (e.beta - baseBeta) * 0.008;
+        baseGamma += (e.gamma - baseGamma) * 0.008;
+        var dg = Math.max(-28, Math.min(28, e.gamma - baseGamma));
+        var db = Math.max(-28, Math.min(28, e.beta - baseBeta));
+        tParX = dg / 28; tParY = db / 28;
+        tRotY = Math.max(-4.5, Math.min(4.5, dg * 0.15));
+        tRotX = Math.max(-4.0, Math.min(4.0, -db * 0.13));
+        tMoveX = Math.max(-6.5, Math.min(6.5, dg * 0.22));
+        tMoveY = Math.max(-5.0, Math.min(5.0, db * 0.16));
+        tRotZ = Math.max(-1.4, Math.min(1.4, dg * 0.045));
       }
 
       function handleMotion(e) {
-        var acc = e.acceleration;
-        var ax = 0, ay = 0, az = 0;
+        var acc = e.acceleration, ax = 0, ay = 0, az = 0;
         if (acc && acc.x != null) { ax = acc.x; ay = acc.y; az = acc.z; }
         else if (e.accelerationIncludingGravity && e.accelerationIncludingGravity.x != null) {
           var ag = e.accelerationIncludingGravity;
-          // High-pass filter to isolate shake impulse from gravity
-          lastGX = lastGX * 0.8 + ag.x * 0.2;
-          lastGY = lastGY * 0.8 + ag.y * 0.2;
-          lastGZ = lastGZ * 0.8 + ag.z * 0.2;
+          lastGX = lastGX * 0.85 + ag.x * 0.15; lastGY = lastGY * 0.85 + ag.y * 0.15; lastGZ = lastGZ * 0.85 + ag.z * 0.15;
           ax = ag.x - lastGX; ay = ag.y - lastGY; az = ag.z - lastGZ;
         } else return;
 
-        // Inject real physical velocity directly into the card's 3D spring!
-        sprVX += Math.max(-280, Math.min(280, -ax * 22));
-        sprVY += Math.max(-240, Math.min(240, ay * 18));
-        sprVRY += Math.max(-160, Math.min(160, ax * 10));
-        sprVRX += Math.max(-140, Math.min(140, -ay * 9));
-        sprVRZ += Math.max(-110, Math.min(110, ax * 6));
+        // Deadzone filters out normal hand tremor so the card stays calm & poised
+        if (Math.abs(ax) < 0.9) ax = 0;
+        if (Math.abs(ay) < 0.9) ay = 0;
+        if (ax !== 0 || ay !== 0) {
+          sprVX += Math.max(-45, Math.min(45, -ax * 3.4));
+          sprVY += Math.max(-36, Math.min(36, ay * 2.6));
+          sprVRY += Math.max(-16, Math.min(16, ax * 1.4));
+          sprVRX += Math.max(-14, Math.min(14, -ay * 1.2));
+          sprVRZ += Math.max(-10, Math.min(10, ax * 0.8));
+        }
 
         var mag = Math.sqrt(ax * ax + ay * ay + az * az);
         var now = Date.now();
-        if (mag > 11.5 && now - lastShakeFx > 850) {
+        if (mag > 14.5 && now - lastShakeFx > 1000) {
           lastShakeFx = now;
           if (audioEnabled) ensureAudio();
           var t = skyT('center');
@@ -926,26 +925,28 @@
         motionAttached = true;
         window.addEventListener('deviceorientation', handleOrientation, { passive: true });
         window.addEventListener('devicemotion', handleMotion, { passive: true });
-        if (motionBtn) { motionBtn.classList.add('on'); motionLabel.textContent = '晃动已开'; }
+      }
+
+      function requestMotionSilently() {
+        if (motionAttached || permTried) return;
+        permTried = true;
+        var jobs = [];
+        if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function') {
+          jobs.push(window.DeviceOrientationEvent.requestPermission().catch(function () { return 'denied'; }));
+        }
+        if (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === 'function') {
+          jobs.push(window.DeviceMotionEvent.requestPermission().catch(function () { return 'denied'; }));
+        }
+        if (!jobs.length) { attachMotionListeners(); return; }
+        Promise.all(jobs).then(function (res) { if (res.indexOf('granted') >= 0) attachMotionListeners(); });
       }
 
       var needsPerm = (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function') ||
                       (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === 'function');
-      if (needsPerm && motionBtn) {
-        motionBtn.style.display = 'inline-flex';
-        motionBtn.addEventListener('click', function (e) {
-          e.stopPropagation();
-          var jobs = [];
-          if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function') {
-            jobs.push(window.DeviceOrientationEvent.requestPermission().catch(function () { return 'denied'; }));
-          }
-          if (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === 'function') {
-            jobs.push(window.DeviceMotionEvent.requestPermission().catch(function () { return 'denied'; }));
-          }
-          Promise.all(jobs).then(function (res) {
-            if (res.indexOf('granted') >= 0) attachMotionListeners();
-            else { motionLabel.textContent = '未授权'; }
-          });
+      if (needsPerm) {
+        // Silently enable on the user's first tap/click anywhere (no cluttered toggle button)
+        ['touchend', 'click'].forEach(function (evName) {
+          window.addEventListener(evName, requestMotionSilently, { once: true, passive: true });
         });
       } else if (window.DeviceOrientationEvent || window.DeviceMotionEvent) {
         attachMotionListeners();
@@ -954,11 +955,11 @@
       // ---------- Interactions ----------
       var stage = document.getElementById('stage'), lastRib = 0;
       function addRib(x, y) { var t = performance.now(); if (t - lastRib < 18 || ribPts.length > 70) return; lastRib = t; ribPts.push({ x: x, y: y, life: 0, maxLife: rand(0.45, 0.72), rose: Math.random() < 0.45 }); }
-      function onDown(x, y, tgt) { if (drawBtn.contains(tgt) || audioBtn.contains(tgt) || (motionBtn && motionBtn.contains(tgt))) return; hold = true; holdMoved = false; holdAt = performance.now(); holdX = x; holdY = y; holdPow = 0; addRib(x, y); }
+      function onDown(x, y, tgt) { if (drawBtn.contains(tgt) || audioBtn.contains(tgt)) return; hold = true; holdMoved = false; holdAt = performance.now(); holdX = x; holdY = y; holdPow = 0; addRib(x, y); }
       function onMove(x, y, isM) {
         if (isM) {
           tParX = (x / width - 0.5) * 2; tParY = (y / height - 0.5) * 2;
-          tRotY = tParX * 7.5; tRotX = -tParY * 6.5; tMoveX = tParX * 10; tMoveY = tParY * 7; tRotZ = tParX * 1.8;
+          tRotY = tParX * 4.2; tRotX = -tParY * 3.6; tMoveX = tParX * 5.5; tMoveY = tParY * 4.0; tRotZ = tParX * 1.0;
         }
         if (hold) { if (Math.hypot(x - holdX, y - holdY) > 14) holdMoved = true; addRib(x, y); }
       }
