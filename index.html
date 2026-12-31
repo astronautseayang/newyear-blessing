@@ -38,7 +38,7 @@
     }
 
     .stage {
-      position: fixed; inset: 0; width: 100%; height: calc(var(--vh, 1vh) * 100);
+      position: fixed; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; height: calc(var(--vh, 1vh) * 100);
       overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
       padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
       background:
@@ -48,7 +48,7 @@
     }
 
     .pattern-layer {
-      position: absolute; inset: 0; pointer-events: none; opacity: 0.06; z-index: 0;
+      position: absolute; top: 0; right: 0; bottom: 0; left: 0; pointer-events: none; opacity: 0.06; z-index: 0;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23ffe1a8' stroke-width='0.65'%3E%3Cpath d='M60 12 C78 30 90 42 108 60 C90 78 78 90 60 108 C42 90 30 78 12 60 C30 42 42 30 60 12 Z' opacity='0.5'/%3E%3Ccircle cx='60' cy='60' r='10' opacity='0.35'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 110px 110px;
     }
@@ -61,16 +61,19 @@
     }
     @keyframes breatheAura { 0%, 100% { opacity: 0.7; transform: translateX(-50%) scale(0.96); } 50% { opacity: 1; transform: translateX(-50%) scale(1.04); } }
 
-    #scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 2; touch-action: none; }
+    #scene { position: absolute; top: 0; right: 0; bottom: 0; left: 0; width: 100%; height: 100%; display: block; z-index: 2; touch-action: none; }
 
-    .audio-btn {
+    .top-bar {
       position: fixed; top: max(12px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
-      z-index: 8; display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px;
-      border-radius: 999px; border: 1px solid rgba(255, 222, 162, 0.36); background: rgba(58, 8, 22, 0.48);
-      color: rgba(255, 236, 198, 0.9); font-size: 11px; letter-spacing: 0.08em; cursor: pointer; touch-action: manipulation;
+      z-index: 20; display: inline-flex; align-items: center; gap: 7px;
     }
-    .audio-btn.on { background: rgba(255, 210, 128, 0.24); border-color: rgba(255, 226, 152, 0.78); color: #fff6de; }
-    .audio-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
+    .audio-btn, .motion-btn {
+      display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 11px;
+      border-radius: 999px; border: 1px solid rgba(255, 222, 162, 0.36); background: rgba(58, 8, 22, 0.56);
+      color: rgba(255, 236, 198, 0.92); font-size: 11px; letter-spacing: 0.06em; cursor: pointer; touch-action: manipulation; white-space: nowrap;
+    }
+    .audio-btn.on, .motion-btn.on { background: rgba(255, 210, 128, 0.24); border-color: rgba(255, 226, 152, 0.78); color: #fff6de; }
+    .audio-btn svg, .motion-btn svg { width: 13px; height: 13px; flex-shrink: 0; }
 
     .lantern-wrap { position: absolute; top: -6px; z-index: 3; pointer-events: none; transform-origin: 50% 0%; will-change: transform; }
     .lantern-left { left: clamp(4px, 2.2vw, 36px); animation: swayLeft 6.2s ease-in-out infinite; }
@@ -84,13 +87,16 @@
       background: linear-gradient(90deg, transparent 0%, rgba(255, 198, 138, 0.38) 22%, rgba(255, 240, 208, 0.88) 50%, rgba(255, 198, 138, 0.38) 78%, transparent 100%);
     }
 
-    /* CREATIVE UI: Imperial Golden Scroll with Cylindrical Rollers & Side Seal Stamp */
+    /* CREATIVE UI: Imperial Golden Scroll with spring-physics 3D shake response (always opacity:1 on frame 0!) */
     .scroll-shell {
-      position: relative; z-index: 5; width: 100%; max-width: 360px; margin-bottom: clamp(4px, 1.5vh, 18px);
-      perspective: 900px; display: flex; flex-direction: column; align-items: center; pointer-events: none;
-      animation: scrollEnter 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+      position: relative; z-index: 12; width: 100%; max-width: 360px; margin-bottom: clamp(4px, 1.5vh, 18px);
+      display: flex; flex-direction: column; align-items: center; pointer-events: auto;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+      animation: scrollEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    @keyframes scrollEnter { 0% { opacity: 0; transform: translateY(20px) scale(0.95); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes scrollEnter { 0% { transform: translate3d(0, 16px, 0) scale(0.97); } 100% { transform: translate3d(0, 0, 0) scale(1); } }
 
     .scroll-roller {
       position: relative; width: calc(100% + 14px); height: 12px; border-radius: 999px; pointer-events: auto;
@@ -109,11 +115,8 @@
       position: relative; width: 100%; margin: -4px 0;
       padding: clamp(16px, 2.3vh, 24px) clamp(16px, 4.6vw, 24px) clamp(16px, 2.3vh, 22px);
       pointer-events: auto; overflow: hidden; text-align: center;
-      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
       background:
-        linear-gradient(180deg, rgba(124, 16, 36, 0.52) 0%, rgba(72, 7, 22, 0.62) 52%, rgba(44, 4, 15, 0.72) 100%);
-      backdrop-filter: blur(8px) saturate(128%);
-      -webkit-backdrop-filter: blur(8px) saturate(128%);
+        linear-gradient(180deg, rgba(124, 16, 36, 0.72) 0%, rgba(72, 7, 22, 0.80) 52%, rgba(44, 4, 15, 0.86) 100%);
       border-left: 1.5px solid rgba(255, 218, 146, 0.55);
       border-right: 1.5px solid rgba(255, 218, 146, 0.55);
       box-shadow:
@@ -121,7 +124,6 @@
         0 0 38px rgba(var(--flash-rgb), calc(0.14 + var(--flash-alpha) * 0.42)),
         inset 10px 0 18px -12px rgba(255, 216, 138, 0.3),
         inset -10px 0 18px -12px rgba(255, 216, 138, 0.3);
-      will-change: transform;
     }
 
     /* Inner double red-gold brocade side rails */
@@ -154,10 +156,15 @@
     .title-block { position: relative; display: flex; align-items: center; justify-content: center; gap: 10px; }
     .main-title {
       font-family: var(--font-serif); font-size: clamp(34px, 9.4vw, 44px); font-weight: 700; line-height: 1.15;
-      letter-spacing: 0.14em; padding-left: 0.14em; color: #ffe6b2;
-      background: linear-gradient(112deg, #ffe7b8 0%, #fffaf0 22%, #ffc68a 42%, #ffe0dc 56%, #fff7e6 72%, #eab05c 90%, #ffebd0 100%);
-      background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
-      animation: goldFlow 5.6s ease-in-out infinite alternate;
+      letter-spacing: 0.14em; padding-left: 0.14em; color: #ffe9b8;
+      text-shadow: 0 2px 14px rgba(255, 198, 118, 0.35);
+    }
+    @supports ((-webkit-background-clip: text) or (background-clip: text)) {
+      .main-title {
+        background: linear-gradient(112deg, #ffe7b8 0%, #fffaf0 22%, #ffc68a 42%, #ffe0dc 56%, #fff7e6 72%, #eab05c 90%, #ffebd0 100%);
+        background-size: 240% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+        animation: goldFlow 5.6s ease-in-out infinite alternate;
+      }
     }
     @keyframes goldFlow { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
 
@@ -264,15 +271,23 @@
 
     <canvas id="scene" aria-hidden="true"></canvas>
 
-    <button type="button" class="audio-btn on" id="audioBtn" aria-label="开启或关闭烟花音效">
-      <svg id="audioIconOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
-      </svg>
-      <svg id="audioIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
-      </svg>
-      <span id="audioLabel">已开</span>
-    </button>
+    <div class="top-bar">
+      <button type="button" class="audio-btn on" id="audioBtn" aria-label="开启或关闭烟花音效">
+        <svg id="audioIconOff" style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+        <svg id="audioIconOn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <span id="audioLabel">已开</span>
+      </button>
+      <button type="button" class="motion-btn" id="motionBtn" style="display:none" aria-label="开启摇一摇晃动感应">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 8l-1 4 1 4M21 8l1 4-1 4"/>
+        </svg>
+        <span id="motionLabel">摇动感应</span>
+      </button>
+    </div>
 
     <div class="lantern-wrap lantern-left" aria-hidden="true">
       <svg class="lantern-svg" viewBox="0 0 80 128" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -310,7 +325,7 @@
       </svg>
     </div>
 
-    <main class="scroll-shell">
+    <main class="scroll-shell" id="cardMotionRoot">
       <div class="scroll-roller" aria-hidden="true"><span class="roller-cap"></span><span class="roller-cap"></span></div>
       <section class="blessing-card" id="blessingCard" aria-label="新年祝福画卷">
         <div class="chrono-strip"><span class="chrono-dot"></span><span id="countdownText">2027 · 迎新纳福</span></div>
@@ -733,6 +748,18 @@
       function render(now) {
         var dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.045); lastTime = now; sec += dt;
         parX += (tParX - parX) * Math.min(1, dt * 5); parY += (tParY - parY) * Math.min(1, dt * 5);
+        // Smooth spring-damper 3D phone-shake & tilt physics for the card!
+        sprVX += (tMoveX - sprX) * 62 * dt; sprVY += (tMoveY - sprY) * 62 * dt;
+        sprVRX += (tRotX - sprRX) * 58 * dt; sprVRY += (tRotY - sprRY) * 58 * dt; sprVRZ += (tRotZ - sprRZ) * 56 * dt;
+        var sDamp = Math.exp(-7.2 * dt);
+        sprVX *= sDamp; sprVY *= sDamp; sprVRX *= sDamp; sprVRY *= sDamp; sprVRZ *= sDamp;
+        sprX += sprVX * dt; sprY += sprVY * dt; sprRX += sprVRX * dt; sprRY += sprVRY * dt; sprRZ += sprVRZ * dt;
+        cardMotionRoot.style.transform =
+          'perspective(900px) translate3d(' + sprX.toFixed(2) + 'px,' + sprY.toFixed(2) + 'px,0) ' +
+          'rotateX(' + sprRX.toFixed(2) + 'deg) rotateY(' + sprRY.toFixed(2) + 'deg) rotateZ(' + sprRZ.toFixed(2) + 'deg)';
+        // Decay impulse targets gently back to rest
+        tMoveX *= Math.exp(-4.8 * dt); tMoveY *= Math.exp(-4.8 * dt); tRotZ *= Math.exp(-4.8 * dt);
+
         if (flashAlpha > 0.005) { flashAlpha *= Math.exp(-3.4 * dt); document.documentElement.style.setProperty('--flash-alpha', flashAlpha.toFixed(3)); }
         if (fanGlow > 0.01) fanGlow *= Math.exp(-2.2 * dt);
         if (hold && !holdMoved) holdPow = Math.min(1, (now - holdAt) / 900);
@@ -841,12 +868,98 @@
         ctx.globalAlpha = 1; requestAnimationFrame(render);
       }
 
+      // ---------- Phone Shake & Gyroscope Spring-Physics Card Controller ----------
+      var cardMotionRoot = document.getElementById('cardMotionRoot');
+      var motionBtn = document.getElementById('motionBtn');
+      var motionLabel = document.getElementById('motionLabel');
+      var sprX = 0, sprY = 0, sprRX = 0, sprRY = 0, sprRZ = 0;
+      var sprVX = 0, sprVY = 0, sprVRX = 0, sprVRY = 0, sprVRZ = 0;
+      var tMoveX = 0, tMoveY = 0, tRotX = 0, tRotY = 0, tRotZ = 0;
+      var baseBeta = null, baseGamma = null, lastGX = 0, lastGY = 0, lastGZ = 0, lastShakeFx = 0;
+      var motionAttached = false;
+
+      function handleOrientation(e) {
+        if (e.gamma == null || e.beta == null) return;
+        if (baseBeta === null) { baseBeta = e.beta; baseGamma = e.gamma; }
+        var dg = Math.max(-32, Math.min(32, e.gamma - baseGamma));
+        var db = Math.max(-32, Math.min(32, e.beta - baseBeta));
+        tParX = dg / 24; tParY = db / 24;
+        tRotY = dg * 0.42; tRotX = -db * 0.34;
+        tMoveX = Math.max(-18, Math.min(18, dg * 0.55));
+        tMoveY = Math.max(-14, Math.min(14, db * 0.38));
+        tRotZ = Math.max(-5.5, Math.min(5.5, dg * 0.14));
+      }
+
+      function handleMotion(e) {
+        var acc = e.acceleration;
+        var ax = 0, ay = 0, az = 0;
+        if (acc && acc.x != null) { ax = acc.x; ay = acc.y; az = acc.z; }
+        else if (e.accelerationIncludingGravity && e.accelerationIncludingGravity.x != null) {
+          var ag = e.accelerationIncludingGravity;
+          // High-pass filter to isolate shake impulse from gravity
+          lastGX = lastGX * 0.8 + ag.x * 0.2;
+          lastGY = lastGY * 0.8 + ag.y * 0.2;
+          lastGZ = lastGZ * 0.8 + ag.z * 0.2;
+          ax = ag.x - lastGX; ay = ag.y - lastGY; az = ag.z - lastGZ;
+        } else return;
+
+        // Inject real physical velocity directly into the card's 3D spring!
+        sprVX += Math.max(-280, Math.min(280, -ax * 22));
+        sprVY += Math.max(-240, Math.min(240, ay * 18));
+        sprVRY += Math.max(-160, Math.min(160, ax * 10));
+        sprVRX += Math.max(-140, Math.min(140, -ay * 9));
+        sprVRZ += Math.max(-110, Math.min(110, ax * 6));
+
+        var mag = Math.sqrt(ax * ax + ay * ay + az * az);
+        var now = Date.now();
+        if (mag > 11.5 && now - lastShakeFx > 850) {
+          lastShakeFx = now;
+          if (audioEnabled) ensureAudio();
+          var t = skyT('center');
+          explode(t.x, Math.max(66, skyBottom * 0.52), { scale: 1.05 });
+          fanGlow = 0.85;
+        }
+      }
+
+      function attachMotionListeners() {
+        if (motionAttached) return;
+        motionAttached = true;
+        window.addEventListener('deviceorientation', handleOrientation, { passive: true });
+        window.addEventListener('devicemotion', handleMotion, { passive: true });
+        if (motionBtn) { motionBtn.classList.add('on'); motionLabel.textContent = '晃动已开'; }
+      }
+
+      var needsPerm = (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function') ||
+                      (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === 'function');
+      if (needsPerm && motionBtn) {
+        motionBtn.style.display = 'inline-flex';
+        motionBtn.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var jobs = [];
+          if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission === 'function') {
+            jobs.push(window.DeviceOrientationEvent.requestPermission().catch(function () { return 'denied'; }));
+          }
+          if (window.DeviceMotionEvent && typeof window.DeviceMotionEvent.requestPermission === 'function') {
+            jobs.push(window.DeviceMotionEvent.requestPermission().catch(function () { return 'denied'; }));
+          }
+          Promise.all(jobs).then(function (res) {
+            if (res.indexOf('granted') >= 0) attachMotionListeners();
+            else { motionLabel.textContent = '未授权'; }
+          });
+        });
+      } else if (window.DeviceOrientationEvent || window.DeviceMotionEvent) {
+        attachMotionListeners();
+      }
+
       // ---------- Interactions ----------
       var stage = document.getElementById('stage'), lastRib = 0;
       function addRib(x, y) { var t = performance.now(); if (t - lastRib < 18 || ribPts.length > 70) return; lastRib = t; ribPts.push({ x: x, y: y, life: 0, maxLife: rand(0.45, 0.72), rose: Math.random() < 0.45 }); }
-      function onDown(x, y, tgt) { if (drawBtn.contains(tgt) || audioBtn.contains(tgt)) return; hold = true; holdMoved = false; holdAt = performance.now(); holdX = x; holdY = y; holdPow = 0; addRib(x, y); }
+      function onDown(x, y, tgt) { if (drawBtn.contains(tgt) || audioBtn.contains(tgt) || (motionBtn && motionBtn.contains(tgt))) return; hold = true; holdMoved = false; holdAt = performance.now(); holdX = x; holdY = y; holdPow = 0; addRib(x, y); }
       function onMove(x, y, isM) {
-        if (isM) { tParX = (x / width - 0.5) * 2; tParY = (y / height - 0.5) * 2; if (!isPortrait) { card.style.setProperty('--tilt-x', (-tParY * 3.8).toFixed(2) + 'deg'); card.style.setProperty('--tilt-y', (tParX * 4.2).toFixed(2) + 'deg'); } }
+        if (isM) {
+          tParX = (x / width - 0.5) * 2; tParY = (y / height - 0.5) * 2;
+          tRotY = tParX * 7.5; tRotX = -tParY * 6.5; tMoveX = tParX * 10; tMoveY = tParY * 7; tRotZ = tParX * 1.8;
+        }
         if (hold) { if (Math.hypot(x - holdX, y - holdY) > 14) holdMoved = true; addRib(x, y); }
       }
       function onUp(x, y) { if (!hold) return; var ms = performance.now() - holdAt, mv = holdMoved, pw = holdPow; hold = false; holdPow = 0; if (!mv) { if (ms >= 380) explodeSupernova(holdX, holdY, Math.max(0.35, pw)); else explode(x, y, { scale: rand(0.98, 1.24) }); } }
@@ -859,9 +972,6 @@
         stage.addEventListener('touchstart', function (e) { if (e.touches && e.touches[0]) onDown(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
         stage.addEventListener('touchmove', function (e) { if (e.touches && e.touches[0]) onMove(e.touches[0].clientX, e.touches[0].clientY, false); }, { passive: true });
         window.addEventListener('touchend', function () { onUp(holdX, holdY); }, { passive: true });
-      }
-      if (window.DeviceOrientationEvent && typeof window.DeviceOrientationEvent.requestPermission !== 'function') {
-        window.addEventListener('deviceorientation', function (e) { if (e.gamma == null || e.beta == null) return; tParX = Math.max(-1, Math.min(1, e.gamma / 26)); tParY = Math.max(-1, Math.min(1, (e.beta - 45) / 28)); }, { passive: true });
       }
 
       // Single-draw bamboo tube shake -> flying golden slip reveal!
